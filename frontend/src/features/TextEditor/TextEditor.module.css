@@ -1,0 +1,719 @@
+/* TextEditor.module.css - Compact & Elegant Design */
+
+/* ===== BASE EDITOR CONTAINER ===== */
+.TextEditor {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    position: relative;
+    background-color: #ffffff;
+    transition: all 0.15s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.TextEditor:focus-within {
+    border-color: #00ff87;
+    box-shadow: 0 0 0 2px rgba(0, 255, 135, 0.1);
+}
+
+/* ===== LOADING STATE ===== */
+.editorLoading {
+    height: 150px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background-color: #f9fafb;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    font-size: 0.875rem;
+}
+
+.editorLoadingSpinner {
+    width: 32px;
+    height: 32px;
+    border: 2px solid rgba(0, 255, 135, 0.2);
+    border-top-color: #00ff87;
+    border-radius: 50%;
+    margin-bottom: 12px;
+    animation: spin 1s linear infinite;
+}
+
+/* ===== TOOLBAR - COMPACT DESKTOP ===== */
+.menuBarWrapper {
+    position: relative;
+    background: linear-gradient(180deg, #fafafa 0%, #f5f5f5 100%);
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.menuBar {
+    padding: 6px 8px; /* Compact padding */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Custom scrollbar for toolbar */
+.menuBar::-webkit-scrollbar {
+    height: 4px;
+}
+
+.menuBar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.menuBar::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 2px;
+}
+
+/* ===== BUTTON GROUPS ===== */
+.buttonGroup {
+    display: flex;
+    gap: 2px;
+    padding: 0 4px;
+    position: relative;
+    align-items: center;
+}
+
+/* Separator between groups */
+.buttonGroup:not(:last-child)::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 20px;
+    background-color: #d1d5db;
+    position: absolute;
+    right: -4px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* ===== TOOLBAR BUTTONS - COMPACT ===== */
+.menuBar button {
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    color: #4b5563;
+    cursor: pointer;
+    font-size: 0.75rem;
+    min-width: 28px; /* Smaller buttons */
+    height: 28px;
+    padding: 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.1s ease;
+    font-weight: 500;
+}
+
+.menuBar button:hover {
+    background-color: #f3f4f6;
+    border-color: #9ca3af;
+    transform: translateY(-1px);
+}
+
+.menuBar button.isActive {
+    background-color: #00ff87;
+    border-color: #00ff87;
+    color: #37003c;
+    font-weight: 700;
+    box-shadow: 0 1px 3px rgba(0, 255, 135, 0.3);
+}
+
+.menuBar button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background-color: #f9fafb;
+    transform: none;
+}
+
+/* Button icons */
+.menuBar button svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* ===== MOBILE MENU TOGGLE ===== */
+.menuToggle {
+    display: none; /* Hidden on desktop */
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #37003c;
+    color: #ffffff;
+    border: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 1rem;
+    transition: all 0.15s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.menuToggle:hover {
+    background-color: #250028;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.menuBarCollapsed {
+    max-height: 0;
+    padding: 0;
+    overflow: hidden;
+    border-bottom: none;
+}
+
+/* ===== DROPDOWN MENUS ===== */
+.headingMenu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    padding: 4px;
+    min-width: 140px;
+    animation: fadeIn 0.15s ease;
+}
+
+.headingMenu button {
+    width: 100%;
+    text-align: left;
+    justify-content: flex-start;
+    padding: 6px 10px;
+    border: none;
+    background-color: transparent;
+    min-width: auto;
+    height: auto;
+    font-size: 0.8125rem;
+}
+
+.headingMenu button:hover {
+    background-color: #f3f4f6;
+}
+
+/* ===== LINK INPUT ===== */
+.linkInputContainer {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 8px;
+    z-index: 100;
+    display: flex;
+    gap: 6px;
+    animation: fadeIn 0.15s ease;
+}
+
+.linkInput {
+    padding: 6px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 0.8125rem;
+    width: 200px;
+    outline: none;
+}
+
+.linkInput:focus {
+    border-color: #00ff87;
+    box-shadow: 0 0 0 2px rgba(0, 255, 135, 0.1);
+}
+
+.linkButton {
+    padding: 6px 12px;
+    background: #00ff87;
+    color: #37003c;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+
+.linkButton:hover {
+    background: #00cc6e;
+}
+
+/* ===== PROSEMIRROR CONTENT - LARGER & ELEGANT ===== */
+.TextEditor :global(.ProseMirror) {
+    padding: 20px 24px; /* More padding for content */
+    min-height: 300px; /* Taller minimum height */
+    max-height: 600px;
+    overflow-y: auto;
+    background-color: #ffffff;
+    outline: none;
+    word-break: break-word;
+    line-height: 1.7; /* Better line height for readability */
+    font-size: 1rem; /* Larger base font */
+    color: #111827;
+}
+
+/* Custom scrollbar for content */
+.TextEditor :global(.ProseMirror)::-webkit-scrollbar {
+    width: 8px;
+}
+
+.TextEditor :global(.ProseMirror)::-webkit-scrollbar-track {
+    background: #f9fafb;
+}
+
+.TextEditor :global(.ProseMirror)::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 4px;
+}
+
+.TextEditor :global(.ProseMirror)::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+}
+
+/* ===== TYPOGRAPHY IN EDITOR ===== */
+.TextEditor :global(.ProseMirror p) {
+    margin: 0 0 1em 0;
+    font-size: 1rem;
+}
+
+.TextEditor :global(.ProseMirror h1),
+.TextEditor :global(.ProseMirror h2),
+.TextEditor :global(.ProseMirror h3) {
+    margin: 1.5em 0 0.75em;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #37003c;
+}
+
+.TextEditor :global(.ProseMirror h1) {
+    font-size: 1.75em;
+}
+
+.TextEditor :global(.ProseMirror h2) {
+    font-size: 1.5em;
+}
+
+.TextEditor :global(.ProseMirror h3) {
+    font-size: 1.25em;
+}
+
+/* Lists */
+.TextEditor :global(.ProseMirror ul),
+.TextEditor :global(.ProseMirror ol) {
+    padding-left: 1.5em;
+    margin: 1em 0;
+}
+
+.TextEditor :global(.ProseMirror li) {
+    margin-bottom: 0.5em;
+    font-size: 1rem;
+}
+
+.TextEditor :global(.ProseMirror li p) {
+    margin: 0;
+}
+
+/* Blockquote */
+.TextEditor :global(.ProseMirror blockquote) {
+    border-left: 3px solid #00ff87;
+    padding: 0.75em 1em;
+    margin: 1.5em 0;
+    font-style: italic;
+    color: #4b5563;
+    background-color: #f9fafb;
+    border-radius: 0 6px 6px 0;
+}
+
+/* Links */
+.TextEditor :global(.ProseMirror a) {
+    color: #37003c;
+    text-decoration: underline;
+    transition: color 0.15s ease;
+}
+
+.TextEditor :global(.ProseMirror a:hover) {
+    color: #00ff87;
+}
+
+/* Code */
+.TextEditor :global(.ProseMirror code) {
+    background: #f3f4f6;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-family: 'Monaco', 'Courier New', monospace;
+    font-size: 0.9em;
+    color: #37003c;
+}
+
+.TextEditor :global(.ProseMirror pre) {
+    background: #1f2937;
+    color: #00ff87;
+    padding: 12px 16px;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: 1.5em 0;
+    font-family: 'Monaco', 'Courier New', monospace;
+    font-size: 0.9em;
+}
+
+/* Tables */
+.TextEditor :global(.ProseMirror table) {
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: 100%;
+    margin: 1.5em 0;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.TextEditor :global(.ProseMirror table td),
+.TextEditor :global(.ProseMirror table th) {
+    border: 1px solid #e5e7eb;
+    padding: 8px 12px;
+    vertical-align: top;
+}
+
+.TextEditor :global(.ProseMirror table th) {
+    background-color: #f9fafb;
+    font-weight: 600;
+    color: #37003c;
+}
+
+/* Placeholder */
+.TextEditor :global(.ProseMirror p.is-editor-empty:first-child::before) {
+    color: #9ca3af;
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+    font-style: italic;
+}
+
+/* Images */
+.TextEditor :global(.ProseMirror img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    margin: 1em 0;
+    display: block;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.15s ease;
+}
+
+.TextEditor :global(.ProseMirror img:hover) {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: scale(1.02);
+}
+
+.TextEditor :global(.ProseMirror img.ProseMirror-selectednode) {
+    outline: 2px solid #00ff87;
+    outline-offset: 2px;
+}
+
+/* Videos */
+.TextEditor :global(.video-embed) {
+    margin: 1em 0;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: #000000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.TextEditor :global(.video-embed video) {
+    display: block;
+    max-width: 100%;
+    width: 100%;
+}
+
+/* Text alignment */
+.TextEditor :global(.ProseMirror [style*="text-align: center"]) {
+    text-align: center;
+}
+
+.TextEditor :global(.ProseMirror [style*="text-align: right"]) {
+    text-align: right;
+}
+
+.TextEditor :global(.ProseMirror [style*="text-align: left"]) {
+    text-align: left;
+}
+
+/* ===== FILE UPLOAD ===== */
+.fileInputContainer {
+    padding: 20px;
+    border: 2px dashed #d1d5db;
+    border-radius: 6px;
+    text-align: center;
+    background-color: #f9fafb;
+    transition: all 0.2s ease;
+    margin: 16px 0;
+}
+
+.fileInputContainer:hover {
+    border-color: #00ff87;
+    background-color: rgba(0, 255, 135, 0.05);
+}
+
+.fileInputLabel {
+    display: inline-block;
+    cursor: pointer;
+    color: #37003c;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.fileInput {
+    display: none;
+}
+
+.fileInputButton {
+    padding: 8px 16px;
+    background: #00ff87;
+    color: #37003c;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.fileInputButton:hover {
+    background: #00cc6e;
+    transform: translateY(-1px);
+}
+
+/* ===== STATUS MESSAGES ===== */
+.editorStatus {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+.mediaStatusMessage {
+    background-color: #f0fdf4;
+    border-top: 1px solid #86efac;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8125rem;
+    color: #166534;
+}
+
+.mediaStatusMessage p {
+    margin: 0;
+}
+
+/* ===== DARK MODE ===== */
+@media (prefers-color-scheme: dark) {
+    .TextEditor {
+        background-color: #1f2937;
+        border-color: #374151;
+    }
+    
+    .menuBarWrapper {
+        background: linear-gradient(180deg, #1f2937 0%, #111827 100%);
+        border-bottom-color: #374151;
+    }
+    
+    .menuBar button {
+        background-color: #374151;
+        border-color: #4b5563;
+        color: #d1d5db;
+    }
+    
+    .menuBar button:hover {
+        background-color: #4b5563;
+        border-color: #6b7280;
+    }
+    
+    .menuBar button.isActive {
+        background-color: #00ff87;
+        color: #37003c;
+    }
+    
+    .TextEditor :global(.ProseMirror) {
+        background-color: #111827;
+        color: #f3f4f6;
+    }
+    
+    .TextEditor :global(.ProseMirror h1),
+    .TextEditor :global(.ProseMirror h2),
+    .TextEditor :global(.ProseMirror h3) {
+        color: #f3f4f6;
+    }
+    
+    .TextEditor :global(.ProseMirror blockquote) {
+        background-color: #1f2937;
+        color: #9ca3af;
+    }
+    
+    .TextEditor :global(.ProseMirror code) {
+        background: #374151;
+        color: #00ff87;
+    }
+    
+    .TextEditor :global(.ProseMirror table th) {
+        background-color: #374151;
+        color: #f3f4f6;
+    }
+    
+    .TextEditor :global(.ProseMirror table td),
+    .TextEditor :global(.ProseMirror table th) {
+        border-color: #374151;
+    }
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 768px) {
+    /* Show mobile toggle */
+    .menuToggle {
+        display: flex;
+    }
+    
+    /* Adjust toolbar for mobile */
+    .menuBar {
+        padding: 8px;
+        gap: 6px;
+    }
+    
+    .menuBar button {
+        min-width: 36px;
+        height: 36px;
+        padding: 0 8px;
+        font-size: 0.8125rem;
+    }
+    
+    .buttonGroup {
+        gap: 4px;
+        padding: 0 6px;
+    }
+    
+    /* Larger content area on mobile */
+    .TextEditor :global(.ProseMirror) {
+        padding: 16px;
+        min-height: 400px; /* Taller on mobile */
+        font-size: 1.0625rem; /* Slightly larger for mobile reading */
+        line-height: 1.75;
+    }
+    
+    .TextEditor :global(.ProseMirror h1) {
+        font-size: 1.5em;
+    }
+    
+    .TextEditor :global(.ProseMirror h2) {
+        font-size: 1.3em;
+    }
+    
+    .TextEditor :global(.ProseMirror h3) {
+        font-size: 1.15em;
+    }
+    
+    /* Dropdown adjustments */
+    .headingMenu {
+        min-width: 160px;
+    }
+    
+    .linkInputContainer {
+        flex-direction: column;
+        width: calc(100vw - 32px);
+        max-width: 300px;
+    }
+    
+    .linkInput {
+        width: 100%;
+    }
+}
+
+/* ===== TABLET RESPONSIVE ===== */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .menuBar {
+        padding: 8px 10px;
+    }
+    
+    .menuBar button {
+        min-width: 32px;
+        height: 32px;
+    }
+    
+    .TextEditor :global(.ProseMirror) {
+        padding: 18px 20px;
+        min-height: 350px;
+    }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===== ACCESSIBILITY ===== */
+@media (prefers-reduced-motion: reduce) {
+    .TextEditor,
+    .menuBar button,
+    .TextEditor :global(.ProseMirror img) {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* Focus visible for keyboard navigation */
+.menuBar button:focus-visible,
+.linkInput:focus-visible,
+.linkButton:focus-visible,
+.fileInputButton:focus-visible {
+    outline: 2px solid #00ff87;
+    outline-offset: 2px;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    .TextEditor {
+        border-width: 2px;
+    }
+    
+    .menuBar button {
+        border-width: 2px;
+    }
+    
+    .menuBar button.isActive {
+        outline: 2px solid currentColor;
+        outline-offset: 1px;
+    }
+}

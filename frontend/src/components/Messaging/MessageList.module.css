@@ -1,0 +1,650 @@
+/* Enhanced MessageList - Professional & Elegant Design */
+
+/* Container for the entire list */
+.container {
+    composes: flex flex-col h-full relative from global;
+    background: var(--messaging-bg, var(--white));
+}
+
+/* Header section with search and controls */
+.listHeader {
+    composes: sticky top-0 z-20 p-5 from global;
+    background: var(--messaging-bg, var(--white));
+    border-bottom: 1px solid var(--messaging-border, #e2e8f0);
+    background-color: rgba(255, 255, 255, 0.98);
+}
+
+.headerTop {
+    composes: flex items-center justify-between mb-4 from global;
+}
+
+.headerTitle {
+    composes: flex items-center gap-2 m-0 text-lg font-semibold from global;
+    color: var(--messaging-text, #1e293b);
+    letter-spacing: -0.025em;
+}
+
+.headerTitle::before {
+    content: '💬';
+    font-size: 20px;
+}
+
+.closeButton {
+    composes: btn-icon rounded-full transition-all from global;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    color: var(--messaging-text-light, #64748b);
+}
+
+.closeButton:hover {
+    background: var(--messaging-surface, #f8fafc);
+    color: var(--messaging-text, #1e293b);
+    transform: scale(1.1);
+}
+
+.closeButton:focus {
+    outline: none;
+    box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 769px) {
+    .closeButton {
+        display: none;
+    }
+}
+
+/* Enhanced search container */
+.searchContainer {
+    composes: relative mb-2 from global;
+}
+
+.searchBar {
+    composes: input-text w-full text-sm transition-all from global;
+    height: 40px;
+    padding: 0 16px 0 44px;
+    border-radius: 20px;
+    background: var(--messaging-surface, #f8fafc);
+    border: 1.5px solid var(--messaging-border, #e2e8f0);
+    color: var(--messaging-text, #1e293b);
+}
+
+.searchBar:focus {
+    outline: none;
+    border-color: var(--premier-green, #00ff87);
+    background: var(--messaging-bg, var(--white));
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+.searchBar::placeholder {
+    color: var(--messaging-text-muted, #94a3b8);
+}
+
+.searchIcon {
+    composes: absolute pointer-events-none transition-colors from global;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--messaging-text-muted, #94a3b8);
+}
+
+.searchBar:focus + .searchIcon {
+    color: var(--premier-green, #00ff87);
+}
+
+.clearSearchButton {
+    composes: btn-icon absolute rounded-full transition-all from global;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    background: var(--messaging-text-muted, #94a3b8);
+    border: none;
+    color: white;
+}
+
+.clearSearchButton:hover {
+    background: var(--messaging-text-light, #64748b);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.clearSearchButton:focus {
+    outline: none;
+    box-shadow: var(--shadow-md);
+}
+
+.searchHelp {
+    composes: text-xs m-0 from global;
+    color: var(--messaging-text-muted, #94a3b8);
+}
+
+/* Conversations list with elegant scrolling */
+.conversations {
+    composes: flex-1 overflow-y-auto p-3 from global;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+
+.conversations::-webkit-scrollbar {
+    width: 6px;
+}
+
+.conversations::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.conversations::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 3px;
+}
+
+.conversations::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+/* Elegant conversation cards */
+.conversation {
+    composes: relative p-4 cursor-pointer rounded-lg mb-2 transition-all overflow-hidden from global;
+    background: var(--messaging-bg, var(--white));
+    border: 1px solid transparent;
+}
+
+.conversation::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: transparent;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.conversation:hover {
+    background: var(--messaging-surface, #f8fafc);
+    border-color: var(--messaging-border, #e2e8f0);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.conversation:hover::before {
+    background: var(--premier-green, #00ff87);
+}
+
+.conversation:focus {
+    outline: none;
+    border: 2px solid var(--premier-green, #00ff87);
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+.conversationSelected {
+    background: rgba(0, 255, 135, 0.05);
+    border-color: var(--premier-green, #00ff87);
+    box-shadow: var(--shadow-md);
+}
+
+.conversationSelected::before {
+    background: var(--premier-green, #00ff87);
+}
+
+/* Modern conversation layout */
+.conversationHeader {
+    composes: flex items-center gap-3 mb-3 from global;
+}
+
+.avatarContainer {
+    composes: relative flex-shrink-0 from global;
+}
+
+.userAvatar {
+    composes: avatar-md rounded-full object-cover from global;
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--messaging-border, #e2e8f0);
+    background: var(--messaging-surface, #f8fafc);
+}
+
+.statusDot {
+    composes: absolute rounded-full from global;
+    bottom: 2px;
+    right: 2px;
+    width: 10px;
+    height: 10px;
+    background: var(--messaging-text-muted, #94a3b8);
+    border: 2px solid var(--messaging-bg, var(--white));
+}
+
+.statusDotOnline {
+    composes: status-online from global;
+}
+
+.userInfo {
+    composes: flex-1 min-w-0 from global;
+}
+
+.userName {
+    composes: text-base font-semibold truncate from global;
+    color: var(--messaging-text, #1e293b);
+    margin: 0 0 2px 0;
+    letter-spacing: -0.025em;
+}
+
+.userStatus {
+    composes: text-xs from global;
+    color: var(--messaging-text-light, #64748b);
+}
+
+.conversationMeta {
+    composes: flex flex-col items-end gap-1 from global;
+}
+
+.conversationTime {
+    composes: text-xs whitespace-nowrap from global;
+    color: var(--messaging-text-muted, #94a3b8);
+}
+
+.unreadBadge {
+    composes: badge flex-center-all text-xs from global;
+    padding: 2px 6px;
+    min-width: 18px;
+    height: 18px;
+    background: var(--premier-green, #00ff87);
+    color: var(--premier-purple, #37003c);
+    font-weight: 700;
+}
+
+/* Message preview */
+.messagePreview {
+    composes: pl-14 from global;
+}
+
+.messageText {
+    composes: text-sm line-clamp-2 m-0 from global;
+    color: var(--messaging-text-light, #64748b);
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+/* Enhanced empty states */
+.noConversations,
+.noSearchResults {
+    composes: state-empty flex flex-col items-center justify-center text-center from global;
+    padding: 9px 18px;
+    color: var(--messaging-text-light, #64748b);
+    min-height: 38px;
+}
+
+.noConversationsIcon,
+.noResultsIcon {
+    composes: icon-xl mb-4 opacity-60 from global;
+}
+
+.noConversationsTitle,
+.noResultsTitle {
+    composes: text-base font-semibold mb-2 from global;
+    color: var(--messaging-text, #1e293b);
+}
+
+.noConversationsText,
+.noResultsText {
+    composes: text-sm m-0 from global;
+    line-height: 1.5;
+    max-width: 250px;
+}
+
+/* Error state */
+.errorState {
+    composes: state-error flex flex-col items-center justify-center text-center from global;
+    padding: 9px 18px;
+    min-height: 38px;
+}
+
+.errorIcon {
+    composes: icon-xl mb-4 from global;
+}
+
+.errorTitle {
+    composes: text-base font-semibold mb-2 from global;
+    color: var(--messaging-error, #ef4444);
+}
+
+.errorText {
+    composes: text-sm mb-4 from global;
+    color: var(--messaging-text-light, #64748b);
+    line-height: 1.5;
+    max-width: 300px;
+}
+
+.retryButton {
+    composes: btn transition-all from global;
+    background: var(--premier-green, #00ff87);
+    color: var(--premier-purple, #37003c);
+    font-weight: 700;
+}
+
+.retryButton:hover {
+    background: var(--premier-green-hover, #00cc6e);
+    transform: translateY(-1px);
+}
+
+.retryButton:focus {
+    outline: none;
+    border: 2px solid var(--premier-green, #00ff87);
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+/* Loading state */
+.loadingState {
+    composes: state-loading flex flex-col items-center justify-center gap-4 from global;
+    padding: 9px 18px;
+}
+
+.loadingSpinner {
+    composes: animate-spin rounded-full from global;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--messaging-border, #e2e8f0);
+    border-top-color: var(--premier-green, #00ff87);
+}
+
+/* Spin animation in global.css */
+
+.loadingText {
+    composes: text-sm from global;
+    color: var(--messaging-text-light, #64748b);
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+    .listHeader {
+        /* Use class: p-4 */ padding: var(--space-4);
+    }
+    
+    .headerTitle {
+        font-size: 16px;
+    }
+    
+    .conversations {
+        padding: 4px 8px 12px;
+    }
+    
+    .conversation {
+        /* Use class: p-3 */ padding: var(--space-3);
+    }
+    
+    .userAvatar {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .userName {
+        font-size: 14px;
+    }
+
+    .messagePreview {
+        padding-left: 52px;
+    }
+
+    .closeButton {
+        display: flex;
+    }
+}
+
+/* Compact view for small screens */
+@media (max-width: 480px) {
+    .conversationHeader {
+        gap: 10px;
+        margin-bottom: 8px;
+    }
+    
+    .userAvatar {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .messageText {
+        font-size: 13px;
+        -webkit-line-clamp: 1;
+    }
+
+    .messagePreview {
+        padding-left: 46px;
+    }
+
+    .searchContainer {
+        margin-bottom: 6px;
+    }
+
+    .searchHelp {
+        font-size: 11px;
+    }
+}
+
+/* Accessibility enhancements */
+@media (prefers-reduced-motion: reduce) {
+    .conversation,
+    .searchBar,
+    .closeButton,
+    .clearSearchButton,
+    .retryButton {
+        transition: none;
+    }
+    
+    .loadingSpinner {
+        animation: none;
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    .conversation {
+        border: 1px solid var(--messaging-text, #1e293b);
+    }
+    
+    .conversationSelected {
+        border: 2px solid var(--premier-green, #00ff87);
+    }
+    
+    .searchBar {
+        border: 2px solid var(--messaging-text, #1e293b);
+    }
+
+    .retryButton {
+        border: 2px solid var(--premier-green, #00ff87);
+    }
+}
+
+/* Focus management */
+
+/* Print styles */
+@media print {
+    .searchContainer,
+    .closeButton,
+    .clearSearchButton,
+    .retryButton {
+        display: none;
+    }
+    
+    .conversation {
+        box-shadow: none;
+        border: 1px solid #000;
+        page-break-inside: avoid;
+    }
+}
+
+/* Dark theme support */
+@media (prefers-color-scheme: dark) {
+    .container {
+        background: var(--gray-900, #111827);
+    }
+    
+    .listHeader {
+        background: var(--gray-800, #1f2937);
+        border-bottom-color: var(--gray-700, #374151);
+        background-color: rgba(31, 41, 59, 0.98);
+    }
+    
+    .headerTitle {
+        color: var(--gray-100, #f3f4f6);
+    }
+    
+    .closeButton {
+        color: var(--gray-400, #9ca3af);
+    }
+    
+    .closeButton:hover {
+        background: var(--gray-700, #374151);
+        color: var(--gray-100, #f3f4f6);
+    }
+    
+    .closeButton:focus {
+        box-shadow: var(--shadow-md);
+    }
+    
+    .searchBar {
+        background: var(--gray-700, #374151);
+        border-color: var(--gray-600, #4b5563);
+        color: var(--gray-100, #f3f4f6);
+    }
+    
+    .searchBar:focus {
+        background: var(--gray-800, #1f2937);
+        border-color: var(--premier-green, #00ff87);
+        box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+    }
+    
+    .searchBar::placeholder {
+        color: var(--gray-400, #9ca3af);
+    }
+    
+    .searchIcon {
+        color: var(--gray-400, #9ca3af);
+    }
+    
+    .searchBar:focus + .searchIcon {
+        color: var(--premier-green, #00ff87);
+    }
+    
+    .clearSearchButton {
+        background: var(--gray-600, #4b5563);
+    }
+    
+    .clearSearchButton:hover {
+        background: var(--gray-500, #6b7280);
+    }
+    
+    .clearSearchButton:focus {
+        box-shadow: var(--shadow-md);
+    }
+    
+    .searchHelp {
+        color: var(--gray-400, #9ca3af);
+    }
+    
+    .conversations::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2);
+    }
+    
+    .conversations::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.3);
+    }
+    
+    .conversation {
+        background: var(--gray-800, #1f2937);
+        border-color: var(--gray-700, #374151);
+    }
+    
+    .conversation:hover {
+        background: var(--gray-750, #2d3748);
+        border-color: var(--gray-600, #4b5563);
+        box-shadow: var(--shadow-md);
+    }
+    
+    .conversation:focus {
+        border-color: var(--premier-green, #00ff87);
+        box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+    }
+    
+    .conversationSelected {
+        background: rgba(0, 255, 135, 0.1);
+        border-color: var(--premier-green, #00ff87);
+        box-shadow: var(--shadow-md);
+    }
+    
+    .userAvatar {
+        border-color: var(--gray-600, #4b5563);
+        background: var(--gray-700, #374151);
+    }
+    
+    .statusDot {
+        background: var(--gray-500, #6b7280);
+        border-color: var(--gray-800, #1f2937);
+    }
+    
+    .statusDot.online {
+        background: var(--premier-green, #00ff87);
+    }
+    
+    .userName {
+        color: var(--gray-100, #f3f4f6);
+    }
+    
+    .userStatus {
+        color: var(--gray-400, #9ca3af);
+    }
+    
+    .conversationTime {
+        color: var(--gray-400, #9ca3af);
+    }
+    
+    .unreadBadge {
+        background: var(--premier-green, #00ff87);
+        color: var(--premier-purple, #37003c);
+    }
+    
+    .messageText {
+        color: var(--gray-300, #d1d5db);
+    }
+    
+    .noConversations,
+    .noSearchResults {
+        color: var(--gray-400, #9ca3af);
+    }
+    
+    .noConversationsTitle,
+    .noResultsTitle {
+        color: var(--gray-200, #e5e7eb);
+    }
+    
+    .errorTitle {
+        color: var(--danger, #ef4444);
+    }
+    
+    .errorText {
+        color: var(--gray-400, #9ca3af);
+    }
+    
+    .retryButton {
+        background: var(--premier-green, #00ff87);
+        color: var(--premier-purple, #37003c);
+    }
+    
+    .retryButton:hover {
+        background: var(--premier-green-hover, #00cc6e);
+    }
+    
+    .retryButton:focus {
+        box-shadow: var(--shadow-md);
+    }
+    
+    .loadingSpinner {
+        border-color: var(--gray-700, #374151);
+        border-top-color: var(--premier-green, #00ff87);
+    }
+    
+    .loadingText {
+        color: var(--gray-400, #9ca3af);
+    }
+}

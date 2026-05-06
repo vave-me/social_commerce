@@ -1,0 +1,194 @@
+/* @keyframes slideIn removed - using global.css */
+
+.panelContainer {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 320px;
+    min-height: 38px;
+    background: var(--color-panel-bg);
+    border: 1px solid var(--color-panel-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    animation: slideIn 0.3s ease;
+    position: relative;
+}
+
+.headerRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: var(--color-header-bg);
+    border-bottom: 1px solid var(--color-panel-border);
+}
+
+.backButton {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    color: #37003c;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.backButton svg {
+    font-size: 14px;
+}
+
+.backButton:hover {
+    color: #00ff87;
+    transform: translateX(-2px);
+}
+
+.backButton:focus {
+    outline: none;
+    color: #00ff87;
+    text-decoration: underline;
+    text-decoration-color: #00ff87;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+.currentCategoryTitle {
+    flex: 1;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--color-text);
+    text-align: center;
+}
+
+.contentArea {
+    flex: 1;
+    /* Use class: p-3 */ padding: var(--space-3);
+    flex-direction: column;
+    gap: 8px;
+}
+
+.loadingMsg {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.errorMsg {
+    font-size: 14px;
+    color: var(--color-error);
+    margin-top: 8px;
+}
+
+.noSubcatMsg {
+    font-size: 14px;
+    color: #6b7280;
+    margin-top: 8px;
+}
+
+.subcatList {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 260px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #00ff87 transparent;
+}
+
+.subcatList::-webkit-scrollbar {
+    width: 6px;
+}
+
+.subcatList::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.subcatList::-webkit-scrollbar-thumb {
+    background: #00ff87;
+    border-radius: 3px;
+}
+
+.subcatList::-webkit-scrollbar-thumb:hover {
+    background: #00cc6e;
+}
+
+.subcatItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: var(--radius-base);
+    cursor: pointer;
+    background: var(--color-panel-bg);
+    transition: background-color 0.1s ease-in-out;
+}
+
+.subcatItem:hover {
+    background: rgba(0, 255, 135, 0.1);
+    border-left: 3px solid #00ff87;
+    padding-left: 5px;
+}
+
+.subcatItem:focus {
+    outline: none;
+    background: rgba(0, 255, 135, 0.15);
+    box-shadow: inset 0 0 0 2px #00ff87;
+}
+
+.subcatItem svg {
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .panelContainer {
+        background: var(--gray-800);
+        border-color: var(--gray-700);
+        box-shadow: var(--shadow-md);
+    }
+
+    .headerRow {
+        background: var(--gray-900);
+        border-bottom-color: var(--gray-700);
+    }
+
+    .backButton {
+        color: #00ff87;
+    }
+
+    .backButton:hover {
+        color: #00cc6e;
+    }
+
+    .currentCategoryTitle {
+        color: var(--gray-50);
+    }
+
+    .loadingMsg {
+        color: var(--gray-400);
+    }
+
+    .errorMsg {
+        color: var(--danger);
+    }
+
+    .noSubcatMsg {
+        color: var(--gray-400);
+    }
+
+    .subcatItem {
+        background: var(--gray-800);
+        color: var(--gray-200);
+    }
+
+    .subcatItem:hover {
+        background: var(--gray-700);
+    }
+
+    .subcatItem svg {
+        color: var(--gray-400);
+    }
+
+}

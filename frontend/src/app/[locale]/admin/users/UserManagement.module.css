@@ -1,0 +1,902 @@
+/* ===============================================================================
+   USER MANAGEMENT - PREMIUM STANDALONE STYLES
+   Professional, elegant admin interface with WCAG 2.1 compliance
+   =============================================================================== */
+
+/* ===== PAGE LAYOUT ===== */
+.container {
+  min-height: 100vh;
+  background: var(--admin-bg-secondary);
+  padding: var(--admin-spacing-xl);
+}
+
+.content {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: var(--admin-bg-primary);
+  border: 1px solid var(--admin-border-primary);
+  border-radius: var(--admin-radius-lg);
+  padding: var(--admin-spacing-xl);
+  margin-bottom: var(--admin-spacing-xl);
+  box-shadow: var(--admin-shadow-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--admin-spacing-xl);
+}
+
+.headerLeft {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--admin-text-primary);
+  margin: 0 0 0.5rem 0;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--admin-text-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-spacing-md);
+}
+
+/* ===== BUTTONS ===== */
+.primaryButton,
+.secondaryButton,
+.iconButton,
+.dangerButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--admin-spacing-sm);
+  padding: 0 var(--admin-spacing-lg);
+  height: 2.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: var(--admin-radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+  text-decoration: none;
+  white-space: nowrap;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.primaryButton {
+  background: var(--admin-primary);
+  color: var(--admin-text-inverse);
+  border-color: var(--admin-primary);
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: var(--admin-primary-hover);
+  border-color: var(--admin-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--admin-shadow-md);
+}
+
+.primaryButton:focus-visible {
+  outline: 2px solid var(--admin-border-focus);
+  outline-offset: 2px;
+}
+
+.secondaryButton {
+  background: var(--admin-bg-primary);
+  color: var(--admin-text-primary);
+  border-color: var(--admin-border-secondary);
+}
+
+.secondaryButton:hover:not(:disabled) {
+  background: var(--admin-bg-tertiary);
+  border-color: var(--admin-border-primary);
+}
+
+.iconButton {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  background: var(--admin-bg-tertiary);
+  color: var(--admin-text-secondary);
+  border-color: var(--admin-border-primary);
+}
+
+.iconButton:hover:not(:disabled) {
+  background: var(--admin-bg-secondary);
+  color: var(--admin-text-primary);
+  border-color: var(--admin-border-secondary);
+}
+
+.dangerButton {
+  background: var(--admin-danger);
+  color: var(--admin-text-inverse);
+  border-color: var(--admin-danger);
+}
+
+.dangerButton:hover:not(:disabled) {
+  background: var(--admin-danger-hover);
+  border-color: var(--admin-danger-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--admin-shadow-md);
+}
+
+/* ===== STATS CARDS ===== */
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--admin-spacing-lg);
+  margin-bottom: var(--admin-spacing-xl);
+}
+
+.statCard {
+  background: var(--admin-bg-primary);
+  border: 1px solid var(--admin-border-primary);
+  border-radius: var(--admin-radius-lg);
+  padding: var(--admin-spacing-lg);
+  box-shadow: var(--admin-shadow-sm);
+  transition: all var(--admin-transition-base);
+  display: flex;
+  align-items: center;
+  gap: var(--admin-spacing-lg);
+  cursor: pointer;
+}
+
+.statCard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--admin-shadow-lg);
+}
+
+.statIcon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--admin-radius-lg);
+  flex-shrink: 0;
+  transition: all var(--admin-transition-base);
+}
+
+.statIconTotal {
+  background: var(--admin-primary-light);
+  color: var(--admin-primary);
+}
+
+.statIconActive {
+  background: var(--admin-success-light);
+  color: var(--admin-success);
+}
+
+.statIconInactive {
+  background: var(--admin-danger-light);
+  color: var(--admin-danger);
+}
+
+.statIconNew {
+  background: var(--admin-info-light);
+  color: var(--admin-info);
+}
+
+.statContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.statValue {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--admin-text-primary);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.25rem;
+}
+
+.statLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--admin-text-secondary);
+}
+
+/* ===== CONTROLS SECTION ===== */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--admin-spacing-lg);
+  margin-bottom: var(--admin-spacing-xl);
+  flex-wrap: wrap;
+}
+
+.controlsLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-spacing-md);
+  flex: 1;
+  min-width: 0;
+}
+
+.searchContainer {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+}
+
+.searchInput {
+  width: 100%;
+  height: 2.5rem;
+  padding: 0 var(--admin-spacing-md);
+  padding-left: 2.75rem;
+  font-size: 0.875rem;
+  color: var(--admin-text-primary);
+  background: var(--admin-bg-primary);
+  border: 1px solid var(--admin-border-primary);
+  border-radius: var(--admin-radius-md);
+  transition: all var(--admin-transition-fast);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--admin-border-focus);
+  box-shadow: 0 0 0 3px var(--admin-primary-light);
+}
+
+.searchIcon {
+  position: absolute;
+  left: var(--admin-spacing-md);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--admin-text-tertiary);
+  pointer-events: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.filterDropdown {
+  width: auto;
+  min-width: 140px;
+  height: 2.5rem;
+  padding: 0 2.5rem 0 var(--admin-spacing-md);
+  font-size: 0.875rem;
+  color: var(--admin-text-primary);
+  background: var(--admin-bg-primary);
+  border: 1px solid var(--admin-border-primary);
+  border-radius: var(--admin-radius-md);
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%236b7280' d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  appearance: none;
+}
+
+.controlsRight {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-spacing-sm);
+}
+
+/* ===== USER TABLE ===== */
+.tableContainer {
+  background: var(--admin-bg-primary);
+  border: 1px solid var(--admin-border-primary);
+  border-radius: var(--admin-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--admin-shadow-sm);
+}
+
+.tableHeader {
+  background: var(--admin-bg-tertiary);
+  border-bottom: 1px solid var(--admin-border-primary);
+}
+
+.tableHeaderRow {
+  display: grid;
+  grid-template-columns: 60px minmax(200px, 1fr) 180px 120px 120px 140px 120px;
+  align-items: center;
+  padding: var(--admin-spacing-md) var(--admin-spacing-lg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--admin-text-tertiary);
+}
+
+.tableBody {
+  display: flex;
+  flex-direction: column;
+}
+
+.tableRow {
+  display: grid;
+  grid-template-columns: 60px minmax(200px, 1fr) 180px 120px 120px 140px 120px;
+  align-items: center;
+  padding: var(--admin-spacing-md) var(--admin-spacing-lg);
+  border-bottom: 1px solid var(--admin-border-primary);
+  transition: background var(--admin-transition-fast);
+  cursor: pointer;
+}
+
+.tableRow:hover {
+  background: var(--admin-bg-tertiary);
+}
+
+.tableRow:last-child {
+  border-bottom: none;
+}
+
+.tableCell {
+  font-size: 0.875rem;
+  color: var(--admin-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* User Cell Specific Styles */
+.checkboxCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox {
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1px solid var(--admin-border-primary);
+  border-radius: var(--admin-radius-sm);
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+}
+
+.checkbox:checked {
+  background: var(--admin-primary);
+  border-color: var(--admin-primary);
+}
+
+.userCell {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-spacing-md);
+}
+
+.userAvatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--admin-radius-full);
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--admin-bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--admin-text-secondary);
+  border: 2px solid var(--admin-border-primary);
+}
+
+.userAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.userDetails {
+  flex: 1;
+  min-width: 0;
+}
+
+.userName {
+  font-weight: 600;
+  color: var(--admin-text-primary);
+  margin-bottom: 0.125rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.userEmail {
+  font-size: 0.75rem;
+  color: var(--admin-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Status Badge */
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: var(--admin-radius-full);
+  transition: all var(--admin-transition-fast);
+}
+
+.statusActive {
+  background: var(--admin-success-light);
+  color: var(--admin-success);
+  border: 1px solid var(--admin-success);
+}
+
+.statusInactive {
+  background: var(--admin-danger-light);
+  color: var(--admin-danger);
+  border: 1px solid var(--admin-danger);
+}
+
+.statusPending {
+  background: var(--admin-warning-light);
+  color: var(--admin-warning);
+  border: 1px solid var(--admin-warning);
+}
+
+.statusSuspended {
+  background: var(--admin-danger-light);
+  color: var(--admin-danger);
+  border: 1px solid var(--admin-danger);
+}
+
+/* Role Badge */
+.roleBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: var(--admin-radius-full);
+  transition: all var(--admin-transition-fast);
+}
+
+.roleAdmin {
+  background: var(--admin-primary-light);
+  color: var(--admin-primary);
+  border: 1px solid var(--admin-primary);
+}
+
+.roleUser {
+  background: var(--admin-bg-tertiary);
+  color: var(--admin-text-secondary);
+  border: 1px solid var(--admin-border-primary);
+}
+
+.roleModerator {
+  background: var(--admin-info-light);
+  color: var(--admin-info);
+  border: 1px solid var(--admin-info);
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-spacing-xs);
+}
+
+.actionButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  min-width: 32px;
+  min-height: 32px;
+  background: transparent;
+  color: var(--admin-text-secondary);
+  border: 1px solid transparent;
+  border-radius: var(--admin-radius-md);
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+}
+
+.actionButton:hover {
+  background: var(--admin-bg-tertiary);
+  color: var(--admin-text-primary);
+}
+
+/* ===== BULK ACTIONS ===== */
+.bulkActions {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-spacing-md);
+  padding: var(--admin-spacing-md) var(--admin-spacing-lg);
+  background: var(--admin-info-light);
+  border: 1px solid var(--admin-info);
+  border-radius: var(--admin-radius-md);
+  margin-bottom: var(--admin-spacing-lg);
+  animation: slideDown 0.2s ease-out;
+}
+
+.bulkActionsText {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--admin-info);
+}
+
+.bulkActionButtons {
+  display: flex;
+  gap: var(--admin-spacing-sm);
+}
+
+.bulkActionButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--admin-spacing-sm);
+  padding: 0 var(--admin-spacing-md);
+  height: 2rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: var(--admin-radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+  background: var(--admin-info);
+  color: white;
+  border-color: var(--admin-info);
+}
+
+.bulkActionButton:hover:not(:disabled) {
+  background: var(--admin-info-hover);
+  border-color: var(--admin-info-hover);
+}
+
+/* ===== PAGINATION ===== */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--admin-spacing-lg);
+  border-top: 1px solid var(--admin-border-primary);
+}
+
+.paginationInfo {
+  font-size: 0.875rem;
+  color: var(--admin-text-secondary);
+}
+
+.paginationControls {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-spacing-sm);
+}
+
+.paginationButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 var(--admin-spacing-sm);
+  background: transparent;
+  color: var(--admin-text-secondary);
+  border: 1px solid transparent;
+  border-radius: var(--admin-radius-md);
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.paginationButton:hover {
+  background: var(--admin-bg-tertiary);
+  color: var(--admin-text-primary);
+}
+
+.paginationButton.active {
+  background: var(--admin-primary);
+  color: white;
+}
+
+/* ===== LOADING STATES ===== */
+.loadingContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--admin-spacing-2xl);
+}
+
+.spinner {
+  display: inline-block;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--admin-border-primary);
+  border-top-color: var(--admin-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.skeletonRow {
+  display: grid;
+  grid-template-columns: 60px minmax(200px, 1fr) 180px 120px 120px 140px 120px;
+  align-items: center;
+  padding: var(--admin-spacing-md) var(--admin-spacing-lg);
+  gap: var(--admin-spacing-md);
+}
+
+.skeletonCell {
+  background: linear-gradient(
+    90deg,
+    var(--admin-bg-tertiary) 0%,
+    var(--admin-bg-secondary) 50%,
+    var(--admin-bg-tertiary) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton 1.5s ease-in-out infinite;
+  border-radius: var(--admin-radius-md);
+  height: 1rem;
+}
+
+/* ===== EMPTY STATE ===== */
+.emptyState {
+  text-align: center;
+  padding: var(--admin-spacing-2xl);
+}
+
+.emptyStateIcon {
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto var(--admin-spacing-lg);
+  color: var(--admin-text-tertiary);
+}
+
+.emptyStateTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--admin-text-primary);
+  margin: 0 0 var(--admin-spacing-sm) 0;
+}
+
+.emptyStateText {
+  font-size: 0.875rem;
+  color: var(--admin-text-secondary);
+  margin: 0 0 var(--admin-spacing-xl) 0;
+}
+
+/* ===== MODALS ===== */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: var(--admin-spacing-lg);
+}
+
+.modal {
+  background: var(--admin-bg-primary);
+  border-radius: var(--admin-radius-lg);
+  box-shadow: var(--admin-shadow-xl);
+  width: 100%;
+  max-width: 32rem;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modalHeader {
+  padding: var(--admin-spacing-lg);
+  border-bottom: 1px solid var(--admin-border-primary);
+}
+
+.modalTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--admin-text-primary);
+  margin: 0;
+}
+
+.modalContent {
+  padding: var(--admin-spacing-lg);
+}
+
+.modalFooter {
+  padding: var(--admin-spacing-lg);
+  border-top: 1px solid var(--admin-border-primary);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--admin-spacing-md);
+}
+
+/* Form in Modal */
+.formGroup {
+  margin-bottom: var(--admin-spacing-lg);
+}
+
+.formLabel {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--admin-text-primary);
+  margin-bottom: var(--admin-spacing-sm);
+}
+
+.formInput {
+  width: 100%;
+  height: 2.5rem;
+  padding: 0 var(--admin-spacing-md);
+  font-size: 0.875rem;
+  color: var(--admin-text-primary);
+  background: var(--admin-bg-primary);
+  border: 1px solid var(--admin-border-primary);
+  border-radius: var(--admin-radius-md);
+  transition: all var(--admin-transition-fast);
+}
+
+.formInput:focus {
+  outline: none;
+  border-color: var(--admin-border-focus);
+  box-shadow: 0 0 0 3px var(--admin-primary-light);
+}
+
+.formError {
+  font-size: 0.75rem;
+  color: var(--admin-danger);
+  margin-top: var(--admin-spacing-xs);
+}
+
+.formHelperText {
+  font-size: 0.75rem;
+  color: var(--admin-text-tertiary);
+  margin-top: var(--admin-spacing-xs);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes skeleton {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .header {
+    flex-direction: column;
+    gap: var(--admin-spacing-lg);
+  }
+  
+  .headerActions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  
+  .statsRow {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+  
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .controlsLeft {
+    width: 100%;
+  }
+  
+  .searchContainer {
+    max-width: none;
+  }
+  
+  .tableHeaderRow,
+  .tableRow {
+    grid-template-columns: 40px 1fr 100px 80px;
+  }
+  
+  /* Hide less important columns on mobile */
+  .tableHeaderRow > *:nth-child(5),
+  .tableHeaderRow > *:nth-child(6),
+  .tableRow > *:nth-child(5),
+  .tableRow > *:nth-child(6) {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: var(--admin-spacing-md);
+  }
+  
+  .statsRow {
+    grid-template-columns: 1fr;
+  }
+  
+  .bulkActions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .pagination {
+    flex-direction: column;
+    gap: var(--admin-spacing-md);
+    align-items: flex-start;
+  }
+}
+
+/* ===== DARK MODE ===== */
+@media (prefers-color-scheme: dark) {
+  .container {
+    background: var(--admin-bg-secondary);
+  }
+  
+  .userAvatar {
+    background: var(--admin-bg-tertiary);
+    border-color: var(--admin-border-secondary);
+  }
+  
+  .bulkActions {
+    background: rgba(14, 165, 233, 0.1);
+    border-color: rgba(14, 165, 233, 0.3);
+  }
+  
+  .bulkActionsText {
+    color: #38bdf8;
+  }
+  
+  .bulkActionButton {
+    background: #0891b2;
+    border-color: #0891b2;
+  }
+  
+  .bulkActionButton:hover:not(:disabled) {
+    background: #0e7490;
+    border-color: #0e7490;
+  }
+  
+  .filterDropdown {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%23d1d5db' d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+  }
+}
+
+/* ===== FOCUS MANAGEMENT ===== */
+.checkbox:focus-visible,
+.actionButton:focus-visible,
+.paginationButton:focus-visible {
+  outline: 2px solid var(--admin-border-focus);
+  outline-offset: 2px;
+}
+
+/* ===== LOADING ANIMATIONS ===== */
+.tableRow.loading {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.refreshing {
+  animation: spin 1s linear infinite;
+}

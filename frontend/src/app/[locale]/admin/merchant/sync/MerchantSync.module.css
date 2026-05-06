@@ -1,0 +1,728 @@
+/* ===== MERCHANT SYNC - PROFESSIONAL DESIGN ===== */
+/* Product synchronization interface for Google Merchant Center */
+
+/* ===== MAIN CONTAINER ===== */
+.container {
+  max-width: 1400px; /* Constrained to application max-width */
+  margin: 0 auto;
+  /* Use class: p-4 */ padding: var(--space-4);
+  background: #f8fafc;
+}
+
+/* ===== HEADER SECTION ===== */
+.header {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 9px 18px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.headerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.backButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: #6b7280;
+  font-size: 14px;
+  cursor: pointer;
+  /* Use class: p-2 */ padding: var(--space-2);
+  width: fit-content;
+}
+
+.backButton:hover {
+  color: #374151;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.headerActions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.settingsButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+  border-radius: var(--radius-lg);
+  color: #374151;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.settingsButton:hover {
+  background: #e5e7eb;
+  border-color: #9ca3af;
+}
+
+/* ===== CONTROLS PANEL ===== */
+.controlsPanel {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 9px 18px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.controlsLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.syncModeSelector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.syncModeSelector label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.syncModeSelector select {
+  /* Use class: p-2 */ padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: #374151;
+  font-size: 14px;
+  min-width: 140px;
+}
+
+.bulkSyncButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: #3b82f6;
+  border: none;
+  border-radius: var(--radius-lg);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.bulkSyncButton:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+.bulkSyncButton:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.controlsRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.searchBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchBox svg {
+  position: absolute;
+  left: 10px;
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+.searchInput {
+  /* Use class: p-2 */ padding: var(--space-2);
+  border: 1px solid #d1d5db;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  width: 200px;
+  background: var(--white);
+}
+
+.filterSelect {
+  /* Use class: p-2 */ padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: #374151;
+  font-size: 14px;
+  min-width: 120px;
+}
+
+/* ===== PROGRESS SECTION ===== */
+.progressSection {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 9px 18px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid #e5e7eb;
+}
+
+.progressInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #374151;
+}
+
+.progressBarContainer {
+  width: 100%;
+  height: 8px;
+  background: #f3f4f6;
+  border-radius: var(--radius-base);
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  background: #3b82f6;
+  border-radius: var(--radius-base);
+  transition: width 0.3s ease;
+}
+
+/* ===== STATS GRID ===== */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.statCard {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.statCard:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.statIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.statContent {
+  flex: 1;
+}
+
+.statValue {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.2;
+}
+
+.statLabel {
+  font-size: 14px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+/* ===== PRODUCT LIST ===== */
+.productList {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+}
+
+.listHeader {
+  padding: 9px 18px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f9fafb;
+}
+
+.selectAll {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.selectAll input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+
+.listStats {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.syncList {
+  display: flex;
+  flex-direction: column;
+}
+
+.syncItemContainer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 24px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.syncItemContainer:last-child {
+  border-bottom: none;
+}
+
+.productCheckbox {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.syncItem {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  /* Use class: p-4 */ padding: var(--space-4);
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.productImage {
+  width: 48px;
+  height: 48px;
+  background: #f3f4f6;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.productImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.productDetails {
+  flex: 1;
+}
+
+.productName {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 4px 0;
+  line-height: 1.3;
+}
+
+.productId {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 0 0 2px 0;
+}
+
+.productPrice {
+  font-size: 14px;
+  font-weight: 600;
+  color: #059669;
+  margin: 0;
+}
+
+.syncStatus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 120px;
+}
+
+.lastSync {
+  font-size: 11px;
+  color: #9ca3af;
+  text-align: center;
+}
+
+.syncProgress {
+  width: 140px;
+  display: flex;
+  justify-content: center;
+}
+
+.syncActions {
+  display: flex;
+  gap: 8px;
+}
+
+.syncButton {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  background: #3b82f6;
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.syncButton:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+.syncButton:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.viewButton,
+.menuButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: #f3f4f6;
+  border: none;
+  border-radius: var(--radius-md);
+  color: #6b7280;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.viewButton:hover,
+.menuButton:hover {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.progressFill {
+  width: 100%;
+  height: 4px;
+  background: #3b82f6;
+  border-radius: 2px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ===== STATUS BADGES ===== */
+.statusBadge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: var(--radius-md);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.statusSuccess {
+  background: rgba(34, 197, 94, 0.1);
+  color: #059669;
+}
+
+.statusPending,
+.statusQueued {
+  background: rgba(245, 158, 11, 0.1);
+  color: #d97706;
+}
+
+.statusError {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+}
+
+.statusUnknown {
+  background: rgba(107, 114, 128, 0.1);
+  color: #6b7280;
+}
+
+/* ===== EMPTY STATE ===== */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 9px 18px;
+  color: #6b7280;
+}
+
+.emptyState h3 {
+  margin: 16px 0 8px 0;
+  color: #374151;
+  font-size: 18px;
+}
+
+.emptyState p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* ===== LOADING STATE ===== */
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 9px 18px;
+  color: #6b7280;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid #e5e7eb;
+}
+
+.loadingContainer h2 {
+  margin: 16px 0 8px 0;
+  color: #374151;
+  font-size: 18px;
+}
+
+.loadingContainer p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* ===== ERROR STATE ===== */
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 9px 18px;
+  color: #6b7280;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid #e5e7eb;
+}
+
+.errorState h2 {
+  margin: 16px 0 8px 0;
+  color: #374151;
+  font-size: 18px;
+}
+
+.errorState p {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+}
+
+/* ===== ANIMATIONS ===== */
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+/* @keyframes spin removed - using global.css */
+
+/* @keyframes pulse removed - using global.css */
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .container {
+    /* Use class: p-3 */ padding: var(--space-3);
+    gap: 16px;
+  }
+
+  .headerActions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .controlsPanel {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .controlsLeft,
+  .controlsRight {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .syncItem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .syncStatus {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .syncProgress {
+    width: 100%;
+  }
+
+  .syncActions {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .listHeader {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .selectAll {
+    justify-content: center;
+  }
+
+} 
+/* ===== ACCESSIBILITY ENHANCEMENTS ===== */
+@media (prefers-reduced-motion: reduce) {
+  .container,
+  .container.statCard:hover,
+  .actionButton:hover {
+    transform: none !important;
+  }
+}
+
+@media (prefers-contrast: high) {
+  .statusBadge,
+  .actionButton {
+    border-width: var(--border-width-2);
+  }
+  
+  .container {
+    background: var(--bg-primary);
+  }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  .container {
+    background: var(--bg-primary);
+    box-shadow: none;
+  }
+  
+  .headerActions,
+  .actionsCell,
+  .pagination,
+  .refreshButton,
+  .createButton,
+  .addButton,
+  .exportButton,
+  .actionButton {
+    display: none !important;
+  }
+  
+  .table {
+    break-inside: avoid;
+  }
+  
+  .header,
+  .statsGrid {
+    break-after: avoid;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {.container,
+  .wrapper,
+  .card,
+  .panel {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+  }
+  
+  .input,
+  .textarea,
+  .select {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+  }
+  
+  .btn,
+  .button {
+    background: var(--premier-green);
+    color: var(--gray-950);
+    border-color: var(--premier-green);
+  }
+
+.button:focus-visible {
+  outline: 2px solid var(--premier-purple);
+  outline-offset: 2px;
+}
+  
+  .btn:hover,
+  .button:hover {
+    background: var(--premier-green-hover);
+    border-color: var(--premier-green-hover);
+  }
+}

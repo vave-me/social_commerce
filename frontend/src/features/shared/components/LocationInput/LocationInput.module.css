@@ -1,0 +1,514 @@
+/* LocationInput CSS Module */
+
+.locationInputContainer {
+    position: relative;
+    width: 100%;
+}
+
+/* Label Styles */
+.label {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: var(--space-2);
+}
+
+.label.required::after {
+    content: " *";
+    color: #ef4444;
+}
+
+/* Input Container */
+.inputContainer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.inputWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Input Styles */
+.input {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    padding-left: var(--space-10); /* Space for icon */
+    padding-right: var(--space-10); /* Space for clear button */
+    border: 1px solid #d1d5db;
+    border-radius: var(--radius-md);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    color: #374151;
+    background-color: var(--white);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.input:focus {
+    outline: none;
+    border-color: var(--premier-green);
+    box-shadow: var(--shadow-md);
+}
+
+.input:disabled {
+    background-color: #f9fafb;
+    color: #6b7280;
+    cursor: not-allowed;
+}
+
+.input::placeholder {
+    color: #9ca3af;
+}
+
+/* Input States */
+.inputError {
+    border-color: #ef4444;
+}
+
+.inputError:focus {
+    border-color: #ef4444;
+    box-shadow: var(--shadow-md);
+}
+
+.inputSuccess {
+    border-color: var(--premier-green);
+}
+
+.inputSuccess:focus {
+    border-color: var(--premier-green);
+    box-shadow: var(--shadow-md);
+}
+
+/* Input Icon */
+.inputIcon {
+    position: absolute;
+    left: var(--space-3);
+    color: #6b7280;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Loading Icon */
+.loadingIcon {
+    position: absolute;
+    right: var(--space-3);
+    color: #6b7280;
+    animation: spin 1s linear infinite;
+}
+
+/* @keyframes spin removed - using global.css */
+
+/* Clear Button */
+.clearButton {
+    position: absolute;
+    right: var(--space-3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-6);
+    height: var(--space-6);
+    background: none;
+    border: none;
+    border-radius: var(--radius-sm);
+    color: #6b7280;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.clearButton:hover {
+    color: #374151;
+    background-color: #f3f4f6;
+}
+
+.clearButton:focus {
+    outline: none;
+    box-shadow: var(--shadow-md);
+}
+
+/* Action Buttons */
+.actionButtons {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+}
+
+.locationButton,
+.clearLocationButton {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    border: 1px solid #d1d5db;
+    background-color: var(--white);
+    color: #374151;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.locationButton:hover:not(:disabled) {
+    background-color: #f9fafb;
+    border-color: #9ca3af;
+}
+
+.locationButton:focus {
+    outline: none;
+    box-shadow: var(--shadow-md);
+}
+
+.locationButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.activeLocationButton {
+    background-color: #dbeafe;
+    border-color: #3b82f6;
+    color: #1d4ed8;
+}
+
+.activeLocationButton:hover:not(:disabled) {
+    background-color: #bfdbfe;
+    border-color: #2563eb;
+}
+
+.clearLocationButton {
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+.clearLocationButton:hover:not(:disabled) {
+    background-color: #fee2e2;
+    border-color: #fca5a5;
+}
+
+/* Error Message */
+.errorMessage {
+    margin-top: 0.5rem;
+    padding: var(--space-2) var(--space-3);
+    border-left: var(--space-px) solid #ef4444;
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: var(--text-sm);
+}
+
+/* Location Confirmation */
+.locationConfirmation {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: 0.5rem;
+    padding: var(--space-2) var(--space-3);
+    background-color: #d1fae5;
+    border: 1px solid #a7f3d0;
+    border-radius: var(--radius-sm);
+    color: #047857;
+    font-size: var(--text-sm);
+    font-weight: 500;
+}
+
+/* Suggestions List */
+.suggestionsList {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: var(--z-dropdown);
+    margin-top: var(--space-1);
+    background: var(--white);
+    border: 1px solid #e5e7eb;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    max-height: calc(var(--space-12) * 4.17);
+    overflow-y: auto;
+}
+
+.suggestionItem {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 0.75rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.suggestionItem:last-child {
+    border-bottom: none;
+}
+
+.suggestionItem:hover,
+.suggestionActive {
+    background-color: #f3f4f6;
+}
+
+.suggestionIcon {
+    color: #9ca3af;
+    flex-shrink: 0;
+}
+
+.suggestionContent {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-0);
+    flex: 1;
+    min-width: 0;
+}
+
+.suggestionCity {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: #374151;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.suggestionCoords {
+    font-size: var(--text-xs);
+    color: #6b7280;
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+    .actionButtons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .locationButton,
+    .clearLocationButton {
+        justify-content: center;
+    }
+    
+    .input {
+        padding: var(--space-2) var(--space-3);
+        padding-left: var(--space-9);
+        padding-right: var(--space-9);
+        font-size: var(--text-sm);
+    }
+    
+    .inputIcon {
+        left: var(--space-2);
+    }
+    
+    .loadingIcon,
+    .clearButton {
+        right: var(--space-2);
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .input {
+        border-width: 2px;
+    }
+    
+    .suggestionItem:hover,
+    .suggestionActive {
+        background-color: #e5e7eb;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .input,
+    .locationButton,
+    .clearLocationButton,
+    .suggestionItem {
+        transition: none;
+    }
+    
+    .loadingIcon {
+        animation: none;
+    }
+}
+
+/* =================================================================
+   DARK THEME SUPPORT
+   ================================================================= */
+
+@media (prefers-color-scheme: dark) {
+    .label {
+        color: #f3f4f6;
+    }
+
+    .label.required::after {
+        color: #ef4444;
+    }
+
+    .input {
+        background-color: #374151;
+        border-color: #4b5563;
+        color: #f3f4f6;
+    }
+
+    .input:focus {
+        border-color: #60a5fa;
+        box-shadow: var(--shadow-md);
+    }
+
+    .input:disabled {
+        background-color: #1f2937;
+        color: #9ca3af;
+    }
+
+    .input::placeholder {
+        color: #6b7280;
+    }
+
+    .inputError {
+        border-color: #ef4444;
+    }
+
+    .inputError:focus {
+        border-color: #ef4444;
+        box-shadow: var(--shadow-md);
+    }
+
+    .inputSuccess {
+        border-color: var(--premier-green);
+    }
+
+    .inputSuccess:focus {
+        border-color: var(--premier-green);
+        box-shadow: var(--shadow-md);
+    }
+
+    .inputIcon {
+        color: #9ca3af;
+    }
+
+    .loadingIcon {
+        color: #9ca3af;
+    }
+
+    .clearButton {
+        color: #9ca3af;
+    }
+
+    .clearButton:hover {
+        color: #f3f4f6;
+        background-color: #4b5563;
+    }
+
+    .clearButton:focus {
+        box-shadow: var(--shadow-md);
+    }
+
+    .locationButton,
+    .clearLocationButton {
+        background-color: #374151;
+        border-color: #4b5563;
+        color: #f3f4f6;
+    }
+
+    .locationButton:hover:not(:disabled) {
+        background-color: #4b5563;
+        border-color: #6b7280;
+    }
+
+    .locationButton:focus {
+        box-shadow: var(--shadow-md);
+    }
+
+    .activeLocationButton {
+        background-color: rgba(59, 130, 246, 0.2);
+        border-color: #60a5fa;
+        color: #60a5fa;
+    }
+
+    .activeLocationButton:hover:not(:disabled) {
+        background-color: rgba(59, 130, 246, 0.3);
+        border-color: #3b82f6;
+    }
+
+    .clearLocationButton {
+        color: #ef4444;
+        border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .clearLocationButton:hover:not(:disabled) {
+        background-color: rgba(239, 68, 68, 0.1);
+        border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    .errorMessage {
+        background-color: rgba(239, 68, 68, 0.1);
+        border-left-color: #ef4444;
+        color: #ef4444;
+    }
+
+    .locationConfirmation {
+        background-color: rgba(16, 185, 129, 0.1);
+        border-color: rgba(16, 185, 129, 0.3);
+        color: var(--premier-green);
+    }
+
+    .suggestionsList {
+        background-color: #374151;
+        border-color: #4b5563;
+        box-shadow: var(--shadow-md);
+    }
+
+    .suggestionItem {
+        border-bottom-color: #4b5563;
+    }
+
+    .suggestionItem:hover,
+    .suggestionActive {
+        background-color: #4b5563;
+    }
+
+    .suggestionIcon {
+        color: #9ca3af;
+    }
+
+    .suggestionCity {
+        color: #f3f4f6;
+    }
+
+    .suggestionCoords {
+        color: #9ca3af;
+    }
+}
+
+/* =================================================================
+   ENHANCED HIGH CONTRAST MODE FOR DARK THEME
+   ================================================================= */
+
+@media (prefers-color-scheme: dark) and (prefers-contrast: high) {
+    .input {
+        border-width: 2px;
+        border-color: #6b7280;
+    }
+
+    .input:focus {
+        border-color: #60a5fa;
+        border-width: 3px;
+    }
+
+    .locationButton,
+    .clearLocationButton {
+        border-width: 2px;
+    }
+
+    .suggestionItem:hover,
+    .suggestionActive {
+        background-color: #6b7280;
+    }
+
+    .errorMessage {
+        border-left-width: 4px;
+    }
+
+    .locationConfirmation {
+        border-width: 2px;
+    }
+} 

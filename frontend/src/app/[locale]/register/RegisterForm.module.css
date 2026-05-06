@@ -1,0 +1,470 @@
+/* RegisterForm.module.css - Premier League Professional Design */
+
+/* Container */
+.container {
+    min-height: 100vh;
+    background: var(--surface-primary);
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+}
+
+/* Top accent bar - Premier League style */
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--premier-purple);
+    z-index: 2;
+}
+
+/* Navigation Header */
+.navHeader {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 16px;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+    background: transparent;
+}
+
+.closeButton {
+    width: 40px;
+    height: 40px;
+    background: var(--surface-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transition-all);
+    color: var(--text-secondary);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.closeButton:hover {
+    background: var(--surface-secondary);
+    border-color: var(--premier-purple);
+    color: var(--premier-purple);
+    transform: scale(1.05);
+}
+
+.closeButton:focus {
+    outline: none;
+    box-shadow: var(--shadow-md);
+}
+
+.closeButton svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Logo/Brand */
+.brandLogo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+}
+
+/* Section */
+.section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1400px;
+    flex-wrap: wrap;
+    gap: 60px;
+    padding: 9px 18px 24px;
+    position: relative;
+    z-index: 2;
+    margin: 0 auto;
+}
+
+@media (max-width: 992px) {
+    .section {
+        flex-direction: column;
+        gap: 40px;
+        padding: 60px 16px 16px;
+    }
+}
+
+/* Hero */
+.hero {
+    flex: 1;
+    min-width: 320px;
+    max-width: 520px;
+    padding: 0 20px;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+}
+
+.hero h1::after {
+    content: '.';
+    color: var(--premier-green);
+    font-size: 1.2em;
+}
+
+.hero p {
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    max-width: 440px;
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 36px;
+        margin-bottom: 16px;
+    }
+    
+    .hero p {
+        font-size: 15px;
+    }
+}
+
+/* FormWrapper */
+.formWrapper {
+    flex: 1;
+    min-width: 320px;
+    max-width: 480px;
+    z-index: 10;
+    width: 100%;
+}
+
+/* Form */
+.form {
+    background: var(--surface-primary);
+    padding: 32px;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    animation: fadeIn 0.6s ease-out;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border-primary);
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .form {
+        padding: 9px 18px;
+        border-radius: 12px;
+        box-shadow: var(--shadow-md);
+    }
+}
+
+/* InputContainer */
+.inputContainer {
+    position: relative;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+/* Input wrapper */
+.inputWrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* InputLabel */
+.inputLabel {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+}
+
+/* Input */
+.input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    font-size: 14px;
+    background: var(--surface-primary);
+    color: var(--text-primary);
+    transition: var(--transition-all);
+    border: 1px solid #e5e7eb;
+    color: #1f2937;
+}
+
+.input:focus {
+    outline: none;
+    border-color: var(--premier-purple);
+    background: var(--white);
+    box-shadow: var(--shadow-md);
+}
+
+.input::placeholder {
+    color: #9ca3af;
+    font-weight: 400;
+}
+
+.input.withIcon {
+    padding-left: 44px;
+}
+
+.inputIcon {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    color: #6b7280;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+/* Address Suggestions */
+.suggestionsList {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 999;
+    box-shadow: var(--shadow-md);
+}
+
+.suggestionItem {
+    padding: 10px 14px;
+    cursor: pointer;
+    color: var(--text-primary);
+    font-size: 14px;
+    transition: background var(--transition-fast);
+}
+
+.suggestionItem:hover {
+    background: var(--surface-secondary);
+}
+
+/* SubmitButton - Premier League style */
+.submitButton {
+    width: 100%;
+    padding: 7px 14px;
+    background: var(--premier-purple);
+    color: var(--white);
+    border: 2px solid var(--premier-purple);
+    border-radius: var(--radius-lg);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: var(--transition-all);
+    position: relative;
+    margin-top: 8px;
+    min-height: 32px;
+}
+
+.submitButton:hover {
+    background: var(--premier-purple-hover);
+    border-color: var(--premier-purple-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.submitButton:active {
+    transform: translateY(0);
+}
+
+.submitButton:disabled {
+    background: var(--surface-tertiary);
+    color: var(--text-tertiary);
+    border-color: var(--surface-tertiary);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.submitButton:focus {
+    outline: none;
+    box-shadow: var(--shadow-md);
+}
+
+/* Loading spinner animation */
+.submitButton svg {
+    animation: spin 1s linear infinite;
+}
+
+/* SwitchMode */
+.switchMode {
+    margin-top: 24px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+    position: relative;
+}
+
+.switchMode a {
+    color: var(--premier-purple);
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 4px;
+    position: relative;
+    transition: var(--transition-all);
+}
+
+.switchMode a:hover {
+    color: var(--premier-purple-hover);
+    text-decoration: underline;
+}
+
+/* ErrorMessage */
+.errorMessage {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+    font-size: 14px;
+    padding: 12px;
+    border-radius: 8px;
+    animation: slideIn 0.3s ease-out;
+}
+
+/* Password header */
+.passwordHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 6px;
+}
+
+.forgotPasswordLink {
+    font-size: 13px;
+    color: var(--premier-purple);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    font-weight: 600;
+}
+
+.forgotPasswordLink:hover {
+    color: var(--premier-purple-hover);
+    text-decoration: underline;
+}
+
+/* Divider */
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 24px 0 20px;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.divider span {
+    padding: 0 16px;
+    color: #9ca3af;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Google Button Wrapper */
+.googleButtonWrapper {
+    width: 100%;
+    position: relative;
+    min-height: 32px;
+}
+
+/* Google Button Container */
+.googleButton {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    position: relative;
+    z-index: 10;
+    min-height: 32px;
+    border-radius: 8px;
+    background: transparent;
+    overflow: hidden;
+}
+
+/* Google button placeholder/loading state */
+.googleButtonPlaceholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px 24px;
+    width: 100%;
+    min-height: 32px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    background: var(--white);
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.googleButtonPlaceholder:hover {
+    background: #f9fafb;
+    box-shadow: var(--shadow-md);
+}
+
+.googleIcon {
+    width: 18px;
+    height: 18px;
+}
+
+/* Override Google button styling */
+.googleButton :global(#googleSignInButton) {
+    width: 100% !important;
+}
+
+.googleButton :global(.nsm7Bb-HzV7m-LgbsSe) {
+    border-radius: 8px !important;
+    border: 1px solid #d1d5db !important;
+    background-color: var(--white) !important;
+    transition: all 0.15s ease !important;
+    min-height: 32px !important;
+    width: 100% !important;
+}
+
+.googleButton :global(.nsm7Bb-HzV7m-LgbsSe:hover) {
+    background-color: #f9fafb !important;
+    box-shadow: var(--shadow-md);
+}
+
+.googleButton :global(.nsm7Bb-HzV7m-LgbsSe:focus) {
+    box-shadow: var(--shadow-md);
+}
+
+/* Dark mode handled by CSS variables */

@@ -1,0 +1,215 @@
+/* CategoryBar.module.css - Premier League style category bar */
+
+/* Container */
+.barContainer {
+    max-width: 1400px;
+    margin: 0 auto;
+    /* Use class: p-4 */ padding: var(--space-4);
+    border-bottom: 2px solid #e5e7eb;
+    position: sticky;
+    top: 64px;
+    z-index: 100;
+}
+
+.topPadding {
+    padding-top: 80px;
+}
+
+.categoryRow {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* Category Chips */
+.categoryChip {
+    padding: 10px 20px;
+    background: var(--gray-100);
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    outline: none;
+    border: 2px solid transparent;
+    color: var(--premier-purple);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.categoryChip::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: var(--premier-green);
+    transition: width 0.3s ease;
+    z-index: -1;
+}
+
+.categoryChip:hover {
+    background-color: #f3f4f6;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.categoryChip:hover::before {
+    width: 100%;
+}
+
+.categoryChip:focus {
+    outline: 3px solid var(--color-pl-green);
+    outline-offset: 2px;
+}
+
+/* Selected Chip */
+.selectedChip {
+    background-color: var(--premier-purple);
+    color: var(--white);
+    border-color: var(--premier-purple);
+}
+
+.selectedChip::before {
+    width: 100%;
+    background: var(--premier-green);
+}
+
+.selectedChip:hover {
+    background-color: #250028;
+    color: var(--premier-green);
+}
+
+/* Show More/Less Button */
+.toggleButton {
+    background-color: var(--premier-green);
+    color: var(--premier-purple);
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    white-space: nowrap;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    outline: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.toggleButton:hover {
+    background-color: #00cc6e;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.toggleButton:active {
+    transform: translateY(0);
+}
+
+.toggleButton:focus {
+    outline: 3px solid var(--color-pl-green);
+    outline-offset: 2px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .barContainer {
+        /* Use class: p-3 */ padding: var(--space-3);
+    }
+    
+    .categoryRow {
+        gap: 8px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+    
+    .categoryRow::-webkit-scrollbar {
+        display: none;
+    }
+    
+    .categoryChip {
+        /* Use class: p-2 */ padding: var(--space-2);
+    }
+    
+    .toggleButton {
+        /* Use class: p-2 */ padding: var(--space-2);
+    }
+}
+
+@media (max-width: 480px) {
+    .categoryChip {
+        padding: 6px 14px;
+        font-size: 12px;
+    }
+    
+    .toggleButton {
+        padding: 6px 14px;
+        font-size: 12px;
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    .categoryChip {
+        border-width: 3px;
+    }
+    
+    .selectedChip {
+        outline: 3px solid var(--color-pl-green);
+        outline-offset: -2px;
+    }
+    
+    .toggleButton {
+        border: 2px solid currentColor;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .categoryChip,
+    .categoryChip::before,
+    .toggleButton {
+        transition: none;
+    }
+    
+    .categoryChip:hover,
+    .toggleButton:hover {
+        transform: none;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .barContainer {
+        background-color: #1f2937;
+        border-bottom-color: #374151;
+    }
+    
+    .categoryChip {
+        background: #374151;
+        color: #f3f4f6;
+        border-color: #4b5563;
+    }
+    
+    .categoryChip:hover {
+        background-color: #4b5563;
+    }
+    
+    .selectedChip {
+        background-color: var(--premier-green);
+        color: var(--premier-purple);
+        border-color: var(--premier-green);
+    }
+    
+    .selectedChip:hover {
+        background-color: #00cc6e;
+        color: var(--premier-purple);
+    }
+}

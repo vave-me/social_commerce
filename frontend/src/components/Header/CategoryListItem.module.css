@@ -1,0 +1,141 @@
+/* CategoryListItem.module.css */
+
+.categoryRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2) var(--space-4);
+    font-size: 14px;
+    color: var(--text-primary, #374151);
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    margin: 0 8px 2px 8px;
+    outline: none;
+}
+
+.categoryRow:hover {
+    background: rgba(0, 255, 135, 0.08);
+    color: var(--premier-purple, #37003c);
+    font-weight: 500;
+}
+
+.categoryRow.categorySelected {
+    background: rgba(0, 255, 135, 0.1);
+    color: var(--premier-purple, #37003c);
+    font-weight: 600;
+    border-left: 3px solid var(--premier-green, #00ff87);
+}
+
+.categoryRow.categoryFeatured {
+    font-weight: var(--ai-font-weight-semibold, 600);
+}
+
+.categoryRow.categoryFeatured::before {
+    content: '⭐';
+    margin-right: var(--ai-space-sm, 8px);
+    font-size: var(--ai-text-xs, 12px);
+    opacity: 0.7;
+}
+
+.categoryCount {
+    font-size: var(--ai-text-xs, 12px);
+    color: var(--text-secondary, #6b7280);
+    background-color: var(--gray-200, #e5e7eb);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm, 4px);
+    min-width: 20px;
+    text-align: center;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.categoryRow:hover .categoryCount,
+.categoryRow:focus-visible .categoryCount {
+    background-color: var(--premier-green, #00ff87);
+    color: var(--premier-purple, #37003c);
+    font-weight: 600;
+}
+
+.categoryRow.categorySelected .categoryCount {
+    background-color: var(--premier-green, #00ff87);
+    color: var(--premier-purple, #37003c);
+    font-weight: 700;
+}
+
+.categoryMeta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.categorySubcategoriesIndicator {
+    display: flex;
+    align-items: center;
+    color: var(--text-secondary, #6b7280);
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.categorySubcategoriesIndicator svg {
+    width: 16px;
+    height: 16px;
+}
+
+.categoryRow:hover .categorySubcategoriesIndicator {
+    transform: translateX(2px);
+    color: var(--premier-green, #00ff87);
+}
+
+/* Focus styles for accessibility */
+.categoryRow:focus-visible {
+    outline: none;
+    border-color: var(--premier-green, #00ff87);
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .categoryRow {
+        color: var(--gray-200, #e5e7eb);
+    }
+
+    .categoryRow:hover {
+        background-color: rgba(0, 255, 135, 0.12);
+        color: var(--premier-green, #00ff87);
+    }
+
+    .categoryRow.categorySelected {
+        background-color: rgba(0, 255, 135, 0.15);
+        color: var(--premier-green, #00ff87);
+        border-left-color: var(--premier-green, #00ff87);
+    }
+
+    .categoryRow.categoryFeatured {
+        background-color: rgba(55, 0, 60, 0.15);
+    }
+
+    .categoryCount {
+        background-color: var(--gray-700, #374151);
+        color: var(--gray-300, #d1d5db);
+    }
+
+    .categoryRow:hover .categoryCount,
+    .categoryRow:focus-visible .categoryCount {
+        background-color: var(--premier-green, #00ff87);
+        color: var(--premier-purple, #37003c);
+    }
+
+    .categoryRow.categorySelected .categoryCount {
+        background-color: var(--premier-green, #00ff87);
+        color: var(--premier-purple, #37003c);
+    }
+
+    .categorySubcategoriesIndicator {
+        color: var(--gray-400, #9ca3af);
+    }
+
+    .categoryRow:hover .categorySubcategoriesIndicator {
+        color: var(--premier-green, #00ff87);
+    }
+
+}

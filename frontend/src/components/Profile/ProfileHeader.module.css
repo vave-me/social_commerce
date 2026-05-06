@@ -1,0 +1,569 @@
+/* ProfileHeader.module.css */
+/* Premium professional profile header styling with purple and green accents */
+
+.headerContainer {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: var(--surface-primary);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    border: var(--space-px) solid var(--border-primary);
+    transition: var(--transition-all);
+}
+
+
+.headerContainer:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+}
+
+/* Cover photo */
+.coverPhotoContainer {
+    height: var(--space-52);
+    width: calc(100 * 1%);
+    position: relative;
+    overflow: hidden;
+    background: var(--surface-secondary);
+}
+
+.coverPhoto {
+    width: calc(100 * 1%);
+    height: calc(100 * 1%);
+    object-fit: cover;
+    transition: var(--transition-all);
+}
+
+.coverPhoto:hover {
+    transform: scale(calc(1 + 0.01));
+}
+
+
+/* Profile content wrapper */
+.profileContent {
+    padding: calc(0) var(--space-8) var(--space-8);
+    position: relative;
+    background: inherit;
+}
+
+/* Avatar section */
+.avatarSection {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: var(--space-6);
+    gap: var(--space-5);
+}
+
+.avatarWrapper {
+    margin-top: calc(var(--space-16) * -1.09);
+    position: relative;
+    z-index: calc(10);
+}
+
+.avatar {
+    width: var(--space-36);
+    height: var(--space-36);
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    border: calc(var(--space-px) * 5) solid var(--white);
+    background: var(--surface-secondary);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition-all);
+}
+
+
+.avatar:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+}
+
+/* Quick action buttons */
+.quickActions {
+    display: flex;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+    flex-wrap: wrap;
+}
+
+.followButton, .messageButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: var(--space-8);
+    padding: calc(0) var(--space-5);
+    border-radius: var(--radius-xl);
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition-all);
+    border: none;
+}
+
+
+.followButton {
+    background: var(--premier-green);
+    color: var(--premier-purple);
+    box-shadow: var(--shadow-sm);
+}
+
+
+.followButton:hover {
+    background: var(--premier-green-hover, #00cc6e);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 255, 135, 0.2);
+}
+
+.followButton:active {
+    transform: translateY(var(--space-0));
+}
+
+.following {
+    background: var(--surface-secondary);
+    color: var(--premier-purple);
+    box-shadow: var(--shadow-sm);
+}
+
+
+.following:hover {
+    background: rgba(255, 59, 48, 0.1);
+    color: var(--danger-600, #dc2626);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+
+.messageButton {
+    background: var(--surface-primary);
+    color: var(--premier-purple);
+    border: var(--space-0) solid var(--border-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+
+.messageButton:hover {
+    background: rgba(0, 255, 135, 0.08);
+    transform: translateY(-1px);
+    border-color: var(--premier-green, #00ff87);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.actionIcon {
+    width: var(--space-5);
+    height: var(--space-5);
+    position: relative;
+    z-index: calc(1);
+}
+
+/* More options button */
+.moreButton {
+    width: var(--space-11);
+    height: var(--space-8);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-primary);
+    border: var(--space-0) solid var(--border-primary);
+    cursor: pointer;
+    transition: var(--transition-all);
+    position: relative;
+}
+
+
+.moreButton:hover {
+    background: rgba(0, 255, 135, 0.08);
+    transform: translateY(-1px);
+    border-color: var(--premier-green, #00ff87);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.moreIcon {
+    width: var(--space-5);
+    height: var(--space-5);
+    color: var(--premier-purple);
+    transition: color var(--transition-fast);
+}
+
+
+/* Focus states for accessibility */
+.followButton:focus-visible,
+.messageButton:focus-visible,
+.moreButton:focus-visible {
+    outline: none;
+    border-color: var(--premier-green, #00ff87);
+    border-width: 2px;
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+/* Dropdown menu */
+.dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: var(--space-3);
+    background: var(--surface-primary);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    width: var(--space-52);
+    z-index: calc(50);
+    overflow: hidden;
+    border: var(--space-px) solid var(--border-primary);
+    animation: slideDown var(--transition-fast) ease-out forwards;
+}
+
+
+/* @keyframes slideDown - using global.css fadeInUp */
+
+.dropdownItem {
+    width: calc(100 * 1%);
+    padding: var(--space-3) var(--space-4);
+    text-align: left;
+    background: transparent;
+    border: none;
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: var(--transition-all);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+
+.dropdownItem:hover {
+    background: rgba(0, 255, 135, 0.08);
+    color: var(--premier-purple, #37003c);
+    padding-left: var(--space-5);
+}
+
+/* User info section */
+.userInfo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.nameSection {
+    margin-bottom: var(--space-2);
+}
+
+.name {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    color: var(--premier-purple);
+    margin: var(--space-0);
+    line-height: calc(1 + 0.2);
+    letter-spacing: calc(var(--space-px) * -0.02);
+}
+
+
+.username {
+    font-size: var(--text-lg);
+    color: var(--text-secondary, #6b7280);
+    margin: var(--space-1) var(--space-0) var(--space-0) var(--space-0);
+    font-weight: var(--font-medium);
+}
+
+
+.bio {
+    font-size: var(--text-base);
+    color: var(--text-primary, #111827);
+    line-height: 1.6;
+    margin: var(--space-0);
+    max-width: calc(var(--space-12) * 12.5);
+}
+
+
+.metaInfo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    align-items: center;
+}
+
+.metaItem {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--text-secondary, #6b7280);
+    padding: var(--space-2) var(--space-3);
+    background: rgba(55, 0, 60, 0.04);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(55, 0, 60, 0.08);
+    transition: var(--transition-all);
+}
+
+
+.metaItem:hover {
+    background: rgba(0, 255, 135, 0.08);
+    border-color: var(--premier-green, #00ff87);
+    color: var(--premier-purple, #37003c);
+}
+
+
+.metaIcon {
+    width: var(--space-4);
+    height: var(--space-4);
+    color: var(--premier-green);
+}
+
+.websiteLink {
+    color: var(--premier-green);
+    text-decoration: none;
+    transition: var(--transition-all);
+    font-weight: var(--font-semibold);
+}
+
+.websiteLink:hover {
+    color: var(--premier-purple);
+    text-decoration: underline;
+    text-decoration-color: var(--premier-green);
+    text-underline-offset: calc(var(--space-px) * 3);
+}
+
+
+.statsSection {
+    display: flex;
+    gap: var(--space-8);
+    padding: var(--space-6) var(--space-0);
+    border-top: 1px solid var(--border-primary, #e5e7eb);
+    margin-top: var(--space-2);
+}
+
+
+.statItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background: rgba(55, 0, 60, 0.02);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(55, 0, 60, 0.06);
+    transition: var(--transition-all);
+    cursor: pointer;
+}
+
+
+.statItem:hover {
+    background: rgba(0, 255, 135, 0.08);
+    border-color: var(--premier-green, #00ff87);
+    transform: translateY(-1px);
+}
+
+.statValue {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--premier-purple);
+    letter-spacing: calc(var(--space-px) * -0.02);
+}
+
+
+.statLabel {
+    font-size: var(--text-xs);
+    color: var(--text-secondary, #6b7280);
+    font-weight: var(--font-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+
+.ratingItem {
+    margin-left: auto;
+    background: var(--surface-secondary);
+    border-color: var(--premier-green);
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .profileContent {
+        padding: var(--space-0) var(--space-5) var(--space-6);
+    }
+
+    .avatarSection {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-4);
+    }
+
+    .quickActions {
+        align-self: stretch;
+        justify-content: center;
+    }
+
+    .followButton, .messageButton {
+        flex: 1;
+        max-width: calc(var(--space-12) * 3.75);
+    }
+
+    .coverPhotoContainer {
+        height: calc(var(--space-12) * 3.125);
+    }
+
+    .avatarWrapper {
+        margin-top: calc(var(--space-12) * -1.04);
+        align-self: center;
+    }
+
+    .avatar {
+        width: calc(var(--space-12) * 2.08);
+        height: calc(var(--space-12) * 2.08);
+    }
+
+    .name {
+        font-size: var(--text-2xl);
+        text-align: center;
+    }
+
+    .username {
+        text-align: center;
+    }
+
+    .bio {
+        font-size: calc(var(--text-sm) + var(--space-px));
+        text-align: center;
+    }
+
+    .metaInfo {
+        justify-content: center;
+        gap: var(--space-3);
+    }
+
+    .statsSection {
+        gap: var(--space-4);
+        padding: var(--space-5) var(--space-0);
+        justify-content: space-around;
+    }
+
+    .statItem {
+        flex: 1;
+        padding: var(--space-3) var(--space-4);
+    }
+
+    .statValue {
+        font-size: var(--text-xl);
+    }
+
+    .statLabel {
+        font-size: calc(var(--text-xs) - var(--space-px));
+    }
+}
+
+@media (max-width: 480px) {
+    .headerContainer {
+        border-radius: var(--radius-lg);
+    }
+
+    .profileContent {
+        padding: var(--space-0) var(--space-4) var(--space-5);
+    }
+
+    .coverPhotoContainer {
+        height: calc(var(--space-12) * 2.5);
+    }
+
+    .avatar {
+        width: var(--space-20);
+        height: var(--space-20);
+        border-width: calc(var(--space-px) * 3);
+    }
+
+    .avatarWrapper {
+        margin-top: calc(var(--space-10) * -1);
+    }
+
+    .name {
+        font-size: var(--text-xl);
+    }
+
+    .bio {
+        font-size: var(--text-sm);
+    }
+
+    .quickActions {
+        gap: var(--space-2);
+    }
+
+    .followButton, .messageButton {
+        height: var(--space-10);
+        padding: var(--space-0) var(--space-4);
+        font-size: calc(var(--text-sm) - var(--space-px));
+    }
+
+    .moreButton {
+        width: var(--space-10);
+        height: var(--space-10);
+    }
+
+    .metaInfo {
+        gap: var(--space-2);
+    }
+
+    .metaItem {
+        padding: var(--space-1) var(--space-2);
+        font-size: var(--text-xs);
+    }
+
+    .statsSection {
+        gap: var(--space-2);
+        padding: var(--space-4) var(--space-0);
+    }
+
+    .statItem {
+        padding: var(--space-2) var(--space-3);
+        border-radius: var(--radius-lg);
+    }
+
+    .statValue {
+        font-size: var(--text-lg);
+    }
+
+    .statLabel {
+        font-size: calc(var(--text-xs) - calc(var(--space-px) * 2));
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    .headerContainer {
+        border-width: var(--space-0);
+        border-color: var(--premier-purple);
+    }
+
+    .followButton,
+    .messageButton,
+    .moreButton {
+        border-width: var(--space-0);
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .headerContainer,
+    .avatar,
+    .followButton,
+    .messageButton,
+    .moreButton,
+    .statItem,
+    .dropdownItem {
+        transition: none;
+    }
+
+    .dropdown {
+        animation: none;
+    }
+
+    .headerContainer:hover,
+    .avatar:hover,
+    .followButton:hover,
+    .messageButton:hover,
+    .moreButton:hover,
+    .statItem:hover {
+        transform: none;
+    }
+}

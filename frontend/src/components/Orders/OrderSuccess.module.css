@@ -1,0 +1,347 @@
+/* src/components/OrderSuccess.module.css */
+
+.container {
+    padding: var(--space-12);
+    text-align: center;
+    max-width: calc(var(--space-12) * 12.5);
+    margin: 0 auto;
+    background-color: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-base);
+}
+
+/* Dark theme for container */
+@media (prefers-color-scheme: dark) {
+    .container {
+        background-color: var(--gray-800, #1f2937);
+        box-shadow: var(--shadow-md);
+    }
+}
+
+.successIcon {
+    font-size: calc(var(--text-3xl) + var(--text-base));
+    color: #28a745;
+    margin-bottom: var(--space-5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-24);
+    height: var(--space-24);
+    border-radius: var(--radius-full);
+    background-color: rgba(40, 167, 69, 0.1);
+    margin: 0 auto var(--space-5);
+    transition: var(--transition-all);
+}
+
+/* Dark theme for success icon */
+@media (prefers-color-scheme: dark) {
+    .successIcon {
+        color: var(--success, var(--premier-green));
+        background-color: rgba(16, 185, 129, 0.2);
+    }
+}
+
+.successIcon:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-md);
+}
+
+/* Dark theme for success icon hover */
+@media (prefers-color-scheme: dark) {
+    .successIcon:hover {
+        box-shadow: var(--shadow-md);
+    }
+}
+
+.title {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-5);
+    color: var(--premier-purple);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Dark theme for title */
+@media (prefers-color-scheme: dark) {
+    .title {
+        color: var(--gray-50, #f9fafb);
+    }
+}
+
+.subtitle {
+    font-size: var(--text-base);
+    color: #6c757d;
+    margin-bottom: var(--space-8);
+    line-height: 1.5;
+    max-width: calc(var(--space-12) * 8.33);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: var(--space-8);
+}
+
+/* Dark theme for subtitle */
+@media (prefers-color-scheme: dark) {
+    .subtitle {
+        color: var(--gray-300, #d1d5db);
+    }
+}
+
+.orderInfo {
+    background-color: #f8f9fa;
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    border: var(--space-px) solid #e9ecef;
+    margin: var(--space-5) 0;
+    text-align: left;
+}
+
+/* Dark theme for order info */
+@media (prefers-color-scheme: dark) {
+    .orderInfo {
+        background-color: var(--gray-700, #374151);
+        border: var(--space-px) solid var(--gray-600, #4b5563);
+    }
+}
+
+.orderInfo h3 {
+    margin: 0 0 var(--space-3) 0;
+    color: var(--premier-purple);
+    font-size: calc(var(--text-base) + calc(var(--space-px) * 1.6));
+    font-weight: 600;
+}
+
+/* Dark theme for order info heading */
+@media (prefers-color-scheme: dark) {
+    .orderInfo h3 {
+        color: var(--gray-50, #f9fafb);
+    }
+}
+
+.orderInfo p {
+    margin: var(--space-2) 0;
+    color: #6c757d;
+    font-size: calc(var(--text-sm) + calc(var(--space-px) * 1.2));
+}
+
+/* Dark theme for order info text */
+@media (prefers-color-scheme: dark) {
+    .orderInfo p {
+        color: var(--gray-300, #d1d5db);
+    }
+}
+
+.orderId {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-10);
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    color: #0d6efd;
+    background-color: rgba(13, 110, 253, 0.1);
+    /* Use class: p-2 */ padding: var(--space-2);
+    display: inline-block;
+    word-break: break-all;
+}
+
+/* Dark theme for order ID */
+@media (prefers-color-scheme: dark) {
+    .orderId {
+        color: var(--primary-color, #60a5fa);
+        background-color: rgba(59, 130, 246, 0.2);
+    }
+}
+
+.buttonGroup {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--space-8);
+}
+
+.buttonGroup:focus-visible {
+  outline: var(--space-0) solid var(--premier-purple);
+  outline-offset: var(--space-0);
+}
+
+.homeButton {
+    display: inline-block;
+    /* Use class: p-3 */ padding: var(--space-3);
+    color: #fff;
+    border-radius: var(--radius-base);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition-all);
+    box-shadow: var(--shadow-md);
+    border: none;
+    cursor: pointer;
+    min-width: calc(var(--space-12) * 2.92);
+}
+
+/* Dark theme for home button */
+@media (prefers-color-scheme: dark) {
+    .homeButton {
+        background-color: var(--primary-color, #3b82f6);
+        box-shadow: var(--shadow-md);
+    }
+}
+
+.homeButton:hover {
+    background-color: #005580;
+    transform: translateY(calc(var(--space-px) * -1));
+    box-shadow: var(--shadow-md);
+}
+
+/* Dark theme for home button hover */
+@media (prefers-color-scheme: dark) {
+    .homeButton:hover {
+        background-color: var(--primary-color, #2563eb);
+        box-shadow: var(--shadow-md);
+    }
+}
+
+.homeButton:focus {
+    outline: calc(var(--space-px) * 3) solid var(--color-pl-green);
+    outline-offset: var(--space-0);
+}
+
+/* Dark theme for home button focus */
+@media (prefers-color-scheme: dark) {
+    .homeButton:focus {
+        outline: 3px solid var(--color-pl-green);
+    }
+}
+
+.homeButton:active {
+    transform: translateY(0);
+}
+
+.secondaryButton {
+    background-color: #6c757d;
+    color: var(--white);
+}
+
+/* Dark theme for secondary button */
+@media (prefers-color-scheme: dark) {
+    .secondaryButton {
+        background-color: var(--gray-600, #4b5563);
+    }
+}
+
+.secondaryButton:hover {
+    background-color: #5a6268;
+}
+
+/* Dark theme for secondary button hover */
+@media (prefers-color-scheme: dark) {
+    .secondaryButton:hover {
+        background-color: var(--gray-500, #6b7280);
+    }
+}
+
+.statusBadge {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-xl);
+    font-size: calc(var(--text-xs) + calc(var(--space-px) * 0.8));
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: calc(var(--space-px) * 0.5);
+    margin-left: var(--space-2);
+    background-color: rgba(40, 167, 69, 0.1);
+    color: #28a745;
+    border: var(--space-px) solid rgba(40, 167, 69, 0.3);
+}
+
+/* Dark theme for status badge */
+@media (prefers-color-scheme: dark) {
+    .statusBadge {
+        background-color: rgba(16, 185, 129, 0.2);
+        color: var(--success, var(--premier-green));
+        border: var(--space-px) solid rgba(16, 185, 129, 0.4);
+    }
+}
+
+.thankYouMessage {
+    font-size: var(--text-sm);
+    color: #6c757d;
+    margin-top: var(--space-5);
+    font-style: italic;
+    line-height: 1.4;
+}
+
+/* Dark theme for thank you message */
+@media (prefers-color-scheme: dark) {
+    .thankYouMessage {
+        color: var(--gray-400, #9ca3af);
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .container {
+        padding: var(--space-2) var(--space-4);
+        margin: var(--space-5);
+    }
+
+    .successIcon {
+        font-size: var(--text-3xl);
+        width: var(--space-20);
+        height: var(--space-20);
+    }
+
+    .title {
+        font-size: var(--text-xl);
+    }
+
+    .orderId {
+        font-size: var(--text-base);
+        padding: var(--space-1) var(--space-2);
+    }
+
+    .buttonGroup {
+        flex-direction: column;
+        align-items: center;
+    }
+
+.buttonGroup:focus-visible {
+  outline: var(--space-0) solid var(--premier-purple);
+  outline-offset: var(--space-0);
+}
+
+    .homeButton {
+        width: 100%;
+        max-width: calc(var(--space-12) * 5.83);
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: var(--space-8) var(--space-4);
+        margin: var(--space-4);
+    }
+
+    .successIcon {
+        font-size: calc(var(--text-2xl) + calc(var(--space-px) * 8));
+        width: var(--space-16);
+        height: var(--space-16);
+    }
+
+    .title {
+        font-size: var(--text-lg);
+    }
+
+    .orderId {
+        font-size: var(--text-sm);
+        padding: var(--space-1) var(--space-2);
+    }
+
+    .homeButton {
+        padding: var(--space-2) var(--space-4);
+        font-size: calc(var(--text-sm) + calc(var(--space-px) * 0.4));
+    }
+
+    .orderInfo {
+        /* Use class: p-4 */ padding: var(--space-4);
+    }
+}

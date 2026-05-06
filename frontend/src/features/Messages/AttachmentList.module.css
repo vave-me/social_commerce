@@ -1,0 +1,352 @@
+/* AttachmentList.module.css - Light Mode Only */
+.attachmentListContainer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+}
+
+.attachmentListTitle {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin: 0 0 var(--space-1) 0;
+}
+
+.attachmentList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.attachmentItem {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    width: calc(25% - calc(var(--space-2) + var(--space-px)));
+    min-width: var(--space-20);
+    max-width: calc(var(--space-12) * 2.92);
+    transition: transform var(--transition-fast);
+    box-shadow: var(--shadow-sm);
+}
+
+.attachmentItem:hover {
+    transform: translateY(calc(var(--space-px) * -1));
+    box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 640px) {
+    .attachmentItem {
+        width: calc(33.333% - var(--space-2));
+    }
+}
+
+/* Image attachment */
+.imagePreview {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background-color: var(--surface-tertiary);
+    display: block;
+}
+
+/* Document attachment */
+.documentPreview {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--surface-secondary);
+    /* Use class: p-3 */ padding: var(--space-3);
+}
+
+.documentIcon {
+    font-size: var(--text-2xl);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2);
+}
+
+.documentType {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: calc(var(--space-px) * 0.5);
+    font-weight: 600;
+}
+
+.documentPreview.pdf .documentIcon {
+    color: var(--color-error);
+}
+
+.documentPreview.doc .documentIcon {
+    color: var(--primary-color);
+}
+
+/* Attachment controls */
+.attachmentControls {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    background: transparent;
+    border-radius: 0 0 0 var(--radius-base);
+    transition: background var(--transition-fast);
+}
+
+.attachmentItem:hover .attachmentControls {
+    background: var(--overlay-backdrop);
+}
+
+.attachmentButton {
+    width: var(--space-6);
+    height: var(--space-6);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: var(--surface-primary);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: var(--text-xs);
+    padding: 0;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.attachmentButton:hover {
+    /* transform: scale(1.1); - Replaced with opacity for performance */
+    opacity: 0.9;
+}
+
+.removeButton {
+    background: var(--surface-primary);
+    color: var(--color-error);
+}
+
+.removeButton:hover {
+    background: var(--color-error);
+    color: var(--text-inverse);
+}
+
+.viewButton {
+    background: var(--surface-primary);
+    color: var(--primary-color);
+}
+
+.viewButton:hover {
+    background: var(--primary-color);
+    color: var(--text-inverse);
+}
+
+/* Attachment details */
+.attachmentName {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    margin-top: calc(var(--space-1) + var(--space-0));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 var(--space-1);
+}
+
+.attachmentSize {
+    font-size: calc(var(--text-xs) - var(--space-0));
+    color: var(--text-secondary);
+    margin-top: var(--space-0);
+    padding: 0 var(--space-1);
+}
+
+/* Upload progress indicator */
+.uploadProgress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: var(--space-1);
+    background: var(--surface-primary-alpha-30);
+}
+
+.uploadProgressBar {
+    height: 100%;
+    background: var(--primary-color);
+    transition: width var(--transition-base);
+}
+
+/* Empty state */
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* Use class: p-4 */ padding: var(--space-4);
+    border: var(--space-px) dashed var(--border-secondary);
+    border-radius: var(--radius-lg);
+    color: var(--text-secondary);
+}
+
+.emptyStateIcon {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-2);
+    color: var(--text-tertiary);
+}
+
+.emptyStateText {
+    font-size: var(--text-sm);
+    text-align: center;
+}
+
+/* =================================================================
+   DARK THEME SUPPORT
+   ================================================================= */
+
+@media (prefers-color-scheme: dark) {
+    .attachmentListContainer {
+        background-color: var(--surface-primary);
+    }
+
+    .attachmentListTitle {
+        color: var(--text-secondary);
+    }
+
+    .attachmentItem {
+        box-shadow: var(--shadow-sm);
+    }
+
+    .attachmentItem:hover {
+        box-shadow: var(--shadow-md);
+    }
+
+    /* Image attachment */
+    .imagePreview {
+        background-color: var(--surface-tertiary);
+    }
+
+    /* Document attachment */
+    .documentPreview {
+        background-color: var(--surface-tertiary);
+    }
+
+    .documentIcon {
+        color: var(--text-tertiary);
+    }
+
+    .documentType {
+        color: var(--text-tertiary);
+    }
+
+    .documentPreview.pdf .documentIcon {
+        color: var(--color-error);
+    }
+
+    .documentPreview.doc .documentIcon {
+        color: var(--primary-color);
+    }
+
+    /* Attachment controls */
+    .attachmentControls {
+        background: transparent;
+    }
+
+    .attachmentItem:hover .attachmentControls {
+        background: var(--overlay-backdrop-dark);
+    }
+
+    .attachmentButton {
+        background: var(--surface-tertiary);
+        color: var(--text-secondary);
+    }
+
+    .removeButton {
+        background: var(--surface-tertiary);
+        color: var(--color-error);
+    }
+
+    .removeButton:hover {
+        background: var(--color-error);
+        color: var(--text-primary);
+    }
+
+    .viewButton {
+        background: var(--surface-tertiary);
+        color: var(--primary-color);
+    }
+
+    .viewButton:hover {
+        background: #60a5fa;
+        color: var(--text-primary);
+    }
+
+    /* Attachment details */
+    .attachmentName {
+        color: var(--text-secondary);
+    }
+
+    .attachmentSize {
+        color: var(--text-tertiary);
+    }
+
+    /* Upload progress indicator */
+    .uploadProgress {
+        background: var(--overlay-backdrop);
+    }
+
+    .uploadProgressBar {
+        background: #60a5fa;
+    }
+
+    /* Empty state */
+    .emptyState {
+        background: var(--surface-tertiary);
+        border-color: var(--border-tertiary);
+        color: var(--text-tertiary);
+    }
+
+    .emptyStateIcon {
+        color: var(--text-tertiary);
+    }
+
+    .emptyStateText {
+        color: var(--text-tertiary);
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) and (prefers-color-scheme: dark) {
+    .attachmentItem {
+        border: var(--space-px) solid var(--primary-color);
+    }
+
+    .attachmentButton {
+        border: var(--space-px) solid var(--primary-color);
+    }
+
+    .emptyState {
+        border-width: var(--space-0);
+        border-color: var(--primary-color);
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .attachmentItem,
+    .attachmentButton,
+    .attachmentControls,
+    .uploadProgressBar {
+        transition: none;
+    }
+
+    .attachmentItem:hover {
+        transform: none;
+    }
+
+    .attachmentButton:hover {
+        transform: none;
+    }
+}

@@ -1,0 +1,41 @@
+/* File: src/components/SupportTicketList.module.css */
+
+.listContainer {
+    composes: flex flex-col gap-4 from global;
+    padding: 0 30px 20px 30px;
+}
+
+@media (prefers-color-scheme: dark) {
+    .listContainer {
+        background-color: transparent;
+    }
+}
+
+@media (max-width: 768px) {
+    .listContainer {
+        padding: 0 20px 15px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .listContainer {
+        padding: 0 15px 10px 15px;
+        gap: 10px;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) and (prefers-color-scheme: dark) {
+    .listContainer {
+        border: 1px solid var(--color-neutral-500);
+        border-radius: var(--radius-lg);
+        padding: 9px 18px;
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .listContainer {
+        transition: none;
+    }
+}

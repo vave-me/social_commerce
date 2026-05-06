@@ -1,0 +1,2799 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "streamspb/common.proto",
+    "version": "version not set"
+  },
+  "tags": [
+    {
+      "name": "StreamsService"
+    }
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/api/streams/catalog/list": {
+      "get": {
+        "summary": "Get stream catalog",
+        "operationId": "getCatalog",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbGetCatalogResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "userId",
+            "description": "Optional - for personalized catalog",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "filters.page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "filters.pageSize",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "filters.streamType",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "STREAM_TYPE_UNSPECIFIED",
+              "STREAM_TYPE_MOVIE",
+              "STREAM_TYPE_SERIES",
+              "STREAM_TYPE_DOCUMENTARY",
+              "STREAM_TYPE_LIVE",
+              "STREAM_TYPE_EDUCATIONAL",
+              "STREAM_TYPE_MUSIC",
+              "STREAM_TYPE_SPORTS"
+            ],
+            "default": "STREAM_TYPE_UNSPECIFIED"
+          },
+          {
+            "name": "filters.genre",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "filters.accessType",
+            "description": " - ACCESS_TYPE_PPV: Pay per view",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "ACCESS_TYPE_UNSPECIFIED",
+              "ACCESS_TYPE_FREE",
+              "ACCESS_TYPE_SUBSCRIPTION",
+              "ACCESS_TYPE_RENTAL",
+              "ACCESS_TYPE_PURCHASE",
+              "ACCESS_TYPE_PPV"
+            ],
+            "default": "ACCESS_TYPE_UNSPECIFIED"
+          },
+          {
+            "name": "filters.sortBy",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "filters.searchQuery",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Discovery"
+        ]
+      }
+    },
+    "/api/streams/live/active/list": {
+      "get": {
+        "operationId": "StreamsService_GetActiveLiveStreams",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbGetActiveLiveStreamsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "StreamsService"
+        ]
+      }
+    },
+    "/api/streams/live/create": {
+      "post": {
+        "summary": "Live Streaming",
+        "operationId": "StreamsService_CreateLiveStream",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbCreateLiveStreamResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/streamspbCreateLiveStreamRequest"
+            }
+          }
+        ],
+        "tags": [
+          "StreamsService"
+        ]
+      }
+    },
+    "/api/streams/live/{liveStreamId}/details": {
+      "get": {
+        "operationId": "StreamsService_GetLiveStream",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbGetLiveStreamResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "liveStreamId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "StreamsService"
+        ]
+      }
+    },
+    "/api/streams/live/{liveStreamId}/start": {
+      "post": {
+        "operationId": "StreamsService_StartLiveStream",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbStartLiveStreamResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "liveStreamId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/StreamsServiceStartLiveStreamBody"
+            }
+          }
+        ],
+        "tags": [
+          "StreamsService"
+        ]
+      }
+    },
+    "/api/streams/live/{liveStreamId}/stop": {
+      "post": {
+        "operationId": "StreamsService_StopLiveStream",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbStopLiveStreamResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "liveStreamId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/StreamsServiceStopLiveStreamBody"
+            }
+          }
+        ],
+        "tags": [
+          "StreamsService"
+        ]
+      }
+    },
+    "/api/streams/recordings/create": {
+      "post": {
+        "summary": "Recording Management",
+        "operationId": "StreamsService_CreateRecording",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbCreateRecordingResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/streamspbCreateRecordingRequest"
+            }
+          }
+        ],
+        "tags": [
+          "StreamsService"
+        ]
+      }
+    },
+    "/api/streams/recordings/{recordingId}/details": {
+      "get": {
+        "operationId": "StreamsService_GetRecording",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbGetRecordingResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "recordingId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "StreamsService"
+        ]
+      }
+    },
+    "/api/streams/recordings/{recordingId}/publish": {
+      "post": {
+        "operationId": "StreamsService_PublishRecording",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbPublishRecordingResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "recordingId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/StreamsServicePublishRecordingBody"
+            }
+          }
+        ],
+        "tags": [
+          "StreamsService"
+        ]
+      }
+    },
+    "/api/streams/search/query": {
+      "get": {
+        "summary": "Search for streams",
+        "operationId": "searchStreams",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbSearchStreamsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "filters.streamType",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "STREAM_TYPE_UNSPECIFIED",
+              "STREAM_TYPE_MOVIE",
+              "STREAM_TYPE_SERIES",
+              "STREAM_TYPE_DOCUMENTARY",
+              "STREAM_TYPE_LIVE",
+              "STREAM_TYPE_EDUCATIONAL",
+              "STREAM_TYPE_MUSIC",
+              "STREAM_TYPE_SPORTS"
+            ],
+            "default": "STREAM_TYPE_UNSPECIFIED"
+          },
+          {
+            "name": "filters.minDuration",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "int64"
+          },
+          {
+            "name": "filters.maxDuration",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "int64"
+          },
+          {
+            "name": "filters.contentRating",
+            "description": " - CONTENT_RATING_G: General audiences\n - CONTENT_RATING_PG: Parental guidance\n - CONTENT_RATING_PG13: Parents strongly cautioned\n - CONTENT_RATING_R: Restricted\n - CONTENT_RATING_NC17: Adults only\n - CONTENT_RATING_UNRATED: Not rated",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "CONTENT_RATING_UNSPECIFIED",
+                "CONTENT_RATING_G",
+                "CONTENT_RATING_PG",
+                "CONTENT_RATING_PG13",
+                "CONTENT_RATING_R",
+                "CONTENT_RATING_NC17",
+                "CONTENT_RATING_UNRATED"
+              ]
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "filters.genre",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "filters.language",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "filters.country",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "filters.studio",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "filters.accessType",
+            "description": " - ACCESS_TYPE_PPV: Pay per view",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "ACCESS_TYPE_UNSPECIFIED",
+              "ACCESS_TYPE_FREE",
+              "ACCESS_TYPE_SUBSCRIPTION",
+              "ACCESS_TYPE_RENTAL",
+              "ACCESS_TYPE_PURCHASE",
+              "ACCESS_TYPE_PPV"
+            ],
+            "default": "ACCESS_TYPE_UNSPECIFIED"
+          },
+          {
+            "name": "filters.minRating",
+            "in": "query",
+            "required": false,
+            "type": "number",
+            "format": "double"
+          },
+          {
+            "name": "filters.releasedAfter",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "filters.releasedBefore",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "filters.sortBy",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "filters.sortOrder",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Discovery"
+        ]
+      }
+    },
+    "/api/streams/series/create": {
+      "post": {
+        "summary": "Create a new series",
+        "operationId": "createSeries",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbCreateSeriesResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/streamspbCreateSeriesRequest"
+            }
+          }
+        ],
+        "tags": [
+          "Series"
+        ]
+      }
+    },
+    "/api/streams/series/{seriesId}/details": {
+      "get": {
+        "summary": "Get series details",
+        "operationId": "getSeries",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbGetSeriesResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "seriesId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Series"
+        ]
+      }
+    },
+    "/api/streams/series/{seriesId}/seasons/add": {
+      "post": {
+        "summary": "Add a season to series",
+        "operationId": "addSeason",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbAddSeasonResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "seriesId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/StreamsServiceAddSeasonBody"
+            }
+          }
+        ],
+        "tags": [
+          "Series"
+        ]
+      }
+    },
+    "/api/streams/series/{seriesId}/seasons/{seasonNumber}/episodes/add": {
+      "post": {
+        "summary": "Add an episode to season",
+        "operationId": "addEpisode",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbAddEpisodeResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "seriesId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "seasonNumber",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/StreamsServiceAddEpisodeBody"
+            }
+          }
+        ],
+        "tags": [
+          "Series"
+        ]
+      }
+    },
+    "/api/streams/session/validate-key": {
+      "post": {
+        "operationId": "StreamsService_ValidateStreamKey",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbValidateStreamKeyResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/streamspbValidateStreamKeyRequest"
+            }
+          }
+        ],
+        "tags": [
+          "StreamsService"
+        ]
+      }
+    },
+    "/api/streams/session/{sessionId}/end": {
+      "post": {
+        "operationId": "StreamsService_EndStreamSession",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbEndStreamSessionResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "StreamsService"
+        ]
+      }
+    },
+    "/api/streams/user/{userId}/continue-watching/list": {
+      "get": {
+        "summary": "Get continue watching list",
+        "operationId": "getContinueWatching",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbGetContinueWatchingResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "User"
+        ]
+      }
+    },
+    "/api/streams/user/{userId}/videos/list": {
+      "get": {
+        "summary": "Get user's accessible streams",
+        "operationId": "getUserStreams",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbGetUserStreamsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "User"
+        ]
+      }
+    },
+    "/api/streams/video/create": {
+      "post": {
+        "summary": "Create a new video stream",
+        "operationId": "createStream",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbCreateStreamResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/streamspbCreateStreamRequest"
+            }
+          }
+        ],
+        "tags": [
+          "Streams"
+        ]
+      }
+    },
+    "/api/streams/video/{streamId}": {
+      "get": {
+        "summary": "Get stream details",
+        "operationId": "getStream",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbGetStreamResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "streamId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "userId",
+            "description": "Optional - to check access",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Streams"
+        ]
+      }
+    },
+    "/api/streams/video/{streamId}/access/grant": {
+      "post": {
+        "summary": "Grant user access to stream",
+        "operationId": "grantUserAccess",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbGrantUserAccessResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "streamId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/StreamsServiceGrantUserAccessBody"
+            }
+          }
+        ],
+        "tags": [
+          "Access"
+        ]
+      }
+    },
+    "/api/streams/video/{streamId}/access/revoke/{userId}": {
+      "delete": {
+        "summary": "Revoke user access to stream",
+        "operationId": "revokeUserAccess",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbRevokeUserAccessResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "streamId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Access"
+        ]
+      }
+    },
+    "/api/streams/video/{streamId}/archive": {
+      "post": {
+        "summary": "Archive a stream",
+        "operationId": "archiveStream",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbArchiveStreamResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "streamId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Streams"
+        ]
+      }
+    },
+    "/api/streams/video/{streamId}/metrics/record": {
+      "post": {
+        "summary": "HLS Streaming is handled via HTTP endpoints, not gRPC\nViewer metrics recording",
+        "operationId": "StreamsService_RecordViewerMetrics",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbRecordViewerMetricsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "streamId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/StreamsServiceRecordViewerMetricsBody"
+            }
+          }
+        ],
+        "tags": [
+          "StreamsService"
+        ]
+      }
+    },
+    "/api/streams/video/{streamId}/pricing/set": {
+      "post": {
+        "summary": "Set stream pricing",
+        "operationId": "setStreamPricing",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbSetStreamPricingResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "streamId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/StreamsServiceSetStreamPricingBody"
+            }
+          }
+        ],
+        "tags": [
+          "Pricing"
+        ]
+      }
+    },
+    "/api/streams/video/{streamId}/publish": {
+      "post": {
+        "summary": "Publish a stream",
+        "operationId": "publishStream",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbPublishStreamResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "streamId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Streams"
+        ]
+      }
+    },
+    "/api/streams/video/{streamId}/rate/submit": {
+      "post": {
+        "summary": "Rate a stream",
+        "operationId": "rateStream",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbRateStreamResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "streamId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/StreamsServiceRateStreamBody"
+            }
+          }
+        ],
+        "tags": [
+          "User"
+        ]
+      }
+    },
+    "/api/streams/video/{streamId}/sessions/create": {
+      "post": {
+        "summary": "Stream Session Management",
+        "operationId": "StreamsService_CreateStreamSession",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbCreateStreamSessionResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "streamId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/StreamsServiceCreateStreamSessionBody"
+            }
+          }
+        ],
+        "tags": [
+          "StreamsService"
+        ]
+      }
+    },
+    "/api/streams/video/{streamId}/update": {
+      "put": {
+        "summary": "Update stream information",
+        "operationId": "updateStream",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbUpdateStreamResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "streamId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/StreamsServiceUpdateStreamBody"
+            }
+          }
+        ],
+        "tags": [
+          "Streams"
+        ]
+      }
+    },
+    "/api/streams/video/{streamId}/watch/progress": {
+      "post": {
+        "summary": "Update watch progress",
+        "operationId": "updateWatchProgress",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/streamspbUpdateWatchProgressResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "streamId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/StreamsServiceUpdateWatchProgressBody"
+            }
+          }
+        ],
+        "tags": [
+          "User"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "StreamsServiceAddEpisodeBody": {
+      "type": "object",
+      "properties": {
+        "episodeNumber": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "streamId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "string",
+          "format": "int64"
+        },
+        "airDate": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "StreamsServiceAddSeasonBody": {
+      "type": "object",
+      "properties": {
+        "seasonNumber": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "thumbnailUrl": {
+          "type": "string"
+        }
+      }
+    },
+    "StreamsServiceCreateStreamSessionBody": {
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "streamType": {
+          "type": "string",
+          "title": "\"live\" or \"vod\""
+        }
+      },
+      "title": "Stream Session Messages"
+    },
+    "StreamsServiceGrantUserAccessBody": {
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "accessType": {
+          "$ref": "#/definitions/streamspbAccessType"
+        },
+        "duration": {
+          "type": "string",
+          "format": "int64",
+          "title": "hours"
+        }
+      }
+    },
+    "StreamsServicePublishRecordingBody": {
+      "type": "object",
+      "properties": {
+        "streamId": {
+          "type": "string"
+        }
+      }
+    },
+    "StreamsServiceRateStreamBody": {
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "rating": {
+          "type": "integer",
+          "format": "int32",
+          "title": "1-5"
+        },
+        "isLike": {
+          "type": "boolean"
+        }
+      }
+    },
+    "StreamsServiceRecordViewerMetricsBody": {
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "watchTime": {
+          "type": "string",
+          "format": "int64"
+        },
+        "bufferEvents": {
+          "type": "string",
+          "format": "int64"
+        },
+        "qualityLevel": {
+          "type": "string"
+        },
+        "averageBitrate": {
+          "type": "number",
+          "format": "double"
+        }
+      }
+    },
+    "StreamsServiceSetStreamPricingBody": {
+      "type": "object",
+      "properties": {
+        "rentalPrice": {
+          "type": "string",
+          "format": "int64"
+        },
+        "rentalDuration": {
+          "type": "string",
+          "format": "int64",
+          "title": "hours"
+        },
+        "purchasePrice": {
+          "type": "string",
+          "format": "int64"
+        },
+        "ppvPrice": {
+          "type": "string",
+          "format": "int64"
+        }
+      },
+      "title": "Pricing and Access Messages"
+    },
+    "StreamsServiceStartLiveStreamBody": {
+      "type": "object",
+      "properties": {
+        "streamKey": {
+          "type": "string"
+        }
+      }
+    },
+    "StreamsServiceStopLiveStreamBody": {
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string"
+        }
+      }
+    },
+    "StreamsServiceUpdateStreamBody": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "synopsis": {
+          "type": "string"
+        },
+        "thumbnailUrl": {
+          "type": "string"
+        },
+        "trailerUrl": {
+          "type": "string"
+        },
+        "contentRating": {
+          "$ref": "#/definitions/streamspbContentRating"
+        },
+        "genre": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "StreamsServiceUpdateWatchProgressBody": {
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "progress": {
+          "type": "string",
+          "format": "int64",
+          "title": "seconds"
+        },
+        "completed": {
+          "type": "boolean"
+        }
+      },
+      "title": "User Interaction Messages"
+    },
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {}
+    },
+    "rpcStatus": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    },
+    "streamspbAccessType": {
+      "type": "string",
+      "enum": [
+        "ACCESS_TYPE_UNSPECIFIED",
+        "ACCESS_TYPE_FREE",
+        "ACCESS_TYPE_SUBSCRIPTION",
+        "ACCESS_TYPE_RENTAL",
+        "ACCESS_TYPE_PURCHASE",
+        "ACCESS_TYPE_PPV"
+      ],
+      "default": "ACCESS_TYPE_UNSPECIFIED",
+      "title": "- ACCESS_TYPE_PPV: Pay per view"
+    },
+    "streamspbAddEpisodeResponse": {
+      "type": "object",
+      "properties": {
+        "episodeId": {
+          "type": "string"
+        }
+      }
+    },
+    "streamspbAddSeasonResponse": {
+      "type": "object",
+      "properties": {
+        "seasonId": {
+          "type": "string"
+        }
+      }
+    },
+    "streamspbArchiveStreamResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        }
+      }
+    },
+    "streamspbAudioTrack": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "title": "original, dubbed"
+        },
+        "default": {
+          "type": "boolean"
+        }
+      }
+    },
+    "streamspbCastMember": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "character": {
+          "type": "string"
+        },
+        "imageUrl": {
+          "type": "string"
+        }
+      }
+    },
+    "streamspbCatalogFilters": {
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "pageSize": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "streamType": {
+          "$ref": "#/definitions/streamspbStreamType"
+        },
+        "genre": {
+          "type": "string"
+        },
+        "accessType": {
+          "$ref": "#/definitions/streamspbAccessType"
+        },
+        "sortBy": {
+          "type": "string"
+        },
+        "searchQuery": {
+          "type": "string"
+        }
+      },
+      "title": "Filters"
+    },
+    "streamspbCategory": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "streamCount": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "streamspbContentRating": {
+      "type": "string",
+      "enum": [
+        "CONTENT_RATING_UNSPECIFIED",
+        "CONTENT_RATING_G",
+        "CONTENT_RATING_PG",
+        "CONTENT_RATING_PG13",
+        "CONTENT_RATING_R",
+        "CONTENT_RATING_NC17",
+        "CONTENT_RATING_UNRATED"
+      ],
+      "default": "CONTENT_RATING_UNSPECIFIED",
+      "title": "- CONTENT_RATING_G: General audiences\n - CONTENT_RATING_PG: Parental guidance\n - CONTENT_RATING_PG13: Parents strongly cautioned\n - CONTENT_RATING_R: Restricted\n - CONTENT_RATING_NC17: Adults only\n - CONTENT_RATING_UNRATED: Not rated"
+    },
+    "streamspbContinueWatchingItem": {
+      "type": "object",
+      "properties": {
+        "stream": {
+          "$ref": "#/definitions/streamspbStream"
+        },
+        "watchProgress": {
+          "type": "string",
+          "format": "int64"
+        },
+        "lastWatchedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "streamspbCreateLiveStreamRequest": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "thumbnailUrl": {
+          "type": "string"
+        },
+        "channelId": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "recordEnabled": {
+          "type": "boolean"
+        },
+        "lowLatencyMode": {
+          "type": "boolean"
+        },
+        "maxViewers": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "allowedResolutions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "title": "Live Streaming Messages"
+    },
+    "streamspbCreateLiveStreamResponse": {
+      "type": "object",
+      "properties": {
+        "liveStreamId": {
+          "type": "string"
+        },
+        "streamKey": {
+          "type": "string"
+        },
+        "rtmpUrl": {
+          "type": "string"
+        },
+        "srtUrl": {
+          "type": "string"
+        },
+        "webrtcUrl": {
+          "type": "string"
+        }
+      }
+    },
+    "streamspbCreateRecordingRequest": {
+      "type": "object",
+      "properties": {
+        "liveStreamId": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "title": "Recording Messages"
+    },
+    "streamspbCreateRecordingResponse": {
+      "type": "object",
+      "properties": {
+        "recordingId": {
+          "type": "string"
+        }
+      }
+    },
+    "streamspbCreateSeriesRequest": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "thumbnailUrl": {
+          "type": "string"
+        },
+        "genre": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "studio": {
+          "type": "string"
+        }
+      },
+      "title": "Series Management Messages"
+    },
+    "streamspbCreateSeriesResponse": {
+      "type": "object",
+      "properties": {
+        "seriesId": {
+          "type": "string"
+        }
+      }
+    },
+    "streamspbCreateStreamRequest": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "synopsis": {
+          "type": "string"
+        },
+        "streamType": {
+          "$ref": "#/definitions/streamspbStreamType"
+        },
+        "streamUrl": {
+          "type": "string"
+        },
+        "thumbnailUrl": {
+          "type": "string"
+        },
+        "trailerUrl": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "string",
+          "format": "int64"
+        },
+        "contentRating": {
+          "$ref": "#/definitions/streamspbContentRating"
+        },
+        "accessType": {
+          "$ref": "#/definitions/streamspbAccessType"
+        },
+        "genre": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "language": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "studio": {
+          "type": "string"
+        },
+        "releaseDate": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "title": "Stream Management Messages"
+    },
+    "streamspbCreateStreamResponse": {
+      "type": "object",
+      "properties": {
+        "streamId": {
+          "type": "string"
+        }
+      }
+    },
+    "streamspbCreateStreamSessionResponse": {
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string"
+        },
+        "streamKey": {
+          "type": "string"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "streamspbEndStreamSessionResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "duration": {
+          "type": "string",
+          "format": "int64"
+        }
+      }
+    },
+    "streamspbEpisode": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "episodeNumber": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "streamId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "string",
+          "format": "int64"
+        },
+        "airDate": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "streamspbGetActiveLiveStreamsResponse": {
+      "type": "object",
+      "properties": {
+        "liveStreams": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/streamspbLiveStream"
+          }
+        },
+        "totalCount": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "streamspbGetCatalogResponse": {
+      "type": "object",
+      "properties": {
+        "streams": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/streamspbStreamSummary"
+          }
+        },
+        "totalCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "page": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "pageSize": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "hasMore": {
+          "type": "boolean"
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/streamspbCategory"
+          }
+        },
+        "featuredIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "streamspbGetContinueWatchingResponse": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/streamspbContinueWatchingItem"
+          }
+        }
+      }
+    },
+    "streamspbGetLiveStreamResponse": {
+      "type": "object",
+      "properties": {
+        "liveStream": {
+          "$ref": "#/definitions/streamspbLiveStream"
+        },
+        "isLive": {
+          "type": "boolean"
+        },
+        "currentViewers": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "hlsUrl": {
+          "type": "string"
+        }
+      }
+    },
+    "streamspbGetRecordingResponse": {
+      "type": "object",
+      "properties": {
+        "recording": {
+          "$ref": "#/definitions/streamspbRecording"
+        }
+      }
+    },
+    "streamspbGetSeriesResponse": {
+      "type": "object",
+      "properties": {
+        "series": {
+          "$ref": "#/definitions/streamspbSeries"
+        }
+      }
+    },
+    "streamspbGetStreamResponse": {
+      "type": "object",
+      "properties": {
+        "stream": {
+          "$ref": "#/definitions/streamspbStream"
+        },
+        "hasAccess": {
+          "type": "boolean"
+        },
+        "watchProgress": {
+          "type": "string",
+          "format": "int64"
+        }
+      }
+    },
+    "streamspbGetUserStreamsResponse": {
+      "type": "object",
+      "properties": {
+        "streams": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/streamspbStream"
+          }
+        }
+      }
+    },
+    "streamspbGrantUserAccessResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "streamspbLiveStream": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "thumbnailUrl": {
+          "type": "string"
+        },
+        "channelId": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "isLive": {
+          "type": "boolean",
+          "title": "Streaming Configuration"
+        },
+        "streamKey": {
+          "type": "string"
+        },
+        "rtmpUrl": {
+          "type": "string"
+        },
+        "srtUrl": {
+          "type": "string"
+        },
+        "webrtcUrl": {
+          "type": "string"
+        },
+        "hlsUrl": {
+          "type": "string"
+        },
+        "dashUrl": {
+          "type": "string"
+        },
+        "recordEnabled": {
+          "type": "boolean",
+          "title": "Settings"
+        },
+        "lowLatencyMode": {
+          "type": "boolean"
+        },
+        "chatEnabled": {
+          "type": "boolean"
+        },
+        "maxViewers": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "allowedResolutions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "currentViewers": {
+          "type": "integer",
+          "format": "int32",
+          "title": "Statistics"
+        },
+        "peakViewers": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "totalViewers": {
+          "type": "string",
+          "format": "int64"
+        },
+        "duration": {
+          "type": "string",
+          "format": "int64"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Timestamps"
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "endedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "title": "Live Streaming Messages"
+    },
+    "streamspbPublishRecordingResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "streamId": {
+          "type": "string"
+        }
+      }
+    },
+    "streamspbPublishStreamResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "streamspbRateStreamResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        }
+      }
+    },
+    "streamspbRecordViewerMetricsResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        }
+      }
+    },
+    "streamspbRecording": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "liveStreamId": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "fileUrl": {
+          "type": "string",
+          "title": "File Information"
+        },
+        "thumbnailUrl": {
+          "type": "string"
+        },
+        "fileSize": {
+          "type": "string",
+          "format": "int64"
+        },
+        "duration": {
+          "type": "string",
+          "format": "int64"
+        },
+        "format": {
+          "type": "string"
+        },
+        "codec": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "height": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "bitrate": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "framerate": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "status": {
+          "type": "string",
+          "description": "processing, ready, failed",
+          "title": "Processing Status"
+        },
+        "processingError": {
+          "type": "string"
+        },
+        "processingProgress": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "peakViewers": {
+          "type": "integer",
+          "format": "int32",
+          "title": "Analytics"
+        },
+        "totalViewers": {
+          "type": "string",
+          "format": "int64"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Timestamps"
+        },
+        "processedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "streamspbRevokeUserAccessResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        }
+      }
+    },
+    "streamspbSearchStreamsResponse": {
+      "type": "object",
+      "properties": {
+        "streams": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/streamspbStream"
+          }
+        },
+        "totalCount": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "streamspbSeason": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "seasonNumber": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "thumbnailUrl": {
+          "type": "string"
+        },
+        "episodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/streamspbEpisode"
+          }
+        },
+        "totalEpisodes": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "streamspbSeries": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "thumbnailUrl": {
+          "type": "string"
+        },
+        "genre": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "studio": {
+          "type": "string"
+        },
+        "seasons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/streamspbSeason"
+          }
+        },
+        "totalSeasons": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "status": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "streamspbSetStreamPricingResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        }
+      }
+    },
+    "streamspbStartLiveStreamResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "hlsUrl": {
+          "type": "string"
+        },
+        "dashUrl": {
+          "type": "string"
+        }
+      }
+    },
+    "streamspbStopLiveStreamResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "duration": {
+          "type": "string",
+          "format": "int64"
+        },
+        "peakViewers": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "recordingId": {
+          "type": "string"
+        }
+      }
+    },
+    "streamspbStream": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "synopsis": {
+          "type": "string"
+        },
+        "streamType": {
+          "$ref": "#/definitions/streamspbStreamType"
+        },
+        "status": {
+          "$ref": "#/definitions/streamspbStreamStatus"
+        },
+        "streamUrl": {
+          "type": "string",
+          "title": "Content Details"
+        },
+        "thumbnailUrl": {
+          "type": "string"
+        },
+        "trailerUrl": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "string",
+          "format": "int64",
+          "title": "seconds"
+        },
+        "releaseDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "contentRating": {
+          "$ref": "#/definitions/streamspbContentRating"
+        },
+        "availableQualities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/streamspbStreamQuality"
+          },
+          "title": "Technical Details"
+        },
+        "defaultQuality": {
+          "$ref": "#/definitions/streamspbStreamQuality"
+        },
+        "subtitles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/streamspbSubtitle"
+          }
+        },
+        "audioTracks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/streamspbAudioTrack"
+          }
+        },
+        "accessType": {
+          "$ref": "#/definitions/streamspbAccessType",
+          "title": "Access Control"
+        },
+        "subscriptionTiers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rentalPrice": {
+          "type": "string",
+          "format": "int64"
+        },
+        "rentalDuration": {
+          "type": "string",
+          "format": "int64",
+          "title": "hours"
+        },
+        "purchasePrice": {
+          "type": "string",
+          "format": "int64"
+        },
+        "ppvPrice": {
+          "type": "string",
+          "format": "int64"
+        },
+        "genre": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "title": "Metadata"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cast": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/streamspbCastMember"
+          }
+        },
+        "directors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "producers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "studio": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "viewCount": {
+          "type": "string",
+          "format": "int64",
+          "title": "Analytics"
+        },
+        "likeCount": {
+          "type": "string",
+          "format": "int64"
+        },
+        "dislikeCount": {
+          "type": "string",
+          "format": "int64"
+        },
+        "averageRating": {
+          "type": "number",
+          "format": "double"
+        },
+        "totalRevenue": {
+          "type": "string",
+          "format": "int64"
+        },
+        "seriesId": {
+          "type": "string",
+          "title": "Series Information"
+        },
+        "seasonNumber": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "episodeNumber": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Timestamps"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "title": "Main Messages"
+    },
+    "streamspbStreamFilters": {
+      "type": "object",
+      "properties": {
+        "streamType": {
+          "$ref": "#/definitions/streamspbStreamType"
+        },
+        "minDuration": {
+          "type": "string",
+          "format": "int64"
+        },
+        "maxDuration": {
+          "type": "string",
+          "format": "int64"
+        },
+        "contentRating": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/streamspbContentRating"
+          }
+        },
+        "genre": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "language": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "studio": {
+          "type": "string"
+        },
+        "accessType": {
+          "$ref": "#/definitions/streamspbAccessType"
+        },
+        "minRating": {
+          "type": "number",
+          "format": "double"
+        },
+        "releasedAfter": {
+          "type": "string"
+        },
+        "releasedBefore": {
+          "type": "string"
+        },
+        "sortBy": {
+          "type": "string"
+        },
+        "sortOrder": {
+          "type": "string"
+        }
+      }
+    },
+    "streamspbStreamQuality": {
+      "type": "string",
+      "enum": [
+        "STREAM_QUALITY_UNSPECIFIED",
+        "STREAM_QUALITY_SD",
+        "STREAM_QUALITY_HD",
+        "STREAM_QUALITY_FULL_HD",
+        "STREAM_QUALITY_4K"
+      ],
+      "default": "STREAM_QUALITY_UNSPECIFIED",
+      "title": "- STREAM_QUALITY_SD: 480p\n - STREAM_QUALITY_HD: 720p\n - STREAM_QUALITY_FULL_HD: 1080p\n - STREAM_QUALITY_4K: 2160p"
+    },
+    "streamspbStreamStatus": {
+      "type": "string",
+      "enum": [
+        "STREAM_STATUS_UNSPECIFIED",
+        "STREAM_STATUS_DRAFT",
+        "STREAM_STATUS_PROCESSING",
+        "STREAM_STATUS_PUBLISHED",
+        "STREAM_STATUS_ARCHIVED",
+        "STREAM_STATUS_DELETED"
+      ],
+      "default": "STREAM_STATUS_UNSPECIFIED"
+    },
+    "streamspbStreamSummary": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "thumbnailUrl": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "string",
+          "format": "int64"
+        },
+        "contentRating": {
+          "$ref": "#/definitions/streamspbContentRating"
+        },
+        "accessType": {
+          "$ref": "#/definitions/streamspbAccessType"
+        },
+        "rating": {
+          "type": "number",
+          "format": "double"
+        },
+        "viewCount": {
+          "type": "string",
+          "format": "int64"
+        },
+        "releaseYear": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "isNew": {
+          "type": "boolean"
+        },
+        "hasAccess": {
+          "type": "boolean"
+        }
+      }
+    },
+    "streamspbStreamType": {
+      "type": "string",
+      "enum": [
+        "STREAM_TYPE_UNSPECIFIED",
+        "STREAM_TYPE_MOVIE",
+        "STREAM_TYPE_SERIES",
+        "STREAM_TYPE_DOCUMENTARY",
+        "STREAM_TYPE_LIVE",
+        "STREAM_TYPE_EDUCATIONAL",
+        "STREAM_TYPE_MUSIC",
+        "STREAM_TYPE_SPORTS"
+      ],
+      "default": "STREAM_TYPE_UNSPECIFIED",
+      "title": "Enums"
+    },
+    "streamspbSubtitle": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "default": {
+          "type": "boolean"
+        }
+      }
+    },
+    "streamspbUpdateStreamResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        }
+      }
+    },
+    "streamspbUpdateWatchProgressResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        }
+      }
+    },
+    "streamspbValidateStreamKeyRequest": {
+      "type": "object",
+      "properties": {
+        "streamKey": {
+          "type": "string"
+        }
+      }
+    },
+    "streamspbValidateStreamKeyResponse": {
+      "type": "object",
+      "properties": {
+        "valid": {
+          "type": "boolean"
+        },
+        "streamId": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

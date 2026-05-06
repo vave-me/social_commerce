@@ -1,0 +1,209 @@
+openapiOptions:
+  file:
+    - file: "searchpb/api.proto"
+      option:
+        info:
+          title: Search
+          version: "1.0.0"
+        basePath: /
+  method:
+    - method: searchpb.SearchService.UnifiedSearch
+      option:
+        operationId: unifiedSearch
+        tags:
+          - Unified
+        summary: Search across all entity types
+
+    - method: searchpb.SearchService.UnifiedFeed
+      option:
+        operationId: unifiedFeed
+        tags:
+          - Unified
+        summary: Get a unified feed of items
+
+    - method: searchpb.SearchService.GetCatalog
+      option:
+        operationId: getCatalog
+        tags:
+          - Unified
+        summary: Get a unified feed of items
+
+    - method: searchpb.SearchService.SearchOrders
+      option:
+        operationId: searchOrders
+        tags:
+          - Orders
+        summary: Search for orders
+
+    - method: searchpb.SearchService.SearchProductsWithFilters
+      option:
+        operationId: searchProductsWithFilters
+        tags:
+          - Products
+        summary: Search for products
+
+    - method: searchpb.SearchService.SearchProductsWithTerm
+      option:
+        operationId: searchProductsWithTerm
+        tags:
+          - Products
+        summary: Search for products
+
+    - method: searchpb.SearchService.SearchProductsWithCategorySlug
+      option:
+        operationId: searchProductsWithCategorySlug
+        tags:
+          - Products
+        summary: Search for products by category slug
+
+    - method: searchpb.SearchService.SearchProductsWithCategory
+      option:
+        operationId: searchProductsWithCategory
+        tags:
+          - Products
+        summary: Search for products by category
+
+    - method: searchpb.SearchService.SuggestProducts
+      option:
+        operationId: suggestProducts
+        tags:
+          - Products
+        summary: Suggest products
+
+    - method: searchpb.SearchService.GetOrder
+      option:
+        operationId: getOrder
+        tags:
+          - Order
+        summary: Get an order
+
+    - method: searchpb.SearchService.GetProduct
+      option:
+        operationId: getProduct
+        tags:
+          - Products
+        summary: Get a product by ID
+
+    - method: searchpb.SearchService.SearchPostsWithFilters
+      option:
+        operationId: searchPostsWithFilters
+        tags:
+          - Posts
+        summary: Search for posts
+
+    - method: searchpb.SearchService.SearchPostsWithTerm
+      option:
+        operationId: searchPostsWithTerm
+        tags:
+          - Posts
+        summary: Search for posts
+
+    - method: searchpb.SearchService.SearchPostsWithCategorySlug
+      option:
+        operationId: searchPostsWithCategorySlug
+        tags:
+          - Posts
+        summary: Search for posts by category slug
+
+    - method: searchpb.SearchService.SearchPostsWithCategory
+      option:
+        operationId: searchPostsWithCategory
+        tags:
+          - Posts
+        summary: Search for posts by category
+
+    - method: searchpb.SearchService.SuggestPosts
+      option:
+        operationId: suggestPosts
+        tags:
+          - Posts
+        summary: Suggest posts
+
+    - method: searchpb.SearchService.GetPost
+      option:
+        operationId: getPost
+        tags:
+          - Posts
+        summary: Get a post by ID
+    - method: searchpb.SearchService.GetTicket
+      option:
+        operationId: getTicket
+        tags:
+          - Tickets
+        summary: Get a ticket by ID
+
+    - method: searchpb.SearchService.SearchTicketsWithFilters
+      option:
+        operationId: searchTicketsWithFilters
+        tags:
+          - Tickets
+        summary: Search for tickets with filters
+
+    - method: searchpb.SearchService.SearchTicketsWithTerm
+      option:
+        operationId: searchTicketsWithTerm
+        tags:
+          - Tickets
+        summary: Search for tickets by term
+
+    - method: searchpb.SearchService.SearchUpcomingMatches
+      option:
+        operationId: searchUpcomingMatches
+        tags:
+          - Tickets
+        summary: Search for upcoming matches
+
+    - method: searchpb.SearchService.SearchTicketsByTeam
+      option:
+        operationId: searchTicketsByTeam
+        tags:
+          - Tickets
+        summary: Search for tickets by team
+
+    - method: searchpb.SearchService.GetStream
+      option:
+        operationId: getStream
+        tags:
+          - Streams
+        summary: Get a stream by ID
+
+    - method: searchpb.SearchService.SearchStreamsWithFilters
+      option:
+        operationId: searchStreamsWithFilters
+        tags:
+          - Streams
+        summary: Search for streams with filters
+
+    - method: searchpb.SearchService.SearchStreamsWithTerm
+      option:
+        operationId: searchStreamsWithTerm
+        tags:
+          - Streams
+        summary: Search for streams by term
+
+    - method: searchpb.SearchService.SearchStreamsByGenre
+      option:
+        operationId: searchStreamsByGenre
+        tags:
+          - Streams
+        summary: Search for streams by genre
+
+    - method: searchpb.SearchService.SearchStreamsByType
+      option:
+        operationId: searchStreamsByType
+        tags:
+          - Streams
+        summary: Search for streams by type
+    - method: searchpb.SearchService.GetUser
+      option:
+        operationId: getUser
+        tags:
+          - Users
+        summary: Get a user by ID
+
+    - method: searchpb.SearchService.SearchUsers
+      option:
+        operationId: searchUsers
+        tags:
+          - Users
+        summary: Search for users

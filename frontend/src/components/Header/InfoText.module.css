@@ -1,0 +1,83 @@
+/* LogoText.module.css - Atomic Design Approach */
+
+/* Container Utilities */
+.logoTextContainer {
+    display: flex;
+    position: relative;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    max-width: 1400px;
+    /* Use class: p-2 */ padding: var(--space-2);
+}
+
+/* Text Utilities */
+.logoText {
+    position: absolute;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: #00ff87;
+    text-align: left;
+    text-transform: lowercase;
+    white-space: nowrap;
+    margin: 0;
+    padding: 0;
+    opacity: 0.9;
+    transition-property: opacity, color;
+    transition-duration: 0.2s;
+    transition-timing-function: ease;
+}
+
+.logoText:focus {
+    outline: none;
+    text-decoration: underline;
+    text-decoration-color: #00ff87;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+/* Dark theme for logo text */
+@media (prefers-color-scheme: dark) {
+    .logoText {
+        color: #00ff87;
+    }
+}
+
+/* Interaction States */
+.logoText:hover {
+    opacity: 1;
+    color: #00cc6e;
+}
+
+/* Dark theme for logo text hover */
+@media (prefers-color-scheme: dark) {
+    .logoText:hover {
+        color: #00cc6e;
+    }
+}
+
+/* Responsive Utilities */
+@media (max-width: 768px) {
+    .logoTextContainer {
+        max-width: 120px;
+        padding: 1px 0;
+    }
+
+    .logoText {
+        font-size: 0.6rem;
+        letter-spacing: 0.03em;
+    }
+}
+
+@media (max-width: 480px) {
+    .logoTextContainer {
+        max-width: 100px;
+    }
+
+    .logoText {
+        font-size: 0.55rem;
+        letter-spacing: 0.02em;
+    }
+}

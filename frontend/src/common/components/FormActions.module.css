@@ -1,0 +1,303 @@
+/* Premium Form Actions - Professional Design */
+
+/* === Container === */
+.formActions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    padding: var(--space-6) 0 0 0;
+    margin-top: var(--space-5);
+    border-top: 1px solid var(--border-light, #e2e8f0);
+    position: relative;
+}
+
+/* === Base Button Styles === */
+.primaryButton,
+.primaryAction,
+.cancelButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    min-height: var(--space-11);
+    min-width: var(--space-24);
+    border: 1px solid transparent;
+    box-shadow: var(--shadow-md);
+}
+
+/* === Primary Button === */
+.primaryButton,
+.primaryAction {
+    background: var(--premier-purple);
+    color: white;
+    border-color: var(--premier-purple);
+    box-shadow: var(--shadow-md);
+}
+
+.primaryButton:hover,
+.primaryAction:hover {
+    background: #2d0031;
+    border-color: #2d0031;
+    box-shadow: var(--shadow-md);
+    transform: translateY(calc(var(--space-px) * -1));
+}
+
+.primaryButton:active,
+.primaryAction:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-md);
+}
+
+.primaryButton:focus,
+.primaryAction:focus {
+    outline: none;
+    box-shadow: var(--shadow-md);
+}
+
+.primaryButton:disabled {
+    background: #94a3b8;
+    color: #f1f5f9;
+    border-color: #94a3b8;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+    opacity: 0.6;
+}
+
+/* === Cancel Button === */
+.cancelButton {
+    background: var(--surface-primary, var(--white));
+    color: var(--text-secondary, #64748b);
+    border-color: var(--border-light, #e2e8f0);
+}
+
+.cancelButton:hover {
+    background: var(--surface-secondary, #f8fafc);
+    color: var(--text-primary, #1e293b);
+    border-color: var(--border-medium, #cbd5e1);
+    transform: translateY(calc(var(--space-px) * -1));
+}
+
+.cancelButton:active {
+    transform: translateY(0);
+}
+
+.cancelButton:focus {
+    outline: none;
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-medium, #cbd5e1);
+}
+
+/* === Loading State === */
+.loading {
+    pointer-events: none;
+    position: relative;
+}
+
+.loading::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--space-4);
+    height: var(--space-4);
+    margin: calc(var(--space-2) * -1) 0 0 calc(var(--space-2) * -1);
+    border: 2px solid transparent;
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/* @keyframes spin removed - using global.css */
+
+.loading > span {
+    opacity: 0;
+}
+
+/* === Success State === */
+.success {
+    background: var(--premier-green);
+    color: #065f46;
+    border-color: var(--premier-green);
+    box-shadow: var(--shadow-md);
+}
+
+.success:hover {
+    background: #00e67a;
+    box-shadow: var(--shadow-md);
+    transform: translateY(calc(var(--space-px) * -1));
+}
+
+/* === Destructive State === */
+.destructive {
+    background: #ef4444;
+    color: white;
+    border-color: #ef4444;
+    box-shadow: var(--shadow-md);
+}
+
+.destructive:hover {
+    background: #dc2626;
+    box-shadow: var(--shadow-md);
+    transform: translateY(calc(var(--space-px) * -1));
+}
+
+/* === Button Groups === */
+.buttonGroup {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.buttonGroup:focus-visible {
+  outline: 2px solid var(--premier-purple);
+  outline-offset: 2px;
+}
+
+.buttonGroup .primaryButton,
+.buttonGroup .primaryAction,
+.buttonGroup .cancelButton {
+    border-radius: 0;
+}
+
+.buttonGroup .primaryButton:first-child,
+.buttonGroup .primaryAction:first-child,
+.buttonGroup .cancelButton:first-child {
+    border-top-left-radius: var(--radius-md);
+    border-bottom-left-radius: var(--radius-md);
+}
+
+.buttonGroup .primaryButton:last-child,
+.buttonGroup .primaryAction:last-child,
+.buttonGroup .cancelButton:last-child {
+    border-top-right-radius: var(--radius-md);
+    border-bottom-right-radius: var(--radius-md);
+}
+
+/* === Mobile Responsive === */
+@media (max-width: 768px) {
+    .formActions {
+        flex-direction: column-reverse;
+        gap: var(--space-3);
+        padding: var(--space-5) 0 0 0;
+    }
+
+    .primaryButton,
+    .primaryAction,
+    .cancelButton {
+        width: 100%;
+        justify-content: center;
+        min-height: var(--space-12);
+        font-size: var(--text-sm);
+    }
+
+    .buttonGroup {
+        flex-direction: column;
+        width: 100%;
+    }
+
+.buttonGroup:focus-visible {
+  outline: 2px solid var(--premier-purple);
+  outline-offset: 2px;
+}
+
+    .buttonGroup .primaryButton,
+    .buttonGroup .primaryAction,
+    .buttonGroup .cancelButton {
+        border-radius: var(--radius-md);
+    }
+}
+
+/* === Touch Devices === */
+@media (hover: none) and (pointer: coarse) {
+    .primaryButton,
+    .primaryAction,
+    .cancelButton {
+        min-height: var(--space-12);
+        padding: var(--space-3) var(--space-6);
+    }
+}
+
+/* === Dark Theme === */
+@media (prefers-color-scheme: dark) {
+    .formActions {
+        border-top-color: var(--border-dark, #334155);
+    }
+
+    .primaryButton,
+    .primaryAction {
+        background: var(--premier-purple);
+        color: white;
+        border-color: var(--premier-purple);
+    }
+
+    .primaryButton:hover,
+    .primaryAction:hover {
+        background: #2d0031;
+        border-color: #2d0031;
+    }
+
+    .cancelButton {
+        background: var(--surface-dark, #1e293b);
+        color: var(--text-dark-secondary, #94a3b8);
+        border-color: var(--border-dark, #334155);
+    }
+
+    .cancelButton:hover {
+        background: var(--surface-dark-secondary, #334155);
+        color: var(--text-dark-primary, #f1f5f9);
+        border-color: var(--border-dark-medium, #475569);
+    }
+
+    .success {
+        background: var(--premier-green);
+        color: #064e3b;
+    }
+}
+
+/* === High Contrast === */
+@media (prefers-contrast: high) {
+    .primaryButton,
+    .primaryAction,
+    .cancelButton {
+        border-width: 2px;
+    }
+
+    .primaryButton,
+    .primaryAction {
+        background: var(--premier-purple);
+        border-color: var(--premier-purple);
+    }
+
+    .cancelButton {
+        border-color: #64748b;
+    }
+}
+
+/* === Reduced Motion === */
+@media (prefers-reduced-motion: reduce) {
+    .primaryButton,
+    .primaryAction,
+    .cancelButton {
+        transition: none;
+    }
+
+    .primaryButton:hover,
+    .primaryAction:hover,
+    .cancelButton:hover {
+        transform: none;
+    }
+
+    .loading::before {
+        animation: none;
+    }
+}

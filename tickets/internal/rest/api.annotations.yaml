@@ -1,0 +1,101 @@
+type: google.api.Service
+config_version: 3
+name: tickets.googleapis.com
+title: Football Match Tickets API
+apis:
+  - name: ticketspb.TicketsService
+http:
+  rules:
+    # Match Management - specific IDs first
+    - selector: ticketspb.TicketsService.GetMatch
+      get: /api/tickets/match/{match_id}
+    
+    - selector: ticketspb.TicketsService.UpdateMatch
+      put: /api/tickets/match/{match_id}
+      body: "*"
+    
+    - selector: ticketspb.TicketsService.OpenMatchSales
+      post: /api/tickets/match/{match_id}/open-sales
+    
+    - selector: ticketspb.TicketsService.CloseMatchSales
+      post: /api/tickets/match/{match_id}/close-sales
+    
+    - selector: ticketspb.TicketsService.CancelMatch
+      post: /api/tickets/match/{match_id}/cancel
+      body: "*"
+    
+    - selector: ticketspb.TicketsService.PostponeMatch
+      post: /api/tickets/match/{match_id}/postpone
+      body: "*"
+    
+    # Sector Management
+    - selector: ticketspb.TicketsService.UpdateSectorPricing
+      put: /api/tickets/match/{match_id}/sector/{sector_id}/pricing
+      body: "*"
+    
+    - selector: ticketspb.TicketsService.GetSectorAvailability
+      get: /api/tickets/match/{match_id}/sector/{sector_id}/availability
+    
+    # Match Discovery - collection endpoints
+    - selector: ticketspb.TicketsService.CreateMatch
+      post: /api/tickets/matches
+      body: "*"
+    
+    - selector: ticketspb.TicketsService.GetUpcomingMatches
+      get: /api/tickets/matches/upcoming
+    
+    - selector: ticketspb.TicketsService.SearchMatches
+      get: /api/tickets/matches/search
+    
+    # Ticket Operations - specific ticket operations
+    - selector: ticketspb.TicketsService.GetTicket
+      get: /api/tickets/ticket/{ticket_id}
+    
+    - selector: ticketspb.TicketsService.TransferTicket
+      post: /api/tickets/ticket/{ticket_id}/transfer
+      body: "*"
+    
+    - selector: ticketspb.TicketsService.CancelTicket
+      post: /api/tickets/ticket/{ticket_id}/cancel
+      body: "*"
+    
+    - selector: ticketspb.TicketsService.RefundTicket
+      post: /api/tickets/ticket/{ticket_id}/refund
+      body: "*"
+    
+    # Ticket Operations - general operations
+    - selector: ticketspb.TicketsService.PurchaseTickets
+      post: /api/tickets/purchase
+      body: "*"
+    
+    - selector: ticketspb.TicketsService.ReserveTickets
+      post: /api/tickets/reserve
+      body: "*"
+    
+    - selector: ticketspb.TicketsService.ValidateTicket
+      post: /api/tickets/validate
+      body: "*"
+    
+    # User Tickets
+    - selector: ticketspb.TicketsService.GetUserTickets
+      get: /api/tickets/user/{user_id}/tickets
+    
+    - selector: ticketspb.TicketsService.GetUserUpcomingMatches
+      get: /api/tickets/user/{user_id}/matches
+    
+    # Season Tickets
+    - selector: ticketspb.TicketsService.CreateSeasonTicket
+      post: /api/tickets/season-tickets
+      body: "*"
+    
+    - selector: ticketspb.TicketsService.RenewSeasonTicket
+      post: /api/tickets/season-ticket/{season_ticket_id}/renew
+      body: "*"
+    
+    # Stadium Management
+    - selector: ticketspb.TicketsService.CreateStadium
+      post: /api/tickets/stadiums
+      body: "*"
+    
+    - selector: ticketspb.TicketsService.GetStadium
+      get: /api/tickets/stadium/{stadium_id}

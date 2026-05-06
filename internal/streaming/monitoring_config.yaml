@@ -1,0 +1,300 @@
+# Production Monitoring Configuration for 4K Streaming Infrastructure
+# This configuration defines Prometheus rules and Grafana dashboards
+
+# Prometheus Recording Rules
+groups:
+  - name: streaming_performance
+    interval: 30s
+    rules:
+      # Upload performance metrics
+      - record: streaming:upload_success_rate_5m
+        expr: |
+          rate(cdn_uploads_total{status="success"}[5m]) /
+          (rate(cdn_uploads_total{status="success"}[5m]) + rate(cdn_uploads_total{status="failed"}[5m]))
+      
+      - record: streaming:upload_latency_p99_5m
+        expr: |
+          histogram_quantile(0.99, rate(cdn_upload_duration_seconds_bucket[5m]))
+      
+      - record: streaming:upload_throughput_mbps
+        expr: |
+          rate(cdn_bytes_uploaded_total[1m]) * 8 / 1000000
+      
+      # 4K specific metrics
+      - record: streaming:4k_upload_success_rate_5m
+        expr: |
+          rate(cdn_uploads_total{status="success",quality="4k"}[5m]) /
+          (rate(cdn_uploads_total{status="success",quality="4k"}[5m]) + rate(cdn_uploads_total{status="failed",quality="4k"}[5m]))
+      
+      - record: streaming:4k_segment_size_avg
+        expr: |
+          rate(cdn_segment_size_bytes_sum{quality="4k"}[5m]) /
+          rate(cdn_segment_size_bytes_count{quality="4k"}[5m])
+      
+      # Edge node health
+      - record: streaming:edge_node_health_score
+        expr: |
+          (1 - rate(cdn_edge_node_errors_total[5m])) * 
+          (1 - (rate(cdn_edge_node_latency_seconds_sum[5m]) / rate(cdn_edge_node_latency_seconds_count[5m]) / 0.5))
+      
+      # MinIO storage metrics
+      - record: streaming:minio_upload_success_rate_5m
+        expr: |
+          rate(minio_s3_requests_total{api="putobject",status="success"}[5m]) /
+          rate(minio_s3_requests_total{api="putobject"}[5m])
+      
+      - record: streaming:minio_storage_used_percent
+        expr: |
+          minio_disk_storage_used_bytes / minio_disk_storage_total_bytes * 100
+
+  - name: streaming_capacity
+    interval: 1m
+    rules:
+      # Concurrent streams capacity
+      - record: streaming:concurrent_streams_total
+        expr: |
+          count(rate(cdn_uploads_total[1m]) > 0) by (stream_id)
+      
+      - record: streaming:concurrent_4k_streams
+        expr: |
+          count(rate(cdn_uploads_total{quality="4k"}[1m]) > 0) by (stream_id)
+      
+      # Bandwidth utilization
+      - record: streaming:bandwidth_utilization_percent
+        expr: |
+          (streaming:upload_throughput_mbps / 10000) * 100  # Assuming 10Gbps capacity
+      
+      # Queue saturation
+      - record: streaming:upload_queue_saturation
+        expr: |
+          cdn_upload_queue_depth / cdn_upload_queue_capacity
+
+# Alerting Rules
+  - name: streaming_alerts
+    rules:
+      # Critical: 4K upload failures
+      - alert: High4KUploadFailureRate
+        expr: streaming:4k_upload_success_rate_5m < 0.95
+        for: 2m
+        labels:
+          severity: critical
+          service: streaming
+          quality: 4k
+        annotations:
+          summary: "High 4K upload failure rate detected"
+          description: "4K upload success rate is {{ $value | humanizePercentage }} (threshold: 95%)"
+          runbook_url: "https://wiki.example.com/streaming/runbooks/high-upload-failure"
+      
+      # Critical: MinIO unavailable
+      - alert: MinIOStorageUnavailable
+        expr: up{job="minio"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: streaming
+          component: storage
+        annotations:
+          summary: "MinIO storage is unavailable"
+          description: "MinIO instance {{ $labels.instance }} is down"
+      
+      # Warning: High upload latency
+      - alert: HighUploadLatency
+        expr: streaming:upload_latency_p99_5m > 5
+        for: 5m
+        labels:
+          severity: warning
+          service: streaming
+        annotations:
+          summary: "High upload latency detected"
+          description: "P99 upload latency is {{ $value | humanizeDuration }} (threshold: 5s)"
+      
+      # Warning: Storage capacity
+      - alert: StorageCapacityWarning
+        expr: streaming:minio_storage_used_percent > 80
+        for: 10m
+        labels:
+          severity: warning
+          service: streaming
+          component: storage
+        annotations:
+          summary: "Storage capacity warning"
+          description: "MinIO storage is {{ $value | humanize }}% full"
+      
+      # Critical: Storage capacity critical
+      - alert: StorageCapacityCritical
+        expr: streaming:minio_storage_used_percent > 90
+        for: 5m
+        labels:
+          severity: critical
+          service: streaming
+          component: storage
+        annotations:
+          summary: "Storage capacity critical"
+          description: "MinIO storage is {{ $value | humanize }}% full - immediate action required"
+      
+      # Warning: Edge node degradation
+      - alert: EdgeNodeDegraded
+        expr: streaming:edge_node_health_score < 0.8
+        for: 5m
+        labels:
+          severity: warning
+          service: streaming
+          component: cdn
+        annotations:
+          summary: "CDN edge node degraded"
+          description: "Edge node {{ $labels.node_id }} health score is {{ $value | humanize }}"
+      
+      # Critical: Circuit breaker open
+      - alert: CDNCircuitBreakerOpen
+        expr: cdn_circuit_breaker_state == 1
+        for: 30s
+        labels:
+          severity: critical
+          service: streaming
+          component: cdn
+        annotations:
+          summary: "CDN circuit breaker is open"
+          description: "Circuit breaker for {{ $labels.edge_node }} is open - uploads are failing"
+      
+      # Warning: High bandwidth utilization
+      - alert: HighBandwidthUtilization
+        expr: streaming:bandwidth_utilization_percent > 80
+        for: 5m
+        labels:
+          severity: warning
+          service: streaming
+        annotations:
+          summary: "High bandwidth utilization"
+          description: "Bandwidth utilization is {{ $value | humanize }}% of capacity"
+      
+      # Critical: Upload queue full
+      - alert: UploadQueueFull
+        expr: streaming:upload_queue_saturation > 0.9
+        for: 2m
+        labels:
+          severity: critical
+          service: streaming
+        annotations:
+          summary: "Upload queue is nearly full"
+          description: "Upload queue is {{ $value | humanizePercentage }} full"
+      
+      # Warning: Too many concurrent 4K streams
+      - alert: High4KStreamCount
+        expr: streaming:concurrent_4k_streams > 100
+        for: 5m
+        labels:
+          severity: warning
+          service: streaming
+          quality: 4k
+        annotations:
+          summary: "High number of concurrent 4K streams"
+          description: "{{ $value }} concurrent 4K streams detected (threshold: 100)"
+
+# Grafana Dashboard JSON
+dashboards:
+  - title: "4K Streaming Infrastructure"
+    uid: "streaming-4k-prod"
+    panels:
+      - title: "Upload Success Rate"
+        type: graph
+        targets:
+          - expr: "streaming:upload_success_rate_5m"
+            legend: "Overall"
+          - expr: "streaming:4k_upload_success_rate_5m"
+            legend: "4K Only"
+      
+      - title: "Upload Latency (P99)"
+        type: graph
+        targets:
+          - expr: "streaming:upload_latency_p99_5m"
+      
+      - title: "Bandwidth Usage"
+        type: graph
+        targets:
+          - expr: "streaming:upload_throughput_mbps"
+            legend: "Upload Throughput (Mbps)"
+      
+      - title: "Concurrent Streams"
+        type: stat
+        targets:
+          - expr: "streaming:concurrent_streams_total"
+            legend: "Total"
+          - expr: "streaming:concurrent_4k_streams"
+            legend: "4K"
+      
+      - title: "Storage Utilization"
+        type: gauge
+        targets:
+          - expr: "streaming:minio_storage_used_percent"
+      
+      - title: "Edge Node Health"
+        type: heatmap
+        targets:
+          - expr: "streaming:edge_node_health_score"
+      
+      - title: "4K Segment Sizes"
+        type: graph
+        targets:
+          - expr: "streaming:4k_segment_size_avg / 1048576"
+            legend: "Average Size (MB)"
+      
+      - title: "Circuit Breaker Status"
+        type: stat
+        targets:
+          - expr: "cdn_circuit_breaker_state"
+      
+      - title: "Upload Queue Depth"
+        type: graph
+        targets:
+          - expr: "cdn_upload_queue_depth"
+            legend: "Current Depth"
+          - expr: "cdn_upload_queue_capacity"
+            legend: "Capacity"
+
+# SLO Definitions
+slos:
+  - name: "4K Upload Availability"
+    objective: 99.5
+    description: "4K segments must upload successfully"
+    query: "streaming:4k_upload_success_rate_5m"
+    
+  - name: "Upload Latency"
+    objective: 95
+    description: "95% of uploads complete within 3 seconds"
+    query: "histogram_quantile(0.95, cdn_upload_duration_seconds_bucket) < 3"
+    
+  - name: "Storage Availability"
+    objective: 99.9
+    description: "MinIO storage must be available"
+    query: "up{job='minio'}"
+    
+  - name: "Edge Node Health"
+    objective: 99
+    description: "99% of edge nodes must be healthy"
+    query: "avg(streaming:edge_node_health_score) > 0.9"
+
+# Runbook Links
+runbooks:
+  high_upload_failure:
+    url: "https://wiki.example.com/streaming/runbooks/high-upload-failure"
+    steps:
+      - "Check MinIO storage health"
+      - "Verify network connectivity to edge nodes"
+      - "Check for rate limiting or throttling"
+      - "Review recent deployments"
+      
+  storage_capacity:
+    url: "https://wiki.example.com/streaming/runbooks/storage-capacity"
+    steps:
+      - "Run cleanup job for old segments"
+      - "Check for abnormal upload patterns"
+      - "Scale storage if necessary"
+      - "Enable archival to cold storage"
+      
+  circuit_breaker_open:
+    url: "https://wiki.example.com/streaming/runbooks/circuit-breaker"
+    steps:
+      - "Identify affected edge node"
+      - "Check edge node health and connectivity"
+      - "Manually reset circuit breaker if issue resolved"
+      - "Failover to alternate edge nodes"

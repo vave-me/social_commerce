@@ -1,0 +1,127 @@
+/* UserMenu - Premier League Professional Design */
+
+.container {
+    position: relative;
+}
+
+.menuButton {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: var(--bg-button, rgba(255, 255, 255, 0.6));
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: var(--space-px) solid var(--border-subtle, rgba(0, 0, 0, 0.05));
+    border-radius: var(--radius-xl);
+    padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: var(--space-9);
+    box-shadow: var(--shadow-xs, 0 1px 3px rgba(0, 0, 0, 0.04));
+}
+
+.menuButton:hover {
+    background: var(--bg-button-hover, rgba(255, 255, 255, 0.9));
+    border-color: var(--premier-purple);
+    box-shadow: 0 0 0 3px var(--premier-purple-pale),
+                var(--shadow-sm, 0 2px 8px rgba(55, 0, 60, 0.08));
+    transform: translateY(-1px);
+}
+
+.menuButton:active {
+    transform: translateY(0);
+}
+
+/* Dark mode handled by CSS variables */
+
+.menuActive {
+    background: var(--bg-button-active, rgba(255, 255, 255, 0.95));
+    border-color: var(--premier-purple);
+    box-shadow: 0 0 0 3px var(--premier-purple-pale);
+}
+
+
+/* Avatar */
+.avatarWrapper {
+    width: var(--space-8);
+    height: var(--space-8);
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--premier-purple);
+    flex-shrink: 0;
+    border: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.05));
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.userIcon {
+    color: var(--premier-green);
+}
+
+/* Username */
+.username {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: calc(var(--space-12) * 3.125);
+}
+
+
+/* Chevron */
+.chevron {
+    color: var(--text-secondary);
+    transition: transform var(--transition-fast);
+    margin-left: var(--space-1);
+}
+
+.chevronRotate {
+    transform: rotate(180deg);
+}
+
+
+/* Dropdown */
+.dropdown {
+    position: absolute;
+    top: calc(100% + var(--space-2));
+    right: 0;
+    z-index: var(--z-dropdown); /* Using global z-index scale */
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: var(--space-px) solid rgba(0, 0, 0, 0.06);
+    border-radius: calc(var(--radius-lg) + var(--space-1));
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1),
+                0 2px 10px rgba(0, 0, 0, 0.06);
+    min-width: calc(var(--space-12) * 4.58);
+    animation: dropdownSlide var(--transition-base) cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+/* Using global dropdownSlide animation */
+
+
+/* Mobile styles */
+@media (max-width: 768px) {
+    .menuButton {
+        padding: var(--space-1);
+        border-radius: 50%;
+        width: var(--space-8);
+        height: var(--space-8);
+    }
+    
+    .username,
+    .chevron {
+        display: none;
+    }
+}

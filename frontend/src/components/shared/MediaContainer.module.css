@@ -1,0 +1,224 @@
+/* MediaContainer.module.css - Shared media display patterns */
+
+/* Base Media Container */
+.mediaContainer {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--surface-secondary, var(--gray-100));
+}
+
+/* Aspect Ratio Variants */
+.aspectRatio16x9 {
+  padding-top: 56.25%; /* 16:9 */
+}
+
+.aspectRatio4x3 {
+  padding-top: 75%; /* 4:3 */
+}
+
+.aspectRatio1x1 {
+  padding-top: 100%; /* 1:1 Square */
+}
+
+.aspectRatio3x2 {
+  padding-top: 66.67%; /* 3:2 */
+}
+
+/* Mobile-specific height limit */
+@media (max-width: 768px) {
+  .mobileMaxHeight {
+    max-height: var(--space-52);
+  }
+}
+
+/* Media Carousel Base */
+.mediaCarousel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  transition: transform var(--transition-base) cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Media Item */
+.mediaItem {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  /* Use class: flex-center instead of display: flex; align-items: center; justify-content: center; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mediaItem img,
+.mediaItem video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Navigation Controls */
+.mediaNav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 var(--space-3);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.mediaContainer:hover .mediaNav {
+  opacity: 1;
+}
+
+.mediaNavButton {
+  background: var(--surface-primary, white);
+  border: 1px solid var(--border-primary, #e5e7eb);
+  border-radius: var(--radius-full, 9999px);
+  width: var(--space-9);
+  height: var(--space-9);
+  /* Use class: flex-center instead of display: flex; align-items: center; justify-content: center; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-all);
+  box-shadow: var(--shadow-md);
+  pointer-events: auto;
+}
+
+.mediaNavButton:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-md);
+}
+
+.mediaNavButton svg {
+  width: var(--space-4);
+  height: var(--space-4);
+  color: var(--text-secondary, #6b7280);
+}
+
+/* Hide navigation on mobile */
+@media (max-width: 768px) {
+  .mediaNav {
+    display: none;
+  }
+}
+
+/* Pagination Dots */
+.mediaPagination {
+  position: absolute;
+  bottom: var(--space-2);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: var(--radius-full, 9999px);
+  /* backdrop-filter removed for performance */
+}
+
+.paginationDot {
+  width: var(--space-1);
+  height: var(--space-1);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.5);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-all);
+  padding: 0;
+  
+  /* Touch target */
+  position: relative;
+}
+
+.paginationDot::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--space-2) * -1);
+  left: calc(var(--space-2) * -1);
+  right: calc(var(--space-2) * -1);
+  bottom: calc(var(--space-2) * -1);
+}
+
+.paginationDot.active {
+  background: white;
+  width: var(--space-5);
+}
+
+/* Mobile pagination style */
+@media (max-width: 768px) {
+  .mediaPagination {
+    gap: var(--space-px);
+    padding: var(--space-px) var(--space-1);
+  }
+  
+  .paginationDot {
+    width: var(--space-1);
+    height: var(--space-1);
+  }
+  
+  .paginationDot.active {
+    width: var(--space-3);
+  }
+}
+
+/* Desktop pagination style */
+@media (min-width: 768px) {
+  .mediaPagination {
+    background: white;
+    border: 1px solid var(--border-primary, #e5e7eb);
+    /* backdrop-filter removed for performance */
+  }
+  
+  .paginationDot {
+    background: var(--color-neutral-300, #d1d5db);
+  }
+  
+  .paginationDot.active {
+    background: var(--color-neutral-800, #1f2937);
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .mediaContainer {
+    background: var(--surface-secondary);
+  }
+  
+  .mediaNavButton {
+    background: var(--surface-primary);
+    border-color: var(--border-primary);
+  }
+  
+  .mediaNavButton:hover {
+    background: var(--surface-tertiary);
+  }
+  
+  @media (min-width: 768px) {
+    .mediaPagination {
+      background: var(--surface-overlay);
+      border-color: var(--border-primary);
+    }
+    
+    .paginationDot {
+      background: var(--color-neutral-600);
+    }
+    
+    .paginationDot.active {
+      background: var(--color-neutral-200);
+    }
+  }
+}

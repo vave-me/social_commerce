@@ -1,0 +1,650 @@
+/* ===== UNIFIED MODAL SYSTEM - PREMIER LEAGUE DESIGN ===== */
+/* This file consolidates all modal styles to eliminate duplication */
+
+/* ===== BASE MODAL STRUCTURE ===== */
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 16px;
+    animation: fadeIn 0.2s ease;
+}
+
+.modalContainer {
+    display: flex;
+    width: 100%;
+    max-width: 1000px;
+    height: 85vh;
+    max-height: 700px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(55, 0, 60, 0.1);
+    overflow: hidden;
+    position: relative;
+    animation: slideUp 0.25s ease-out;
+}
+
+/* Size variants */
+.modalContainer.small {
+    max-width: 600px;
+    max-height: 500px;
+}
+
+.modalContainer.large {
+    max-width: 1200px;
+    max-height: 800px;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 220px;
+    background: linear-gradient(180deg, #37003c 0%, #250028 100%);
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    color: #ffffff;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logoContainer {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.logoText {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 4px 0;
+    letter-spacing: -0.025em;
+}
+
+.statusIndicator {
+    font-size: 0.625rem;
+    color: #00ff87;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.9;
+}
+
+.statusIndicator.saving {
+    animation: pulse 2s ease infinite;
+}
+
+/* ===== CLOSE BUTTON ===== */
+.closeButton {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.15s ease;
+    color: #6b7280;
+    font-size: 1.25rem;
+}
+
+.closeButton:hover {
+    background: #37003c;
+    border-color: #37003c;
+    color: #ffffff;
+    transform: scale(1.05);
+}
+
+.closeButton:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.3);
+}
+
+/* ===== STEPS NAVIGATION ===== */
+.stepsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+}
+
+.stepItem {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: rgba(255, 255, 255, 0.05);
+    min-height: 44px;
+}
+
+.stepItem:hover:not(.stepDisabled) {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateX(3px);
+}
+
+.stepItem.active {
+    background: #00ff87;
+    color: #37003c;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0, 255, 135, 0.3);
+}
+
+.stepItem.completed {
+    background: rgba(0, 255, 135, 0.1);
+    border: 1px solid rgba(0, 255, 135, 0.3);
+}
+
+.stepItem.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.stepNumber {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-right: 10px;
+    flex-shrink: 0;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+}
+
+.stepItem.active .stepNumber {
+    background: #37003c;
+    color: #ffffff;
+    border-color: #37003c;
+}
+
+.stepItem.completed .stepNumber {
+    background: #00ff87;
+    color: #37003c;
+}
+
+.stepLabel {
+    font-size: 0.8125rem;
+    color: #ffffff;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.stepItem.active .stepLabel {
+    color: #37003c;
+    font-weight: 700;
+}
+
+/* ===== CONTENT AREA ===== */
+.content {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+    background: #f8f9fa;
+    position: relative;
+}
+
+.content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.content::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 3px;
+}
+
+.content::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+}
+
+/* ===== FORM ELEMENTS ===== */
+.formContainer {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.formTitle {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #37003c;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.025em;
+}
+
+.formDescription {
+    color: #6b7280;
+    margin-bottom: 20px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.formGroup {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+    transition: all 0.15s ease;
+}
+
+.formGroup:hover {
+    background-color: #fafafa;
+    border-color: #d1d5db;
+}
+
+/* Remove double border on focus */
+.formGroup:focus-within {
+    background-color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.formLabel {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #37003c;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    margin-bottom: 6px;
+}
+
+.required {
+    color: #ef4444;
+    margin-left: 2px;
+}
+
+.input,
+.textarea,
+.select {
+    width: 100%;
+    padding: 10px 12px;
+    background: #ffffff;
+    border: 1.5px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    color: #111827;
+    transition: all 0.15s ease;
+    min-height: 40px;
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+    outline: none;
+    /* Premier League green focus - clean single border */
+    border-color: #00ff87;
+    border-width: 2px;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+    color: #9ca3af;
+}
+
+.textarea {
+    resize: vertical;
+    min-height: 80px;
+    font-family: inherit;
+    line-height: 1.5;
+}
+
+.inputError {
+    border-color: #ef4444;
+}
+
+.fieldError {
+    font-size: 0.75rem;
+    color: #dc2626;
+    margin-top: 4px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.charCount {
+    font-size: 0.6875rem;
+    color: #9ca3af;
+    text-align: right;
+    margin-top: 4px;
+}
+
+.charCount.error {
+    color: #ef4444;
+    font-weight: 600;
+}
+
+/* ===== BUTTONS ===== */
+.formActions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    min-height: 40px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.buttonPrimary {
+    background: linear-gradient(135deg, #00ff87 0%, #00cc6e 100%);
+    color: #37003c;
+}
+
+.buttonPrimary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 255, 135, 0.3);
+}
+
+.buttonPrimary:active {
+    transform: translateY(0);
+}
+
+.buttonPrimary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.buttonSecondary {
+    background: #ffffff;
+    color: #6b7280;
+    border: 1.5px solid #e5e7eb;
+    font-weight: 600;
+}
+
+.buttonSecondary:hover {
+    background: #f3f4f6;
+    border-color: #37003c;
+    color: #37003c;
+}
+
+/* ===== LOADING & SUCCESS STATES ===== */
+.loadingContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+}
+
+.loadingSpinner {
+    width: 48px;
+    height: 48px;
+    border: 3px solid #e5e7eb;
+    border-top-color: #00ff87;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.successContainer {
+    text-align: center;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.successIcon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00ff87 0%, #00cc6e 100%);
+    color: #37003c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.successTitle {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #37003c;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.025em;
+}
+
+.successMessage {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-bottom: 24px;
+    max-width: 400px;
+    line-height: 1.5;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 0.6; }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ===== DARK MODE ===== */
+@media (prefers-color-scheme: dark) {
+    .modalOverlay {
+        background: rgba(0, 0, 0, 0.95);
+    }
+    
+    .modalContainer {
+        background: #1f2937;
+        box-shadow: 
+            0 20px 40px rgba(0, 0, 0, 0.5),
+            0 0 0 1px rgba(55, 0, 60, 0.3);
+    }
+    
+    .sidebar {
+        background: linear-gradient(180deg, #1f2937 0%, #111827 100%);
+    }
+    
+    .content {
+        background: #111827;
+    }
+    
+    .formGroup {
+        background: #1f2937;
+        border-color: #374151;
+    }
+    
+    .input,
+    .textarea,
+    .select {
+        background: #111827;
+        border-color: #374151;
+        color: #f3f4f6;
+    }
+    
+    .input:focus,
+    .textarea:focus,
+    .select:focus {
+        background: #1f2937;
+        border-color: #00ff87;
+    }
+    
+    .closeButton {
+        background: #374151;
+        border-color: #4b5563;
+        color: #9ca3af;
+    }
+    
+    .closeButton:hover {
+        background: #37003c;
+        border-color: #37003c;
+        color: #ffffff;
+    }
+    
+    .formTitle {
+        color: #f3f4f6;
+    }
+    
+    .formLabel {
+        color: #00ff87;
+    }
+    
+    .formDescription {
+        color: #9ca3af;
+    }
+    
+    .buttonSecondary {
+        background: #374151;
+        color: #d1d5db;
+        border-color: #4b5563;
+    }
+    
+    .buttonSecondary:hover {
+        background: #4b5563;
+        color: #f3f4f6;
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .modalContainer {
+        flex-direction: column;
+        height: 100vh;
+        max-height: none;
+        border-radius: 0;
+    }
+    
+    .sidebar {
+        width: 100%;
+        padding: 12px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .stepsContainer {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 8px;
+        padding-bottom: 8px;
+    }
+    
+    .stepItem {
+        min-width: 120px;
+        flex-shrink: 0;
+        padding: 8px 10px;
+    }
+    
+    .content {
+        padding: 16px;
+    }
+    
+    .formContainer {
+        max-width: none;
+    }
+    
+    .formGroup {
+        padding: 12px;
+    }
+    
+    .formActions {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ===== ACCESSIBILITY ===== */
+@media (prefers-reduced-motion: reduce) {
+    .modalOverlay,
+    .modalContainer {
+        animation: none;
+    }
+    
+    .modalOverlay *,
+    .modalContainer * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+@media (prefers-contrast: high) {
+    .modalContainer {
+        border: 3px solid currentColor;
+    }
+    
+    .input,
+    .textarea,
+    .select {
+        border-width: 2px;
+    }
+    
+    .buttonPrimary {
+        border: 2px solid currentColor;
+    }
+    
+    .stepItem.active {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+}

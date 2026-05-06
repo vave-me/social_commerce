@@ -1,0 +1,643 @@
+/* LoginForm.module.css - Premier League Professional Design */
+
+/* Container */
+.container {
+    min-height: 100vh;
+    background: var(--surface-primary);
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Top accent bar - Premier League style */
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--premier-purple);
+    z-index: 2;
+}
+
+/* Navigation Header */
+.navHeader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: var(--space-4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.closeButton {
+    width: 40px;
+    height: 40px;
+    background: var(--surface-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: var(--transition-all);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1001;
+}
+
+@media (max-width: 768px) {
+    .navHeader {
+        padding: var(--space-3);
+    }
+}
+
+.closeButton:hover {
+    background: var(--surface-secondary);
+    border-color: var(--border-secondary);
+    color: var(--text-primary);
+    transform: scale(1.05);
+}
+
+.closeButton:focus {
+    outline: none;
+    box-shadow: var(--shadow-md);
+}
+
+.closeButton svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Logo/Brand */
+.brandLogo {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 var(--space-4);
+}
+
+/* Section */
+.section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1200px;
+    flex-wrap: wrap;
+    gap: 60px;
+    padding: 120px 24px 40px;
+    position: relative;
+    z-index: 2;
+    margin: 0 auto;
+}
+
+@media (max-width: 992px) {
+    .section {
+        flex-direction: column;
+        gap: 40px;
+        padding: 100px 16px 40px;
+        max-width: 600px;
+    }
+}
+
+/* Hero */
+.hero {
+    flex: 1;
+    min-width: 320px;
+    max-width: 480px;
+    padding: 0 20px;
+    animation: fadeIn 0.6s ease-out;
+    text-align: left;
+}
+
+@media (max-width: 992px) {
+    .hero {
+        text-align: center;
+        max-width: 100%;
+    }
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+}
+
+.hero h1::after {
+    content: '.';
+    color: var(--premier-green);
+    font-size: 1.2em;
+}
+
+.hero p {
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    max-width: 440px;
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 36px;
+        margin-bottom: 16px;
+    }
+    
+    .hero p {
+        font-size: 15px;
+    }
+}
+
+/* FormWrapper */
+.formWrapper {
+    flex: 0 0 auto;
+    min-width: 320px;
+    max-width: 440px;
+    z-index: 10;
+    width: 100%;
+}
+
+/* Form */
+.form {
+    background: var(--surface-primary);
+    padding: 40px;
+    border-radius: var(--radius-xl);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.6s ease-out;
+    position: relative;
+    overflow: visible;
+    border: 1px solid var(--border-primary);
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .form {
+        padding: 24px;
+        border-radius: var(--radius-lg);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+    }
+}
+
+/* InputContainer */
+.inputContainer {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* Input wrapper for better icon positioning */
+.inputWrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* InputLabel - Using global form-label */
+.inputLabel {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+/* Input - Using global input class */
+.input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    font-size: 15px;
+    background: var(--surface-primary);
+    color: var(--text-primary);
+    transition: var(--transition-all);
+    height: 48px;
+}
+
+.input:focus {
+    border-color: var(--premier-purple);
+    background: var(--surface-primary);
+    box-shadow: 0 0 0 3px rgba(111, 47, 147, 0.1);
+    outline: none;
+}
+
+.input::placeholder {
+    color: var(--text-tertiary);
+    font-weight: 400;
+}
+
+.input.withIcon {
+    padding-left: 48px;
+}
+
+.inputIcon {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 1;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    color: var(--text-tertiary);
+    width: 18px;
+    height: 18px;
+}
+
+/* Address Suggestions */
+.suggestionsList {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    background: var(--surface-primary);
+    border: 2px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    max-height: 200px;
+    overflow-y: auto;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    z-index: 999;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.suggestionItem {
+    cursor: pointer;
+    padding: 10px 14px;
+    color: var(--text-primary);
+    font-size: 14px;
+    transition: background-color var(--transition-fast);
+}
+
+.suggestionItem:hover {
+    background: var(--surface-secondary);
+}
+
+/* SubmitButton - Premier League style */
+.submitButton {
+    width: 100%;
+    padding: 14px 24px;
+    min-height: 48px;
+    background: var(--premier-purple);
+    color: var(--white);
+    margin-top: 16px;
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 2px solid var(--premier-purple);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: var(--transition-all);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.submitButton:hover:not(:disabled) {
+    background: var(--premier-purple-hover);
+    border-color: var(--premier-purple-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -5px rgba(111, 47, 147, 0.3);
+}
+
+.submitButton:active {
+    transform: translateY(0);
+}
+
+.submitButton:disabled {
+    background: var(--surface-tertiary);
+    color: var(--text-tertiary);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+    border-color: var(--surface-tertiary);
+}
+
+.submitButton:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(111, 47, 147, 0.2);
+}
+
+/* Loading spinner animation */
+.submitButton svg {
+    animation: spin 1s linear infinite;
+}
+
+/* Animation spin removed - using global.css */
+
+/* SwitchMode */
+.switchMode {
+    margin-top: 24px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+    position: relative;
+}
+
+.switchMode a {
+    color: var(--premier-purple);
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 4px;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.switchMode a:hover {
+    color: var(--premier-purple-hover);
+    text-decoration: underline;
+}
+
+/* ErrorMessage */
+.errorMessage {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+    font-size: 14px;
+    padding: 12px 16px;
+    border-radius: var(--radius-lg);
+    animation: slideIn 0.3s ease-out;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Password header */
+.passwordHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 6px;
+}
+
+.forgotPasswordLink {
+    font-size: 13px;
+    color: var(--premier-purple);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    font-weight: 600;
+}
+
+.forgotPasswordLink:hover {
+    color: var(--premier-purple-hover);
+    text-decoration: underline;
+}
+
+/* Divider */
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 24px 0 20px;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.divider span {
+    padding: 0 16px;
+    color: var(--text-tertiary);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Google Button Wrapper */
+.googleButtonWrapper {
+    width: 100%;
+    position: relative;
+    min-height: 48px;
+    margin-top: 12px;
+}
+
+/* Google Button Container */
+.googleButton {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    position: relative;
+    z-index: 10;
+    min-height: 32px;
+    border-radius: var(--radius-lg);
+    background: transparent;
+    overflow: hidden;
+}
+
+/* Google button placeholder/loading state */
+.googleButtonPlaceholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 24px;
+    width: 100%;
+    min-height: 48px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    background: var(--surface-primary);
+    border: 2px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: var(--transition-all);
+}
+
+.googleButtonPlaceholder:hover {
+    background: var(--surface-secondary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+}
+
+.googleIcon {
+    width: 18px;
+    height: 18px;
+}
+
+/* Override Google button styling to match our design */
+.googleButton :global(#googleSignInButton) {
+    width: 100% !important;
+}
+
+.googleButton :global(.nsm7Bb-HzV7m-LgbsSe) {
+    border-radius: var(--radius-lg) !important;
+    border: 1px solid var(--border-primary) !important;
+    background-color: var(--surface-primary) !important;
+    transition: var(--transition-all) !important;
+    min-height: 32px !important;
+    width: 100% !important;
+}
+
+.googleButton :global(.nsm7Bb-HzV7m-LgbsSe:hover) {
+    background-color: var(--surface-secondary) !important;
+    box-shadow: var(--shadow-md);
+}
+
+.googleButton :global(.nsm7Bb-HzV7m-LgbsSe:focus) {
+    box-shadow: var(--shadow-md);
+}
+
+/* Dark mode handled by CSS variables */
+/* Add to end of LoginForm.module.css */
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Focus visible for accessibility */
+.closeButton:focus-visible,
+.input:focus-visible,
+.submitButton:focus-visible,
+.googleButtonPlaceholder:focus-visible,
+.switchMode a:focus-visible,
+.forgotPasswordLink:focus-visible {
+    outline: 3px solid var(--premier-purple);
+    outline-offset: 2px;
+}
+
+/* Error styles for inputs */
+.input[aria-invalid="true"] {
+    border-color: #dc2626;
+}
+
+.input[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+/* Input error message */
+.inputContainer > div:last-child {
+    margin-top: 4px;
+    font-size: 13px;
+    color: #dc2626;
+    animation: slideIn 0.2s ease-out;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .navHeader {
+        background: rgba(30, 41, 59, 0.95);
+        border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .container::before {
+        background: linear-gradient(90deg, var(--premier-purple) 0%, var(--premier-green) 100%);
+    }
+    
+    .form {
+        background: var(--surface-secondary);
+        border-color: rgba(255, 255, 255, 0.1);
+        box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
+    }
+    
+    .input {
+        background: var(--surface-primary);
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .input:focus {
+        border-color: var(--premier-purple);
+        background: var(--surface-primary);
+    }
+    
+    .errorMessage {
+        background: rgba(220, 38, 38, 0.1);
+        border-color: rgba(220, 38, 38, 0.3);
+    }
+    
+    .suggestionsList {
+        background: var(--surface-secondary);
+        border-color: rgba(255, 255, 255, 0.1);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    }
+    
+    .googleButtonPlaceholder {
+        background: var(--surface-primary);
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .googleButtonPlaceholder:hover {
+        background: var(--surface-secondary);
+    }
+}
+
+/* Responsive hero layout */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+    
+    .hero p {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+}
+
+/* Smooth transitions for form state changes */
+.form {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form:has(.input:focus) {
+    transform: translateY(-2px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+
+/* Loading state for submit button */
+.submitButton[disabled] svg {
+    animation: spin 1s linear infinite;
+}
+
+/* Placeholder space to match actual Google button */
+.googleButton:empty {
+    min-height: 48px;
+}

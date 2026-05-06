@@ -1,0 +1,47 @@
+.ratingContainer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+@media (max-width: 480px) {
+    .ratingContainer {
+        gap: var(--space-1);
+    }
+}
+
+.stars {
+    color: var(--premier-green, #00ff87);
+    display: flex;
+    gap: var(--space-0);
+    font-size: var(--text-xl);
+}
+
+@media (prefers-color-scheme: dark) {
+    .stars {
+        color: var(--premier-green, #00ff87);
+    }
+}
+
+@media (max-width: 480px) {
+    .stars {
+        font-size: var(--text-lg);
+    }
+}
+
+.reviewCount {
+    font-size: var(--text-sm);
+    color: var(--text-secondary, #7f8c8d);
+}
+
+@media (prefers-color-scheme: dark) {
+    .reviewCount {
+        color: var(--gray-400, #9ca3af);
+    }
+}
+
+@media (max-width: 480px) {
+    .reviewCount {
+        font-size: var(--text-sm);
+    }
+}

@@ -1,0 +1,232 @@
+/* Terms/Privacy Page - Premier League Professional Design */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-8) var(--space-4);
+    min-height: 100vh;
+    background: var(--white);
+    color: var(--gray-950);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: var(--space-12);
+    padding: var(--space-12) var(--space-8);
+    background: var(--premier-purple);
+    border-radius: var(--radius-xl);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.title {
+    font-size: var(--text-4xl);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: var(--space-4);
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    font-size: var(--text-lg);
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 600px;
+    margin: 0 auto var(--space-4);
+    line-height: 1.6;
+}
+
+.lastUpdated {
+    font-size: var(--text-sm);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+}
+
+.introduction {
+    font-size: var(--text-lg);
+    line-height: 1.8;
+    color: var(--gray-600);
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-8);
+}
+
+.section {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+    transition: var(--transition-all);
+}
+
+.section:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--premier-purple);
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.iconWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-12);
+    height: var(--space-12);
+    border-radius: var(--radius-lg);
+    background: var(--premier-purple);
+    color: var(--white);
+}
+
+.sectionTitle {
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--gray-950);
+}
+
+.sectionContent {
+    color: var(--gray-600);
+    line-height: 1.6;
+    font-size: var(--text-base);
+}
+
+.contact {
+    text-align: center;
+    max-width: 600px;
+    margin: var(--space-8) auto 0;
+    padding: var(--space-8);
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+}
+
+.contactTitle {
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    color: var(--gray-950);
+    margin-bottom: var(--space-4);
+}
+
+.contactText {
+    color: var(--gray-600);
+    margin-bottom: var(--space-6);
+    line-height: 1.6;
+}
+
+.contactLink {
+    display: inline-block;
+    padding: var(--space-3) var(--space-8);
+    background: var(--premier-purple);
+    color: white;
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition-all);
+}
+
+.contactLink:hover {
+    background: var(--premier-purple-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Dark Theme */
+@media (prefers-color-scheme: dark) {
+    .container {
+        background: var(--gray-950);
+        color: var(--gray-50);
+    }
+    
+    .header {
+        background: #1f1f1f;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .title {
+        color: var(--premier-green);
+    }
+    
+    .introduction {
+        color: var(--gray-400);
+    }
+    
+    .section {
+        background: var(--gray-900);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .section:hover {
+        border-color: var(--premier-green);
+        box-shadow: var(--shadow-md);
+    }
+    
+    .iconWrapper {
+        background: var(--premier-green);
+        color: var(--gray-950);
+    }
+    
+    .sectionTitle {
+        color: var(--gray-50);
+    }
+    
+    .sectionContent {
+        color: var(--gray-400);
+    }
+    
+    .contact {
+        background: var(--gray-900);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .contactTitle {
+        color: var(--gray-50);
+    }
+    
+    .contactText {
+        color: var(--gray-400);
+    }
+    
+    .contactLink {
+        background: var(--premier-green);
+        color: var(--gray-950);
+    }
+    
+    .contactLink:hover {
+        background: var(--premier-green-hover);
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: var(--space-4);
+    }
+    
+    .header {
+        padding: var(--space-8) var(--space-6);
+    }
+    
+    .title {
+        font-size: var(--text-3xl);
+    }
+    
+    .sections {
+        grid-template-columns: 1fr;
+    }
+}

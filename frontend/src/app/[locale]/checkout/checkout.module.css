@@ -1,0 +1,56 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  min-height: 60vh;
+}
+
+.checkoutWrapper {
+  width: 100%;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: var(--text-primary);
+}
+
+.loadingWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 0;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--border-primary);
+  border-top-color: var(--premier-purple);
+  border-radius: var(--radius-full);
+  animation: spin 1s linear infinite;
+}
+
+/* @keyframes spin removed - using global.css */
+
+.loadingText {
+  margin-top: 16px;
+  color: var(--text-secondary);
+}
+
+.errorAlert {
+  background-color: rgba(239, 68, 68, 0.05);
+  color: var(--color-error);
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  margin-bottom: 16px;
+}
+
+.message {
+  color: var(--text-secondary);
+}
+
+/* Dark mode handled by CSS variables */

@@ -1,0 +1,95 @@
+type: google.api.Service
+config_version: 3
+http:
+  rules:
+    - selector: searchpb.SearchService.UnifiedSearch
+      post: /api/search/unified
+      body: "*"
+
+    - selector: searchpb.SearchService.UnifiedFeed
+      post: /api/search/feed
+      body: "*"
+    - selector: searchpb.SearchService.GetCatalog
+      get: /api/search/{user_id}/catalog
+
+
+    - selector: searchpb.SearchService.SearchOrders
+      post: /api/search/orders
+      body: "*"
+    - selector: searchpb.SearchService.GetOrder
+      get: /api/search/orders/{id}
+
+    - selector: searchpb.SearchService.SearchProductsWithFilters
+      post: /api/search/search-products
+      body: "*"
+
+    - selector: searchpb.SearchService.SearchProductsWithCategorySlug
+      get: /api/search/products/category/slug/{category_slug}
+
+    - selector: searchpb.SearchService.SearchProductsWithCategory
+      get: /api/search/products/category/{category_id}
+
+    - selector: searchpb.SearchService.SearchProductsWithTerm
+      post: /api/search
+      body: "*"
+
+    - selector: searchpb.SearchService.SuggestProducts
+      get: /api/search/suggest/{name}
+
+    - selector: searchpb.SearchService.GetProduct
+      get: /api/search/products/{id}
+
+    - selector: searchpb.SearchService.SearchPostsWithFilters
+      post: /api/search/search-posts
+      body: "*"
+
+    - selector: searchpb.SearchService.SearchPostsWithCategorySlug
+      get: /api/search/posts/category/slug/{category_slug}
+
+    - selector: searchpb.SearchService.SearchPostsWithCategory
+      get: /api/search/posts/category/{category_id}
+
+    - selector: searchpb.SearchService.SearchPostsWithTerm
+      post: /api/search/posts
+      body: "*"
+
+    - selector: searchpb.SearchService.SuggestPosts
+      get: /api/search/suggest/posts/{name}
+
+    - selector: searchpb.SearchService.GetPost
+      get: /api/search/posts/{id}
+
+    - selector: searchpb.SearchService.GetTicket
+      get: /api/search/tickets/{id}
+
+    - selector: searchpb.SearchService.SearchTicketsWithFilters
+      post: /api/search/search-tickets
+      body: "*"
+
+    - selector: searchpb.SearchService.SearchTicketsWithTerm
+      post: /api/search/tickets
+      body: "*"
+
+    - selector: searchpb.SearchService.SearchUpcomingMatches
+      post: /api/search/tickets/upcoming
+      body: "*"
+
+    - selector: searchpb.SearchService.SearchTicketsByTeam
+      get: /api/search/tickets/team/{team_id}
+
+    - selector: searchpb.SearchService.GetStream
+      get: /api/search/streams/{id}
+
+    - selector: searchpb.SearchService.SearchStreamsWithFilters
+      post: /api/search/search-streams
+      body: "*"
+
+    - selector: searchpb.SearchService.SearchStreamsWithTerm
+      post: /api/search/streams
+      body: "*"
+
+    - selector: searchpb.SearchService.SearchStreamsByGenre
+      get: /api/search/streams/genre/{genre}
+
+    - selector: searchpb.SearchService.SearchStreamsByType
+      get: /api/search/streams/type/{stream_type}

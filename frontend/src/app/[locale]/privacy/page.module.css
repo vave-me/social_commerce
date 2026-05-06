@@ -1,0 +1,232 @@
+/* Terms/Privacy Page - Premier League Professional Design */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    min-height: 100vh;
+    background: var(--white);
+    color: var(--gray-950);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, var(--premier-purple), var(--premier-purple-hover));
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    font-size: 1.125rem;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 600px;
+    margin: 0 auto 1rem;
+    line-height: 1.6;
+}
+
+.lastUpdated {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.introduction {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: var(--gray-600);
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.section {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.section:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--premier-purple);
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.iconWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--premier-purple), var(--premier-purple-hover));
+    color: var(--white);
+}
+
+.sectionTitle {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--gray-950);
+}
+
+.sectionContent {
+    color: var(--gray-600);
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+.contact {
+    text-align: center;
+    max-width: 600px;
+    margin: 2rem auto 0;
+    padding: 2rem;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 16px;
+}
+
+.contactTitle {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--gray-950);
+    margin-bottom: 1rem;
+}
+
+.contactText {
+    color: var(--gray-600);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.contactLink {
+    display: inline-block;
+    padding: 0.875rem 2rem;
+    background: var(--premier-purple);
+    color: white;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.contactLink:hover {
+    background: var(--premier-purple-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Dark Theme */
+@media (prefers-color-scheme: dark) {
+    .container {
+        background: var(--gray-950);
+        color: var(--gray-50);
+    }
+    
+    .header {
+        background: linear-gradient(135deg, #1f1f1f, var(--gray-800));
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .title {
+        color: var(--premier-green);
+    }
+    
+    .introduction {
+        color: var(--gray-400);
+    }
+    
+    .section {
+        background: var(--gray-900);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .section:hover {
+        border-color: var(--premier-green);
+        box-shadow: var(--shadow-md);
+    }
+    
+    .iconWrapper {
+        background: linear-gradient(135deg, var(--premier-green), var(--premier-green-hover));
+        color: var(--gray-950);
+    }
+    
+    .sectionTitle {
+        color: var(--gray-50);
+    }
+    
+    .sectionContent {
+        color: var(--gray-400);
+    }
+    
+    .contact {
+        background: var(--gray-900);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .contactTitle {
+        color: var(--gray-50);
+    }
+    
+    .contactText {
+        color: var(--gray-400);
+    }
+    
+    .contactLink {
+        background: var(--premier-green);
+        color: var(--gray-950);
+    }
+    
+    .contactLink:hover {
+        background: var(--premier-green-hover);
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .header {
+        padding: 2rem 1.5rem;
+    }
+    
+    .title {
+        font-size: 2rem;
+    }
+    
+    .sections {
+        grid-template-columns: 1fr;
+    }
+}

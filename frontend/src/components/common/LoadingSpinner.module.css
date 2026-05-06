@@ -1,0 +1,146 @@
+/* Unified Loading Spinner Styles */
+
+/* Container */
+.container {
+  /* Use class: flex-center flex-col instead of display: flex; flex-direction: column; align-items: center; justify-content: center; */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-8);
+  min-height: var(--space-10);
+}
+
+.fullScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.9);
+  /* backdrop-filter removed for performance */
+  z-index: 9999;
+  min-height: 100vh;
+}
+
+/* Sizes */
+.small {
+  padding: var(--space-4);
+  min-height: var(--space-10);
+}
+
+.small .spinner {
+  width: var(--space-6);
+  height: var(--space-6);
+  border-width: var(--space-1);
+}
+
+.medium .spinner {
+  width: var(--space-10);
+  height: var(--space-10);
+  border-width: var(--space-1);
+}
+
+.large {
+  padding: var(--space-12);
+  min-height: var(--space-10);
+}
+
+.large .spinner {
+  width: var(--space-14);
+  height: var(--space-14);
+  border-width: var(--space-1);
+}
+
+/* Spinner */
+.spinnerContainer {
+  /* Use class: flex-center instead of display: flex; align-items: center; justify-content: center; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner {
+  width: var(--space-10);
+  height: var(--space-10);
+  border: var(--space-1) solid rgba(0, 0, 0, 0.1);
+  border-top-color: var(--primary-color, #3b82f6);
+  border-radius: var(--radius-full);
+  animation: spin var(--transition-base) linear infinite;
+}
+
+/* Message */
+.message {
+  color: var(--text-secondary, #6b7280);
+  font-size: var(--text-sm);
+  text-align: center;
+  margin: 0;
+}
+
+.large .message {
+  font-size: var(--text-base);
+}
+
+/* Inline Spinner for buttons */
+.inlineSpinner {
+  display: inline-block;
+  animation: spin var(--transition-slow) linear infinite;
+}
+
+.inlineSpinner.small {
+  font-size: var(--text-sm);
+}
+
+.inlineSpinner.medium {
+  font-size: var(--text-base);
+}
+
+.inlineSpinner.large {
+  font-size: var(--text-xl);
+}
+
+/* Bounce variant (legacy Spinner component) */
+.bounce .spinner {
+  animation: none;
+  border: none;
+  background-color: var(--primary-color, #3b82f6);
+  animation: bounce calc(var(--transition-slow) + 0.4s) infinite ease-in-out both;
+}
+
+.bounce .spinnerContainer {
+  gap: var(--space-2);
+}
+
+.bounce .spinner:nth-child(2) {
+  animation-delay: calc(var(--transition-fast) * -1.07);
+}
+
+/* Animations */
+/* Animation spin removed - using global.css */
+
+/* Animation bounce removed - using global.css */
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .fullScreen {
+    background-color: rgba(0, 0, 0, 0.9);
+  }
+  
+  .spinner {
+    border-color: rgba(255, 255, 255, 0.1);
+    border-top-color: var(--primary-color, #60a5fa);
+  }
+  
+  .message {
+    color: var(--text-secondary, #d1d5db);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .spinner,
+  .inlineSpinner {
+    animation-duration: calc(var(--transition-slow) * 3);
+  }
+}

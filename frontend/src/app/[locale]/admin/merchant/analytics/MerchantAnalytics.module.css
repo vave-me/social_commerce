@@ -1,0 +1,484 @@
+/* ===============================================================================
+   MERCHANT ANALYTICS - PREMIUM STANDALONE STYLES
+   Professional, elegant admin interface with WCAG 2.1 compliance
+   =============================================================================== */
+
+/* ===== PAGE LAYOUT ===== */
+.container {
+  min-height: 100vh;
+  background: var(--admin-bg-secondary);
+  padding: var(--admin-spacing-xl);
+}
+
+.content {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: var(--admin-bg-primary);
+  border: 1px solid var(--admin-border-primary);
+  border-radius: var(--admin-radius-lg);
+  padding: var(--admin-spacing-xl);
+  margin-bottom: var(--admin-spacing-xl);
+  box-shadow: var(--admin-shadow-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--admin-spacing-xl);
+}
+
+.headerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-spacing-lg);
+  flex: 1;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-spacing-md);
+}
+
+.title {
+  font-size: var(--admin-font-3xl);
+  font-weight: 700;
+  color: var(--admin-text-primary);
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  display: flex;
+  align-items: center;
+  gap: var(--admin-spacing-md);
+}
+
+.subtitle {
+  font-size: var(--admin-font-base);
+  color: var(--admin-text-secondary);
+  margin: var(--admin-spacing-sm) 0 0 0;
+  line-height: 1.5;
+}
+
+/* ===== BUTTONS ===== */
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--admin-spacing-sm);
+  padding: var(--admin-spacing-sm) var(--admin-spacing-md);
+  background: transparent;
+  color: var(--admin-text-secondary);
+  border: 1px solid transparent;
+  border-radius: var(--admin-radius-md);
+  font-size: var(--admin-font-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--admin-transition-base);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.backButton:hover {
+  color: var(--admin-primary);
+  background: var(--admin-primary-light);
+  border-color: var(--admin-primary);
+  transform: translateX(-2px);
+}
+
+.actionButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--admin-spacing-sm);
+  padding: var(--admin-spacing-sm) var(--admin-spacing-lg);
+  background: var(--admin-bg-primary);
+  color: var(--admin-text-primary);
+  border: 1px solid var(--admin-border-primary);
+  border-radius: var(--admin-radius-md);
+  font-size: var(--admin-font-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--admin-transition-base);
+  white-space: nowrap;
+}
+
+.actionButton:hover {
+  background: var(--admin-bg-tertiary);
+  border-color: var(--admin-border-secondary);
+  transform: translateY(-1px);
+  box-shadow: var(--admin-shadow-sm);
+}
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--admin-spacing-sm);
+  padding: var(--admin-spacing-sm) var(--admin-spacing-lg);
+  background: var(--admin-primary);
+  color: var(--admin-text-inverse);
+  border: 1px solid var(--admin-primary);
+  border-radius: var(--admin-radius-md);
+  font-size: var(--admin-font-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--admin-transition-base);
+  white-space: nowrap;
+}
+
+.primaryButton:hover {
+  background: var(--admin-primary-hover);
+  border-color: var(--admin-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--admin-shadow-md);
+}
+
+.primaryButton:active {
+  background: var(--admin-primary-active);
+  transform: translateY(0);
+}
+
+/* ===== DATE RANGE SELECT ===== */
+.dateRangeSelect {
+  padding: var(--admin-spacing-sm) var(--admin-spacing-md);
+  background: var(--admin-bg-primary);
+  color: var(--admin-text-primary);
+  border: 1px solid var(--admin-border-primary);
+  border-radius: var(--admin-radius-md);
+  font-size: var(--admin-font-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--admin-transition-base);
+  min-width: 140px;
+}
+
+.dateRangeSelect:hover {
+  border-color: var(--admin-border-secondary);
+  background: var(--admin-bg-tertiary);
+}
+
+.dateRangeSelect:focus {
+  outline: none;
+  border-color: var(--admin-primary);
+  box-shadow: 0 0 0 3px var(--admin-primary-light);
+}
+
+/* ===== METRICS GRID ===== */
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--admin-spacing-lg);
+  margin-bottom: var(--admin-spacing-xl);
+}
+
+.metricCard {
+  background: var(--admin-bg-primary);
+  border: 1px solid var(--admin-border-primary);
+  border-radius: var(--admin-radius-lg);
+  padding: var(--admin-spacing-lg);
+  box-shadow: var(--admin-shadow-sm);
+  transition: all var(--admin-transition-base);
+}
+
+.metricCard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--admin-shadow-md);
+  border-color: var(--admin-primary);
+}
+
+.metricHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-spacing-sm);
+  margin-bottom: var(--admin-spacing-md);
+}
+
+.metricIcon {
+  color: var(--admin-primary);
+}
+
+.metricLabel {
+  font-size: var(--admin-font-sm);
+  color: var(--admin-text-secondary);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metricValue {
+  font-size: var(--admin-font-3xl);
+  font-weight: 700;
+  color: var(--admin-text-primary);
+  margin-bottom: var(--admin-spacing-sm);
+  line-height: 1;
+}
+
+.metricTrend {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-spacing-xs);
+  color: var(--admin-success);
+  font-size: var(--admin-font-sm);
+  font-weight: 500;
+}
+
+.metricTrend svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ===== PERFORMANCE SECTION ===== */
+.performanceSection {
+  background: var(--admin-bg-primary);
+  border: 1px solid var(--admin-border-primary);
+  border-radius: var(--admin-radius-lg);
+  padding: var(--admin-spacing-xl);
+  margin-bottom: var(--admin-spacing-xl);
+  box-shadow: var(--admin-shadow-sm);
+}
+
+.sectionTitle {
+  font-size: var(--admin-font-xl);
+  font-weight: 600;
+  color: var(--admin-text-primary);
+  margin: 0 0 var(--admin-spacing-lg) 0;
+}
+
+.performanceGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--admin-spacing-lg);
+}
+
+.performanceCard {
+  padding: var(--admin-spacing-md);
+  background: var(--admin-bg-secondary);
+  border-radius: var(--admin-radius-md);
+  border: 1px solid var(--admin-border-primary);
+}
+
+.performanceLabel {
+  font-size: var(--admin-font-sm);
+  color: var(--admin-text-secondary);
+  margin-bottom: var(--admin-spacing-sm);
+  font-weight: 500;
+}
+
+.performanceValue {
+  font-size: var(--admin-font-2xl);
+  font-weight: 700;
+  color: var(--admin-text-primary);
+  margin-bottom: var(--admin-spacing-sm);
+}
+
+.performanceBar {
+  height: 8px;
+  background: var(--admin-bg-tertiary);
+  border-radius: var(--admin-radius-full);
+  overflow: hidden;
+}
+
+.performanceBarFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--admin-primary), var(--admin-primary-hover));
+  border-radius: var(--admin-radius-full);
+  transition: width var(--admin-transition-slow);
+}
+
+/* ===== CHARTS SECTION ===== */
+.chartsSection {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+  gap: var(--admin-spacing-lg);
+}
+
+.chartCard {
+  background: var(--admin-bg-primary);
+  border: 1px solid var(--admin-border-primary);
+  border-radius: var(--admin-radius-lg);
+  padding: var(--admin-spacing-xl);
+  box-shadow: var(--admin-shadow-sm);
+}
+
+.chartTitle {
+  font-size: var(--admin-font-lg);
+  font-weight: 600;
+  color: var(--admin-text-primary);
+  margin: 0 0 var(--admin-spacing-lg) 0;
+}
+
+.chartPlaceholder {
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--admin-spacing-md);
+  background: var(--admin-bg-secondary);
+  border: 2px dashed var(--admin-border-primary);
+  border-radius: var(--admin-radius-md);
+  color: var(--admin-text-tertiary);
+}
+
+.chartPlaceholder svg {
+  opacity: 0.3;
+}
+
+.chartPlaceholder p {
+  font-size: var(--admin-font-sm);
+  margin: 0;
+}
+
+/* ===== ERROR STATE ===== */
+.errorState {
+  background: var(--admin-danger-light);
+  border: 1px solid var(--admin-danger);
+  border-radius: var(--admin-radius-lg);
+  padding: var(--admin-spacing-xl);
+  text-align: center;
+  max-width: 600px;
+  margin: var(--admin-spacing-2xl) auto;
+}
+
+.errorState h2 {
+  color: var(--admin-danger);
+  font-size: var(--admin-font-xl);
+  font-weight: 600;
+  margin: 0 0 var(--admin-spacing-md) 0;
+}
+
+.errorState p {
+  color: var(--admin-text-secondary);
+  font-size: var(--admin-font-base);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .header {
+    flex-direction: column;
+    gap: var(--admin-spacing-lg);
+  }
+
+  .headerActions {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .chartsSection {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: var(--admin-spacing-md);
+  }
+
+  .metricsGrid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+
+  .performanceGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .title {
+    font-size: var(--admin-font-2xl);
+  }
+
+  .metricValue {
+    font-size: var(--admin-font-2xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .headerActions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--admin-spacing-sm);
+  }
+
+  .dateRangeSelect,
+  .actionButton,
+  .primaryButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .metricsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== DARK MODE ===== */
+@media (prefers-color-scheme: dark) {
+  .header,
+  .metricCard,
+  .performanceSection,
+  .chartCard {
+    background: var(--admin-bg-primary);
+    border-color: var(--admin-border-primary);
+  }
+
+  .performanceCard {
+    background: var(--admin-bg-tertiary);
+  }
+
+  .chartPlaceholder {
+    background: var(--admin-bg-tertiary);
+  }
+
+  .actionButton:hover {
+    background: var(--admin-bg-tertiary);
+  }
+
+  .dateRangeSelect:hover {
+    background: var(--admin-bg-tertiary);
+  }
+}
+
+/* ===== PRINT ===== */
+@media print {
+  .backButton,
+  .headerActions {
+    display: none;
+  }
+
+  .container {
+    padding: 0;
+    background: none;
+  }
+
+  .header,
+  .metricCard,
+  .performanceSection,
+  .chartCard {
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+}
+
+/* ===== HIGH CONTRAST ===== */
+@media (prefers-contrast: high) {
+  .metricCard:hover,
+  .actionButton:hover,
+  .primaryButton:hover {
+    outline: 2px solid currentColor;
+  }
+
+  .dateRangeSelect:focus {
+    outline: 3px solid var(--admin-primary);
+  }
+}

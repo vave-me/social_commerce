@@ -1,0 +1,332 @@
+syntax = "proto3";
+
+package streams.v1;
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+
+service StreamsService {
+    // Stream management
+    rpc CreateStream(CreateStreamRequest) returns (CreateStreamResponse);
+    rpc InitStream(InitStreamRequest) returns (google.protobuf.Empty);
+    rpc PublishStream(PublishStreamRequest) returns (google.protobuf.Empty);
+    rpc ArchiveStream(ArchiveStreamRequest) returns (google.protobuf.Empty);
+    
+    // Pricing and access
+    rpc SetStreamPricing(SetStreamPricingRequest) returns (google.protobuf.Empty);
+    rpc GrantUserAccess(GrantUserAccessRequest) returns (google.protobuf.Empty);
+    rpc RevokeUserAccess(RevokeUserAccessRequest) returns (google.protobuf.Empty);
+    
+    // Watch progress
+    rpc UpdateWatchProgress(UpdateWatchProgressRequest) returns (google.protobuf.Empty);
+    
+    // Queries
+    rpc GetStream(GetStreamRequest) returns (GetStreamResponse);
+    rpc GetStreams(GetStreamsRequest) returns (GetStreamsResponse);
+    rpc GetUserStreams(GetUserStreamsRequest) returns (GetStreamsResponse);
+    rpc GetTrendingStreams(GetTrendingStreamsRequest) returns (GetStreamsResponse);
+    rpc SearchStreams(SearchStreamsRequest) returns (GetStreamsResponse);
+    
+    // Live streaming
+    rpc CreateLiveStream(CreateLiveStreamRequest) returns (CreateLiveStreamResponse);
+    rpc ConfigureLiveStream(ConfigureLiveStreamRequest) returns (google.protobuf.Empty);
+    rpc StartLiveStream(StartLiveStreamRequest) returns (google.protobuf.Empty);
+    rpc EndLiveStream(EndLiveStreamRequest) returns (google.protobuf.Empty);
+    rpc AddViewer(AddViewerRequest) returns (AddViewerResponse);
+    rpc RemoveViewer(RemoveViewerRequest) returns (google.protobuf.Empty);
+    
+    // Live stream queries
+    rpc GetLiveStream(GetLiveStreamRequest) returns (GetLiveStreamResponse);
+    rpc GetActiveLiveStreams(GetActiveLiveStreamsRequest) returns (GetLiveStreamsResponse);
+    rpc GetScheduledLiveStreams(GetScheduledLiveStreamsRequest) returns (GetLiveStreamsResponse);
+}
+
+// Enums
+enum StreamType {
+    STREAM_TYPE_UNSPECIFIED = 0;
+    STREAM_TYPE_MOVIE = 1;
+    STREAM_TYPE_SERIES = 2;
+    STREAM_TYPE_EPISODE = 3;
+    STREAM_TYPE_DOCUMENTARY = 4;
+    STREAM_TYPE_SPORT = 5;
+    STREAM_TYPE_EVENT = 6;
+    STREAM_TYPE_COURSE = 7;
+    STREAM_TYPE_PODCAST = 8;
+    STREAM_TYPE_MUSIC = 9;
+    STREAM_TYPE_OTHER = 10;
+}
+
+enum StreamStatus {
+    STREAM_STATUS_UNSPECIFIED = 0;
+    STREAM_STATUS_DRAFT = 1;
+    STREAM_STATUS_PROCESSING = 2;
+    STREAM_STATUS_PUBLISHED = 3;
+    STREAM_STATUS_ARCHIVED = 4;
+    STREAM_STATUS_FAILED = 5;
+}
+
+enum ContentRating {
+    CONTENT_RATING_UNSPECIFIED = 0;
+    CONTENT_RATING_G = 1;
+    CONTENT_RATING_PG = 2;
+    CONTENT_RATING_PG13 = 3;
+    CONTENT_RATING_R = 4;
+    CONTENT_RATING_NC17 = 5;
+    CONTENT_RATING_UNRATED = 6;
+}
+
+enum AccessType {
+    ACCESS_TYPE_UNSPECIFIED = 0;
+    ACCESS_TYPE_RENTAL = 1;
+    ACCESS_TYPE_PURCHASE = 2;
+    ACCESS_TYPE_SUBSCRIPTION = 3;
+    ACCESS_TYPE_PAY_PER_VIEW = 4;
+    ACCESS_TYPE_EARLY_ACCESS = 5;
+    ACCESS_TYPE_FREE = 6;
+}
+
+enum StreamProtocol {
+    STREAM_PROTOCOL_UNSPECIFIED = 0;
+    STREAM_PROTOCOL_HLS = 1;
+    STREAM_PROTOCOL_DASH = 2;
+    STREAM_PROTOCOL_RTMP = 3;
+    STREAM_PROTOCOL_SRT = 4;
+    STREAM_PROTOCOL_WEBRTC = 5;
+    STREAM_PROTOCOL_HTTP = 6;
+}
+
+enum LiveEventType {
+    LIVE_EVENT_TYPE_UNSPECIFIED = 0;
+    LIVE_EVENT_TYPE_SPORTS = 1;
+    LIVE_EVENT_TYPE_CONCERT = 2;
+    LIVE_EVENT_TYPE_CONFERENCE = 3;
+    LIVE_EVENT_TYPE_GAMING = 4;
+    LIVE_EVENT_TYPE_NEWS = 5;
+    LIVE_EVENT_TYPE_EDUCATIONAL = 6;
+    LIVE_EVENT_TYPE_OTHER = 7;
+}
+
+// Messages
+message Stream {
+    string id = 1;
+    string title = 2;
+    string description = 3;
+    StreamType stream_type = 4;
+    StreamStatus status = 5;
+    string stream_url = 6;
+    string thumbnail_url = 7;
+    int64 duration_seconds = 8;
+    ContentRating content_rating = 9;
+    StreamPricing pricing = 10;
+    bool is_premium = 11;
+    google.protobuf.Timestamp published_at = 12;
+    google.protobuf.Timestamp created_at = 13;
+    google.protobuf.Timestamp updated_at = 14;
+}
+
+message LiveStream {
+    string id = 1;
+    string title = 2;
+    string description = 3;
+    LiveEventType event_type = 4;
+    string status = 5;
+    google.protobuf.Timestamp scheduled_start = 6;
+    string stream_key = 7;
+    map<string, string> playback_urls = 8;
+    uint32 current_viewers = 9;
+    uint32 peak_viewers = 10;
+    google.protobuf.Timestamp created_at = 11;
+}
+
+message StreamUrl {
+    string url = 1;
+    StreamProtocol protocol = 2;
+    string cdn_url = 3;
+    repeated string backup_urls = 4;
+}
+
+message StreamPricing {
+    Money rental_price = 1;
+    Money purchase_price = 2;
+    string subscription_tier = 3;
+    Money pay_per_view_price = 4;
+    Money early_access_price = 5;
+    bool is_free = 6;
+}
+
+message Money {
+    int64 amount = 1;
+    string currency = 2;
+}
+
+message StreamingConfig {
+    StreamProtocol ingest_protocol = 1;
+    repeated StreamProtocol output_protocols = 2;
+    repeated uint32 bitrates = 3;
+    repeated Resolution resolutions = 4;
+    uint32 keyframe_interval = 5;
+    uint32 segment_duration = 6;
+    uint32 buffer_size = 7;
+}
+
+message Resolution {
+    uint32 width = 1;
+    uint32 height = 2;
+}
+
+message CDNConfig {
+    string provider = 1;
+    repeated string edge_locations = 2;
+    uint32 cache_ttl = 3;
+    repeated string failover_urls = 4;
+}
+
+// Request/Response messages
+message CreateStreamRequest {
+    string title = 1;
+    StreamType stream_type = 2;
+}
+
+message CreateStreamResponse {
+    string stream_id = 1;
+}
+
+message InitStreamRequest {
+    string stream_id = 1;
+    string description = 2;
+    StreamUrl stream_url = 3;
+    uint64 duration_seconds = 4;
+    ContentRating content_rating = 5;
+}
+
+message PublishStreamRequest {
+    string stream_id = 1;
+}
+
+message ArchiveStreamRequest {
+    string stream_id = 1;
+}
+
+message SetStreamPricingRequest {
+    string stream_id = 1;
+    StreamPricing pricing = 2;
+}
+
+message GrantUserAccessRequest {
+    string stream_id = 1;
+    string user_id = 2;
+    AccessType access_type = 3;
+    google.protobuf.Timestamp expires_at = 4;
+}
+
+message RevokeUserAccessRequest {
+    string stream_id = 1;
+    string user_id = 2;
+}
+
+message UpdateWatchProgressRequest {
+    string stream_id = 1;
+    string user_id = 2;
+    uint64 watched_seconds = 3;
+}
+
+message GetStreamRequest {
+    string stream_id = 1;
+}
+
+message GetStreamResponse {
+    Stream stream = 1;
+}
+
+message GetStreamsRequest {
+    StreamType stream_type = 1;
+    int32 limit = 2;
+    int32 offset = 3;
+}
+
+message GetStreamsResponse {
+    repeated Stream streams = 1;
+    int64 total = 2;
+    bool has_more = 3;
+}
+
+message GetUserStreamsRequest {
+    string user_id = 1;
+    int32 limit = 2;
+    int32 offset = 3;
+}
+
+message GetTrendingStreamsRequest {
+    int32 limit = 1;
+}
+
+message SearchStreamsRequest {
+    string query = 1;
+    int32 limit = 2;
+    int32 offset = 3;
+}
+
+message CreateLiveStreamRequest {
+    string title = 1;
+    LiveEventType event_type = 2;
+    google.protobuf.Timestamp scheduled_start = 3;
+    google.protobuf.Timestamp scheduled_end = 4;
+    string description = 5;
+}
+
+message CreateLiveStreamResponse {
+    string stream_id = 1;
+}
+
+message ConfigureLiveStreamRequest {
+    string stream_id = 1;
+    StreamingConfig streaming_config = 2;
+    CDNConfig cdn_config = 3;
+}
+
+message StartLiveStreamRequest {
+    string stream_id = 1;
+}
+
+message EndLiveStreamRequest {
+    string stream_id = 1;
+}
+
+message AddViewerRequest {
+    string stream_id = 1;
+    string user_id = 2;
+    string ip_address = 3;
+    string user_agent = 4;
+}
+
+message AddViewerResponse {
+    string session_id = 1;
+}
+
+message RemoveViewerRequest {
+    string stream_id = 1;
+    string session_id = 2;
+}
+
+message GetLiveStreamRequest {
+    string stream_id = 1;
+}
+
+message GetLiveStreamResponse {
+    LiveStream stream = 1;
+}
+
+message GetActiveLiveStreamsRequest {
+    int32 limit = 1;
+    int32 offset = 2;
+}
+
+message GetLiveStreamsResponse {
+    repeated LiveStream streams = 1;
+    int64 total = 2;
+}
+
+message GetScheduledLiveStreamsRequest {
+    google.protobuf.Timestamp from = 1;
+    google.protobuf.Timestamp to = 2;
+}

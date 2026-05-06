@@ -1,0 +1,96 @@
+/*
+  ReactionButtons.module.css
+  Styling for reaction buttons (like, love, etc.)
+*/
+
+.buttonsContainer {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.buttonsContainer:focus-visible {
+  outline: 2px solid var(--premier-purple);
+  outline-offset: 2px;
+}
+
+.reactionButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: var(--text-sm);
+    color: var(--text-tertiary, #9ca3af);
+    transition: var(--transition-all);
+    width: var(--space-8);
+    height: var(--space-8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full);
+}
+
+.reactionButton:hover {
+    color: var(--primary-color, var(--premier-green));
+    background-color: var(--primary-light, #e0e7ff);
+    transform: translateY(calc(var(--space-0) * -1));
+}
+
+/* Focus states for accessibility */
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .reactionButton {
+        font-size: var(--text-sm);
+        width: var(--space-7);
+        height: var(--space-7);
+    }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .reactionButton {
+        transition: none;
+    }
+
+    .reactionButton:hover {
+        transform: none;
+    }
+}
+
+/* High contrast mode support */
+@media (forced-colors: active) {
+    .reactionButton:hover {
+        border: 1px solid ButtonText;
+    }
+}
+
+/* ================================
+   DARK THEME SUPPORT
+================================ */
+
+@media (prefers-color-scheme: dark) {
+    /* ============= REACTION BUTTONS ============= */
+    .reactionButton {
+        color: var(--gray-400);
+        background-color: transparent;
+    }
+
+    .reactionButton:hover {
+        color: var(--primary-color);
+        background-color: rgba(var(--primary-color-rgb, 59, 130, 246), 0.2);
+        box-shadow: var(--shadow-md);
+    }
+
+    /* ============= FOCUS STATES ============= */
+
+    /* ============= MOBILE RESPONSIVE OVERRIDES ============= */
+    @media (max-width: 480px) {
+        .reactionButton {
+            color: var(--gray-400);
+        }
+
+        .reactionButton:hover {
+            color: var(--primary-color);
+            background-color: rgba(var(--primary-color-rgb, 59, 130, 246), 0.2);
+        }
+    }
+}

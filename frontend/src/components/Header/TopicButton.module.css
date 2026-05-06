@@ -1,0 +1,142 @@
+/* TopicButton.module.css */
+
+/* Wrapper for each topic button */
+.topicItem {
+    flex-shrink: 0;
+}
+
+/* Topic Button Styling - Light & Elegant */
+.topicButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--header-font-primary);
+    font-size: 14px;
+    font-weight: 400;
+    color: #6b7280;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    outline: none;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 16px;
+    background: transparent;
+    min-height: 32px;
+    position: relative;
+}
+
+.topicButton:focus {
+    outline: none;
+    border-color: #00ff87;
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+.topicButton:hover {
+    background: rgba(55, 0, 60, 0.05);
+    color: #37003c;
+    transform: translateY(-1px);
+}
+
+.topicButton.topicActive {
+    background: #00ff87;
+    color: #37003c;
+    font-weight: 700;
+}
+
+.topicButton.topicActive:hover {
+    background: #00cc6e;
+    transform: translateY(-1px);
+}
+
+.topicLabel {
+    /* No specific styles needed currently */
+}
+
+/* Badge Styling - Hidden */
+.topicBadge {
+    display: none;
+}
+
+/* Chevron Styling - Light & Elegant */
+.topicChevron {
+    display: inline-block;
+    margin-left: 4px;
+    transition: transform 0.2s ease;
+    line-height: 0;
+    opacity: 0.7;
+}
+
+.topicChevron svg {
+    display: block;
+    width: 12px;
+    height: 12px;
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
+
+.topicChevronOpen {
+    transform: rotate(180deg);
+}
+
+/* Dark Theme Support */
+@media (prefers-color-scheme: dark) {
+    /* Update specific component classes for dark mode */
+    .container {
+        background: var(--surface-primary, var(--gray-950));
+        color: var(--text-primary, var(--gray-50));
+    }
+    
+    .wrapper {
+        background: var(--surface-primary, var(--gray-950));
+        color: var(--text-primary, var(--gray-50));
+    }
+    
+    .content {
+        background: var(--surface-primary, var(--gray-950));
+        color: var(--text-primary, var(--gray-50));
+    }
+    
+    .card {
+        background: var(--surface-secondary, var(--gray-900));
+        border-color: var(--border-primary, rgba(255, 255, 255, 0.08));
+    }
+    
+    .item {
+        background: var(--surface-secondary, var(--gray-900));
+        border-color: var(--border-primary, rgba(255, 255, 255, 0.08));
+    }
+    
+    .header {
+        color: var(--text-primary, var(--gray-50));
+    }
+    
+    .title {
+        color: var(--text-primary, var(--gray-50));
+    }
+    
+    .text {
+        color: var(--text-secondary, var(--gray-400));
+    }
+    
+    .description {
+        color: var(--text-secondary, var(--gray-400));
+    }
+    
+    .button {
+        background: var(--surface-tertiary, var(--gray-800));
+        color: var(--text-primary, var(--gray-50));
+        border-color: var(--border-primary, rgba(255, 255, 255, 0.08));
+    }
+
+.button:focus-visible {
+  outline: 2px solid #00ff87;
+  outline-offset: 2px;
+}
+    
+    .input {
+        background: var(--surface-secondary, var(--gray-900));
+        border-color: var(--border-primary, rgba(255, 255, 255, 0.08));
+        color: var(--text-primary, var(--gray-50));
+    }
+}

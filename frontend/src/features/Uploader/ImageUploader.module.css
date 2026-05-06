@@ -1,0 +1,226 @@
+.container {
+    border: 1px dashed var(--border-secondary);
+    background-color: var(--surface-secondary);
+    /* Use class: p-4 */ padding: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+
+.label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2);
+}
+
+.fileInput {
+    width: 100%;
+    padding: var(--space-1);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-secondary);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-3);
+}
+
+.previewImage {
+    width: 100%;
+    max-height: calc(var(--space-12) * 3.75);
+    object-fit: cover;
+    margin-bottom: var(--space-3);
+    border-radius: var(--radius-md);
+}
+
+.progressBarContainer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.progressBar {
+    flex: 1;
+    appearance: none;
+    height: var(--space-3);
+    border-radius: var(--radius-md);
+}
+
+.progressBar::-webkit-progress-bar {
+    background-color: var(--surface-tertiary);
+    border-radius: var(--radius-md);
+}
+
+.progressBar::-webkit-progress-value {
+    background-color: var(--primary-color);
+    border-radius: var(--radius-md);
+}
+
+.progressBar::-moz-progress-bar {
+    background-color: var(--primary-color);
+    border-radius: var(--radius-md);
+}
+
+.progressText {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+}
+
+.errorMsg {
+    margin-top: var(--space-1);
+    font-size: var(--text-xs);
+    color: var(--color-error);
+    display: flex;
+    align-items: center;
+}
+
+.successMsg {
+    margin-top: var(--space-1);
+    font-size: var(--text-sm);
+    color: var(--color-success);
+    display: flex;
+    align-items: center;
+}
+
+.uploadButton {
+    margin-top: var(--space-2);
+    background-color: var(--primary-color);
+    color: var(--text-inverse);
+    border: none;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    font-weight: 600;
+}
+
+.uploadButton:hover {
+    background-color: var(--primary-color-dark);
+}
+
+/* Dark Theme Support */
+@media (prefers-color-scheme: dark) {
+    .container {
+        border: 1px dashed var(--border-secondary);
+        background-color: var(--surface-primary);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .label {
+        color: var(--text-primary);
+    }
+
+    .fileInput {
+        background-color: var(--surface-secondary);
+        border: 1px solid var(--border-secondary);
+        color: var(--text-primary);
+    }
+
+    .fileInput:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 2px var(--primary-color-alpha-20);
+    }
+
+    .fileInput::file-selector-button {
+        background-color: var(--surface-tertiary);
+        color: var(--text-primary);
+        border: 1px solid var(--border-secondary);
+        border-radius: var(--radius-base);
+        padding: var(--space-1) var(--space-2);
+        margin-right: var(--space-2);
+        cursor: pointer;
+    }
+
+    .fileInput::file-selector-button:hover {
+        background-color: var(--surface-tertiary);
+    }
+
+    .previewImage {
+        border: 1px solid var(--border-secondary);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .progressBar::-webkit-progress-bar {
+        background-color: var(--surface-secondary);
+        border: 1px solid var(--border-secondary);
+    }
+
+    .progressBar::-webkit-progress-value {
+        background-color: var(--primary-color);
+    }
+
+    .progressBar::-moz-progress-bar {
+        background-color: var(--primary-color);
+    }
+
+    .progressText {
+        color: var(--text-secondary);
+    }
+
+    .errorMsg {
+        color: var(--color-error);
+        background-color: var(--surface-error-alpha-10);
+        /* Use class: p-2 */ padding: var(--space-2);
+        border: 1px solid var(--border-error-alpha-30);
+    }
+
+    .successMsg {
+        color: var(--color-success);
+        background-color: var(--surface-success-alpha-10);
+        /* Use class: p-2 */ padding: var(--space-2);
+        border: 1px solid var(--border-success-alpha-30);
+    }
+
+    .uploadButton {
+        background-color: var(--primary-color);
+        color: var(--text-inverse);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .uploadButton:hover {
+        background-color: var(--primary-color-dark);
+    }
+
+    .uploadButton:disabled {
+        background-color: var(--surface-tertiary);
+        color: var(--text-disabled);
+        cursor: not-allowed;
+    }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    .container {
+        border-width: 2px;
+    }
+
+    .fileInput {
+        border-width: 2px;
+    }
+
+    .uploadButton {
+        border: 2px solid transparent;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .container {
+            border-color: var(--primary-color);
+        }
+
+        .fileInput {
+            border-color: var(--primary-color);
+        }
+
+        .uploadButton {
+            border-color: var(--primary-color);
+        }
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .uploadButton {
+        transition: none;
+    }
+
+    .fileInput {
+        transition: none;
+    }
+}

@@ -1,0 +1,186 @@
+/* src/features/Orders/components/CheckoutForm.module.css */
+
+.checkoutForm {
+    max-width: var(--space-64);
+    margin: calc(0) auto;
+    padding: var(--space-6);
+    background-color: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background-color: var(--surface-secondary);
+    border-radius: var(--radius-lg);
+    border: var(--space-px) solid var(--border-primary);
+}
+
+
+.section h3 {
+    margin: var(--space-0) var(--space-0) var(--space-4) var(--space-0);
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    color: var(--premier-purple);
+}
+
+
+.fieldRow {
+    display: flex;
+    gap: var(--space-4);
+}
+
+@media (max-width: 768px) {
+    .fieldRow {
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    flex: calc(1);
+}
+
+.field label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--text-primary);
+}
+
+
+.field input,
+.field select {
+    padding: var(--space-2) var(--space-3);
+    border: var(--space-px) solid var(--border-primary);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    background-color: var(--white);
+    color: var(--text-primary);
+    transition: var(--transition-all);
+}
+
+
+.field input:focus,
+.field select:focus {
+    outline: none;
+    border-color: var(--premier-purple);
+    box-shadow: var(--shadow-md);
+}
+
+
+.field input:invalid {
+    border-color: var(--color-error);
+}
+
+
+.submitButton {
+    background: var(--premier-purple);
+    color: var(--white);
+    border-radius: var(--radius-lg);
+    /* Use class: p-3 */ padding: var(--space-3);
+    font-weight: var(--font-semibold);
+    cursor: pointer;
+    margin-top: var(--space-5);
+    border: none;
+    transition: var(--transition-all);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    box-shadow: var(--shadow-md);
+}
+
+
+.submitButton:hover {
+    background-color: var(--premier-purple-hover);
+    box-shadow: var(--shadow-md);
+}
+
+
+.submitButton:focus {
+    outline: calc(var(--space-px) * 3) solid var(--color-pl-green);
+    outline-offset: var(--space-0);
+}
+
+
+.submitButton:active {
+    transform: translateY(calc(0));
+}
+
+.submitButton:disabled {
+    opacity: calc(0.5);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.loadingSpinner {
+    width: var(--space-4);
+    height: var(--space-4);
+    border: calc(var(--space-px) * 2) solid transparent;
+    border-top: calc(var(--space-px) * 2) solid currentColor;
+    border-radius: var(--radius-full);
+    animation: spin var(--transition-base) linear infinite;
+}
+
+/* @keyframes spin removed - using global.css */
+
+.message {
+    color: var(--color-error);
+    margin-top: var(--space-4);
+    font-size: var(--text-sm);
+    /* Use class: p-3 */ padding: var(--space-3);
+    border: var(--space-px) solid var(--color-error-light);
+    border-radius: var(--radius-md);
+}
+
+
+.successMessage {
+    color: var(--color-success-dark);
+    background-color: var(--color-success-light);
+    border: var(--space-px) solid var(--color-success);
+    /* Use class: p-3 */ padding: var(--space-3);
+    font-size: var(--text-sm);
+    margin-top: var(--space-4);
+}
+
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .checkoutForm {
+        /* Use class: p-4 */ padding: var(--space-4);
+    }
+
+    .section {
+        /* Use class: p-4 */ padding: var(--space-4);
+        font-size: var(--text-sm);
+    }
+}
+
+@media (max-width: 480px) {
+    .checkoutForm {
+        /* Use class: p-3 */ padding: var(--space-3);
+    }
+
+    .section {
+        /* Use class: p-3 */ padding: var(--space-3);
+        font-size: var(--text-xs);
+    }
+
+    .submitButton {
+        /* Use class: p-3 */ padding: var(--space-3);
+    }
+}

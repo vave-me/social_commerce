@@ -1,0 +1,461 @@
+/* Utilities.module.css - Common utility classes */
+
+/* Flex Layouts */
+.flex {
+  display: flex;
+}
+
+.flexInline {
+  display: inline-flex;
+}
+
+.flexRow {
+  flex-direction: row;
+}
+
+.flexCol {
+  flex-direction: column;
+}
+
+.flexWrap {
+  flex-wrap: wrap;
+}
+
+.flexNoWrap {
+  flex-wrap: nowrap;
+}
+
+.itemsStart {
+  align-items: flex-start;
+}
+
+.itemsCenter {
+  align-items: center;
+}
+
+.itemsEnd {
+  align-items: flex-end;
+}
+
+.justifyStart {
+  justify-content: flex-start;
+}
+
+.justifyCenter {
+  justify-content: center;
+}
+
+.justifyEnd {
+  justify-content: flex-end;
+}
+
+.justifyBetween {
+  justify-content: space-between;
+}
+
+.justifyAround {
+  justify-content: space-around;
+}
+
+/* Gaps */
+.gap1 {
+  gap: var(--space-xs);
+}
+
+.gap2 {
+  gap: var(--space-sm);
+}
+
+.gap3 {
+  gap: var(--space-md);
+}
+
+.gap4 {
+  gap: var(--space-lg);
+}
+
+/* Text Utilities */
+.textTruncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.textClamp2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.textClamp3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.textUppercase {
+  text-transform: uppercase;
+}
+
+.textCapitalize {
+  text-transform: capitalize;
+}
+
+.textCenter {
+  text-align: center;
+}
+
+.textRight {
+  text-align: right;
+}
+
+/* Font Sizes */
+.textXs {
+  font-size: 12px;
+}
+
+.textSm {
+  font-size: 13px;
+}
+
+.textBase {
+  font-size: 14px;
+}
+
+.textLg {
+  font-size: 16px;
+}
+
+.textXl {
+  font-size: 18px;
+}
+
+.text2xl {
+  font-size: 24px;
+}
+
+/* Font Weights */
+.fontNormal {
+  font-weight: var(--font-weight-normal, 400);
+}
+
+.fontMedium {
+  font-weight: var(--font-weight-medium, 500);
+}
+
+.fontSemibold {
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+.fontBold {
+  font-weight: var(--font-weight-bold, 700);
+}
+
+/* Colors */
+.textPrimary {
+  color: var(--text-primary);
+}
+
+.textSecondary {
+  color: var(--text-secondary);
+}
+
+.textTertiary {
+  color: var(--text-tertiary);
+}
+
+.textSuccess {
+  color: var(--color-success);
+}
+
+.textWarning {
+  color: var(--color-warning);
+}
+
+.textError {
+  color: var(--color-error);
+}
+
+/* Spacing */
+.p0 {
+  padding: 0;
+}
+
+.p1 {
+  padding: var(--space-xs);
+}
+
+.p3 {
+  padding: var(--space-md);
+}
+
+.px1 {
+  padding-left: var(--space-xs);
+  padding-right: var(--space-xs);
+}
+
+.px2 {
+  padding-left: var(--space-sm);
+  padding-right: var(--space-sm);
+}
+
+.px3 {
+  padding-left: var(--space-md);
+  padding-right: var(--space-md);
+}
+
+.px4 {
+  padding-left: var(--space-lg);
+  padding-right: var(--space-lg);
+}
+
+.py1 {
+  padding-top: var(--space-xs);
+  padding-bottom: var(--space-xs);
+}
+
+.py2 {
+  padding-top: var(--space-sm);
+  padding-bottom: var(--space-sm);
+}
+
+.py3 {
+  padding-top: var(--space-md);
+  padding-bottom: var(--space-md);
+}
+
+.py4 {
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-lg);
+}
+
+/* Margins */
+.m0 {
+  margin: 0;
+}
+
+.mt1 {
+  margin-top: var(--space-xs);
+}
+
+.mt2 {
+  margin-top: var(--space-sm);
+}
+
+.mt3 {
+  margin-top: var(--space-md);
+}
+
+.mt4 {
+  margin-top: var(--space-lg);
+}
+
+.mb1 {
+  margin-bottom: var(--space-xs);
+}
+
+.mb2 {
+  margin-bottom: var(--space-sm);
+}
+
+.mb3 {
+  margin-bottom: var(--space-md);
+}
+
+.mb4 {
+  margin-bottom: var(--space-lg);
+}
+
+/* Display */
+.block {
+  display: block;
+}
+
+.inlineBlock {
+  display: inline-block;
+}
+
+.inline {
+  display: inline;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Position */
+.relative {
+  position: relative;
+}
+
+.absolute {
+  position: absolute;
+}
+
+.fixed {
+  position: fixed;
+}
+
+.sticky {
+  position: sticky;
+}
+
+/* Overflow */
+.overflowHidden {
+  overflow: hidden;
+}
+
+.overflowAuto {
+  overflow: auto;
+}
+
+.overflowScroll {
+  overflow: scroll;
+}
+
+.overflowVisible {
+  overflow: visible;
+}
+
+.overflowXAuto {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.overflowYAuto {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Border Radius */
+.rounded {
+  border-radius: var(--radius-md);
+}
+
+.roundedSm {
+  border-radius: var(--radius-sm);
+}
+
+.roundedLg {
+  border-radius: var(--radius-lg);
+}
+
+.roundedXl {
+  border-radius: var(--radius-xl);
+}
+
+.roundedFull {
+  border-radius: var(--radius-full);
+}
+
+/* Shadows */
+.shadowSm {
+  box-shadow: var(--shadow-sm);
+}
+
+.shadowMd {
+  box-shadow: var(--shadow-md);
+}
+
+.shadowLg {
+  box-shadow: var(--shadow-lg);
+}
+
+/* Transitions */
+.transitionAll {
+  transition: var(--transition-all);
+}
+
+.transitionColors {
+  transition: background-color var(--transition-fast),
+              border-color var(--transition-fast),
+              color var(--transition-fast);
+}
+
+.transitionTransform {
+  transition: transform var(--transition-fast);
+}
+
+/* Cursors */
+.cursorPointer {
+  cursor: pointer;
+}
+
+.cursorNotAllowed {
+  cursor: not-allowed;
+}
+
+/* User Select */
+.selectNone {
+  user-select: none;
+}
+
+.selectText {
+  user-select: text;
+}
+
+/* Aspect Ratios */
+.aspect1x1 {
+  aspect-ratio: 1/1;
+}
+
+.aspect16x9 {
+  aspect-ratio: 16/9;
+}
+
+.aspect4x3 {
+  aspect-ratio: 4/3;
+}
+
+/* Mobile Utilities */
+@media (max-width: 768px) {
+  .mobileHidden {
+    display: none;
+  }
+  
+  .mobileBlock {
+    display: block;
+  }
+  
+  .mobileFlex {
+    display: flex;
+  }
+}
+
+/* Desktop Utilities */
+@media (min-width: 768px) {
+  .desktopHidden {
+    display: none;
+  }
+  
+  .desktopBlock {
+    display: block;
+  }
+  
+  .desktopFlex {
+    display: flex;
+  }
+}
+
+/* Accessibility */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Focus Visible */
+.focusVisible:focus-visible {
+  outline: 2px solid var(--premier-green);
+  outline-offset: 2px;
+}
+
+/* Dark mode handled by CSS variables */

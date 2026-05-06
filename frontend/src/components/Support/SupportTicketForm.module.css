@@ -1,0 +1,619 @@
+/* Premium Support Ticket Form - Professional Design */
+
+/* === CSS Custom Properties === */
+/* Variables already defined in global.css */
+
+/* === Animations === */
+/* Animations moved to global.css */
+
+/* === Form Container === */
+.formContainer {
+    background: var(--surface-primary);
+    border: var(--space-px) solid var(--border-primary);
+    border-radius: var(--radius-base);
+    box-shadow: var(--shadow-md);
+    margin: var(--space-4) calc(0);
+    animation: slideIn var(--transition-base) ease;
+    width: calc(100 * 1%);
+    overflow: hidden;
+}
+
+.formContainer.submitting {
+    pointer-events: none;
+    opacity: calc(0.85);
+}
+
+.formContainer.success {
+    border-color: var(--color-success);
+    box-shadow: calc(0) calc(var(--space-px) * 4) var(--radius-base) var(--color-success-alpha-10);
+}
+
+/* === Form Header === */
+.formHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-5) var(--space-6);
+    border-bottom: 1px solid var(--border-primary);
+    background: var(--surface-secondary);
+}
+
+.headerLeft {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--space-3) + calc(var(--space-px) * 2));
+    flex: calc(1);
+}
+
+.headerIcon {
+    width: calc(var(--space-8) + var(--space-1));
+    height: calc(var(--space-8) + var(--space-1));
+    color: var(--color-primary-600);
+    background: var(--color-primary-50);
+    border-radius: calc(var(--radius-lg) - calc(var(--space-px) * 2));
+    /* Use class: p-2 */ padding: var(--space-2);
+}
+
+.headerText {
+    min-width: calc(0);
+    flex: calc(1);
+}
+
+.formTitle {
+    font-size: calc(var(--text-lg) + calc(var(--space-px) * 2));
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin: calc(0);
+    line-height: calc(1 + calc(var(--space-px) * 0.2));
+    letter-spacing: calc(var(--space-px) * -0.025);
+}
+
+.formSubtitle {
+    font-size: calc(var(--text-sm) + calc(var(--space-px) * 0.06));
+    color: var(--text-secondary);
+    margin: calc(var(--space-px) * 2) calc(0) calc(0) calc(0);
+    line-height: calc(1 + calc(var(--space-px) * 0.4));
+}
+
+.closeButton {
+    width: var(--space-8);
+    height: var(--space-8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-secondary);
+    border: none;
+    border-radius: var(--radius-lg);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    flex-shrink: 0;
+}
+
+.closeButton:hover {
+    background: var(--surface-tertiary);
+    color: var(--text-primary);
+    transform: scale(calc(1 + 0.05));
+}
+
+/* === Form Content === */
+.form {
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.formError {
+    background: var(--color-danger-50);
+    border: 1px solid var(--color-danger-200);
+    border-radius: calc(var(--radius-lg) - calc(var(--space-px) * 2));
+    padding: calc(var(--space-3) + calc(var(--space-px) * 2)) var(--space-4);
+    color: var(--color-danger-600);
+    font-size: calc(var(--text-sm) + calc(var(--space-px) * 0.06));
+    display: flex;
+    align-items: center;
+    gap: calc(var(--space-2) + calc(var(--space-px) * 2));
+    font-weight: var(--font-semibold);
+}
+
+.formRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.label {
+    font-size: calc(var(--text-sm) + calc(var(--space-px) * 0.06));
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-bottom: 0.125rem;
+    letter-spacing: 0.01em;
+}
+
+.required {
+    color: var(--color-danger);
+    font-size: 0.75rem;
+    font-weight: var(--font-bold);
+}
+
+.inputWrapper, .textareaWrapper, .selectWrapper {
+    position: relative;
+}
+
+.inputIcon, .textareaIcon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: #94a3b8;
+    pointer-events: none;
+    z-index: 2;
+    transition: var(--form-transition);
+}
+
+.textareaIcon {
+    top: 1.25rem;
+    transform: none;
+}
+
+.input, .textarea, .select {
+    width: calc(100 * 1%);
+    border: 1.5px solid var(--border-primary);
+    border-radius: calc(var(--radius-lg) - calc(var(--space-px) * 2));
+    font-size: 0.875rem;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    background: var(--surface-primary);
+    font-family: inherit;
+    font-weight: 500;
+}
+
+.input {
+    height: 3rem;
+    padding: 0 1rem 0 2.75rem;
+    font-size: 0.9375rem;
+}
+
+.textarea {
+    min-height: 7rem;
+    max-height: 20rem;
+    padding: 1rem 1rem 1rem 2.75rem;
+    resize: vertical;
+    line-height: 1.6;
+    font-size: 0.9375rem;
+}
+
+.select {
+    height: 3rem;
+    padding: 0 2.5rem 0 2.75rem;
+    cursor: pointer;
+    appearance: none;
+    font-size: 0.9375rem;
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.5 2.5L6 7L10.5 2.5' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-position: right 1rem center;
+    background-repeat: no-repeat;
+    background-size: 12px;
+}
+
+.input:focus, .textarea:focus, .select:focus {
+    outline: none;
+    border-color: var(--form-primary);
+    box-shadow: var(--shadow-md);
+    background: var(--surface-primary);
+}
+
+.input:focus + .inputIcon, .textarea:focus + .textareaIcon {
+    color: var(--form-primary);
+}
+
+.input.inputError, .textarea.inputError, .select.inputError {
+    border-color: #ef4444;
+    background: #fef2f2;
+    box-shadow: var(--shadow-md);
+}
+
+.input.inputError:focus, .textarea.inputError:focus, .select.inputError:focus {
+    border-color: #ef4444;
+    box-shadow: var(--shadow-md);
+}
+
+.input.success, .textarea.success, .select.success {
+    border-color: var(--form-accent);
+    background: #f0fdf4;
+    box-shadow: var(--shadow-md);
+}
+
+.input::placeholder, .textarea::placeholder {
+    color: #94a3b8;
+    font-weight: 400;
+    font-size: 0.875rem;
+}
+
+.input:hover:not(:focus), .textarea:hover:not(:focus), .select:hover:not(:focus) {
+    border-color: #94a3b8;
+    box-shadow: var(--form-shadow);
+}
+
+.characterCount {
+    font-size: 0.75rem;
+    color: #64748b;
+    text-align: right;
+    margin-top: 0.375rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.25rem;
+}
+
+.characterCount.warning {
+    color: #f59e0b;
+    font-weight: var(--font-semibold);
+}
+
+.characterCount.error {
+    color: #ef4444;
+    font-weight: var(--font-semibold);
+}
+
+.characterCount::before {
+    content: '';
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background-color: currentColor;
+    opacity: 0.6;
+}
+
+.errorMessage {
+    font-size: 0.6875rem;
+    color: var(--color-danger);
+    margin-top: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: var(--font-semibold);
+}
+
+.helpText {
+    font-size: 0.6875rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+    line-height: calc(1 + calc(var(--space-px) * 0.4));
+}
+
+/* === Form Actions === */
+.formActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-primary);
+    margin-top: 0.5rem;
+}
+
+.cancelButton, .submitButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: calc(var(--radius-lg) - calc(var(--space-px) * 2));
+    font-size: calc(var(--text-sm) + calc(var(--space-px) * 0.06));
+    font-weight: var(--font-semibold);
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    min-height: 38px;
+    min-width: 90px;
+    position: relative;
+    border: none;
+}
+
+.cancelButton {
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+    border: var(--space-px) solid var(--border-primary);
+}
+
+.cancelButton:hover {
+    background: var(--surface-tertiary);
+    border-color: var(--border-secondary);
+    transform: translateY(-1px);
+}
+
+.submitButton {
+    background: var(--premier-purple);
+    color: white;
+    box-shadow: var(--shadow-md);
+    font-weight: var(--font-semibold);
+    letter-spacing: 0.025em;
+}
+
+.submitButton:hover:not(:disabled) {
+    background: var(--premier-purple-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.submitButton:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: var(--shadow-md);
+}
+
+.submitButton:disabled {
+    background: #94a3b8;
+    color: #f1f5f9;
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.submitButton.success {
+    background: var(--premier-green);
+    color: #064e3b;
+}
+
+.submitButton.success:hover:not(:disabled) {
+    background: var(--premier-green-hover);
+    box-shadow: var(--shadow-md);
+}
+
+.spinning {
+    animation: spin 1s linear infinite;
+}
+
+/* === Success Message === */
+.successMessage {
+    background: var(--color-success-50);
+    border: 1px solid var(--color-success-200);
+    border-radius: 12px;
+    padding: var(--space-6);
+    animation: fadeIn 0.3s ease;
+    text-align: center;
+}
+
+.successContent h4 {
+    font-size: 1rem;
+    font-weight: var(--font-bold);
+    color: var(--color-success-600);
+    margin: 0 0 0.375rem 0;
+    letter-spacing: calc(var(--space-px) * -0.025);
+}
+
+.successContent p {
+    font-size: 0.875rem;
+    color: var(--color-success-700);
+    margin: calc(0);
+    line-height: 1.5;
+}
+
+/* === Priority Styles === */
+.priorityWrapper {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.priorityButton {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: calc(var(--text-sm) + calc(var(--space-px) * 0.06));
+    font-weight: var(--font-semibold);
+    cursor: pointer;
+    transition: var(--form-transition);
+    border: 2px solid transparent;
+    background: #f8fafc;
+    color: #64748b;
+    position: relative;
+    min-height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.priorityButton.selected {
+    border-color: currentColor;
+    background: transparent;
+}
+
+.priorityButton[data-priority="LOW"] {
+    color: var(--color-success-600);
+}
+.priorityButton[data-priority="LOW"].selected {
+    background: rgba(16, 185, 129, 0.08);
+}
+
+.priorityButton[data-priority="MEDIUM"] {
+    color: var(--color-primary-700);
+}
+.priorityButton[data-priority="MEDIUM"].selected {
+    background: rgba(59, 130, 246, 0.08);
+}
+
+.priorityButton[data-priority="HIGH"] {
+    color: var(--color-warning-700);
+}
+.priorityButton[data-priority="HIGH"].selected {
+    background: rgba(251, 146, 60, 0.08);
+}
+
+.priorityButton[data-priority="URGENT"] {
+    color: var(--color-danger-600);
+}
+.priorityButton[data-priority="URGENT"].selected {
+    background: rgba(239, 68, 68, 0.08);
+}
+
+.priorityButton[data-priority="CRITICAL"] {
+    color: var(--color-danger-800);
+}
+.priorityButton[data-priority="CRITICAL"].selected {
+    background: rgba(124, 45, 18, 0.08);
+}
+
+/* === Responsive Design === */
+@media (max-width: 768px) {
+    .formContainer {
+        border-radius: 1rem;
+        margin: 0.75rem 0;
+        box-shadow: var(--shadow-md);
+    }
+
+    .formHeader {
+        padding: 1.25rem 1rem;
+    }
+
+    .form {
+        padding: 1.25rem;
+        gap: var(--space-5);
+    }
+
+    .formRow {
+        grid-template-columns: 1fr;
+        gap: var(--space-5);
+    }
+
+    .formActions {
+        flex-direction: column-reverse;
+        gap: 0.75rem;
+    }
+
+    .cancelButton, .submitButton {
+        width: calc(100 * 1%);
+        justify-content: center;
+        min-height: 3.25rem;
+        font-size: 1rem;
+    }
+
+    .input, .select {
+        height: 3.25rem;
+        font-size: 1rem;
+        padding-left: 1rem;
+    }
+
+    .input[class*="icon"], .textarea[class*="icon"] {
+        padding-left: 3rem;
+    }
+
+    .textarea {
+        font-size: 1rem;
+        min-height: 8rem;
+        padding: 1.25rem 1rem 1.25rem 3rem;
+    }
+
+    .inputIcon, .textareaIcon {
+        left: 1rem;
+        width: 18px;
+        height: 18px;
+    }
+
+    .textareaIcon {
+        top: 1.25rem;
+    }
+
+    .label {
+        font-size: 0.9375rem;
+    }
+
+    .formTitle {
+        font-size: 1.25rem;
+    }
+
+    .formSubtitle {
+        font-size: 0.875rem;
+    }
+}
+
+/* === Touch Devices === */
+@media (hover: none) and (pointer: coarse) {
+    .input, .textarea, .select {
+        min-height: 32px;
+    }
+
+    .cancelButton, .submitButton {
+        min-height: 32px;
+        padding: 0.75rem 1.5rem;
+    }
+
+    .closeButton {
+        min-width: 44px;
+        min-height: 32px;
+    }
+}
+
+/* Dark mode handled by CSS variables */
+
+/* === High Contrast === */
+@media (prefers-contrast: high) {
+    .formContainer {
+        border: 3px solid;
+    }
+
+    .input, .textarea, .select {
+        border: 2px solid;
+    }
+
+    .submitButton, .cancelButton {
+        border: 2px solid;
+    }
+
+    .submitButton {
+        background: var(--premier-purple);
+    }
+
+    .cancelButton {
+        border-color: #64748b;
+    }
+}
+
+/* === Reduced Motion === */
+@media (prefers-reduced-motion: reduce) {.spinning {
+        animation: none;
+    }
+
+    .formContainer {
+        animation: none;
+    }
+
+    .successMessage {
+        animation: none;
+    }
+
+    .submitButton:hover:not(:disabled),
+    .cancelButton:hover,
+    .closeButton:hover {
+        transform: none;
+    }
+
+    .priorityButton:hover {
+        transform: none;
+    }
+}
+
+/* === Print Styles === */
+@media print {
+    .formContainer {
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+
+    .submitButton, .cancelButton, .closeButton {
+        display: none;
+    }
+
+    .formActions {
+        display: none;
+    }
+}

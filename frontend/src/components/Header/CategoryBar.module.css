@@ -1,0 +1,315 @@
+/* CategoryBar.module.css - Horizontal Category Navigation */
+
+/* === CONTAINER === */
+.container {
+    width: 100%;
+    background: var(--surface-primary);
+
+}
+
+.wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    width: 100%;
+}
+
+/* === SCROLL CONTAINER === */
+.scrollContainer {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+    padding: 0 24px;
+}
+
+.scrollContainer::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+}
+
+.categoryList {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    /* Use class: p-4 */ padding: var(--space-4);
+}
+
+/* === GROUP LABELS === */
+.groupLabel {
+    display: inline-flex;
+    align-items: center;
+    /* Use class: p-2 */ padding: var(--space-2);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    border: none;
+    background: var(--surface-secondary);
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    white-space: nowrap;
+    position: relative;
+    margin-right: 12px;
+}
+
+.groupLabel:hover {
+    background: var(--surface-tertiary);
+    color: var(--text-primary);
+}
+
+.groupLabel.activeGroup {
+    background: var(--primary-color);
+    color: var(--color-white);
+}
+
+.groupLabel.activeGroup:hover {
+    background: var(--primary-color-hover);
+}
+
+.groupEndLabel {
+    display: inline-flex;
+    align-items: center;
+    /* Use class: p-2 */ padding: var(--space-2);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    margin-left: 12px;
+    opacity: 0.7;
+    border-left: 2px solid var(--border-primary);
+    padding-left: 16px;
+}
+
+/* === CATEGORY LINKS === */
+.categoryLink {
+    display: inline-flex;
+    align-items: center;
+    /* Use class: p-2 */ padding: var(--space-2);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    position: relative;
+}
+
+.categoryLink:hover {
+    color: var(--primary-color);
+}
+
+.categoryLink.active {
+    color: var(--primary-color);
+    font-weight: 600;
+    border-bottom-color: var(--primary-color-light);
+}
+
+/* === SCROLL BUTTONS === */
+.scrollButton {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    z-index: 10;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.scrollButton:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-md);
+}
+
+.scrollButton:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.scrollButtonLeft {
+    left: 4px;
+}
+
+.scrollButtonRight {
+    right: 4px;
+}
+
+.scrollIcon {
+    width: 20px;
+    height: 20px;
+    color: var(--text-secondary);
+}
+
+/* === LOADING STATE === */
+.loadingState {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    /* Use class: p-4 */ padding: var(--space-4);
+}
+
+.skeletonItem {
+    height: 36px;
+    width: 100px;
+    background: var(--surface-secondary);
+    border-radius: var(--radius-md);
+    animation: shimmer 1.5s infinite;
+    flex-shrink: 0;
+}
+
+@keyframes shimmer {
+    0% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.6;
+    }
+}
+
+/* === MOBILE RESPONSIVE === */
+@media (max-width: 768px) {
+    .scrollContainer {
+        padding: 0 16px;
+    }
+    
+    .categoryList {
+        /* Use class: p-3 */ padding: var(--space-3);
+    }
+    
+    .categoryLink {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+    
+    .groupLabel {
+        padding: 6px 12px;
+        font-size: 13px;
+        margin-right: 8px;
+    }
+    
+    .groupEndLabel {
+        padding: 6px 12px;
+        font-size: 12px;
+        margin-left: 8px;
+    }
+    
+    .scrollButton {
+        display: none; /* Hide scroll buttons on mobile */
+    }
+    
+    .skeletonItem {
+        height: 32px;
+        width: 80px;
+    }
+}
+
+/* === TABLET === */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .scrollContainer {
+        padding: 0 20px;
+    }
+}
+
+/* === DARK MODE SUPPORT === */
+@media (prefers-color-scheme: dark) {
+    .container {
+        background: var(--surface-primary);
+        border-bottom-color: var(--border-primary);
+    }
+    
+    .categoryLink {
+        color: var(--text-secondary);
+    }
+    
+    .categoryLink:hover {
+        color: var(--primary-color-light);
+    }
+    
+    .categoryLink.active {
+        color: var(--primary-color-light);
+    }
+    
+    .groupLabel {
+        color: var(--text-primary);
+        background: var(--surface-secondary);
+    }
+    
+    .groupLabel:hover {
+        background: var(--surface-tertiary);
+        color: var(--text-primary);
+    }
+    
+    .groupLabel.activeGroup {
+        background: var(--primary-color-light);
+        color: var(--text-primary);
+    }
+    
+    .groupLabel.activeGroup:hover {
+        background: var(--primary-color);
+    }
+    
+    .groupEndLabel {
+        color: var(--text-tertiary);
+        border-left-color: var(--border-secondary);
+    }
+    
+    .scrollButton {
+        background: var(--surface-secondary);
+        border-color: var(--border-secondary);
+    }
+    
+    .scrollButton:hover {
+        background: var(--surface-tertiary);
+        border-color: var(--border-secondary);
+    }
+    
+    .scrollIcon {
+        color: var(--text-secondary);
+    }
+    
+    .skeletonItem {
+        background: var(--surface-secondary);
+    }
+}
+
+/* === ACCESSIBILITY === */
+@media (prefers-reduced-motion: reduce) {
+    .scrollContainer {
+        scroll-behavior: auto;
+    }
+    
+    .categoryLink,
+    .scrollButton {
+        transition: none;
+    }
+    
+    .skeletonItem {
+        animation: none;
+        opacity: 0.7;
+    }
+}
+
+/* Focus styles */
+.categoryLink:focus-visible {
+    outline: 2px solid var(--premier-purple);
+    outline-offset: 2px;
+}
+
+.scrollButton:focus-visible {
+    outline: 2px solid var(--premier-purple);
+    outline-offset: 2px;
+}

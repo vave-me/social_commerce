@@ -1,0 +1,223 @@
+syntax = "proto3";
+
+package streams.v1;
+
+import "common.proto";
+import "events.proto";
+import "google/api/annotations.proto";
+
+option go_package = "middleman/streams/streamspb";
+
+service StreamsService {
+  // Stream management
+  rpc CreateStream(CreateStreamRequest) returns (CreateStreamResponse) {
+    option (google.api.http) = {
+      post: "/api/live/streams"
+      body: "*"
+    };
+  }
+  
+  rpc GetStream(GetStreamRequest) returns (GetStreamResponse) {
+    option (google.api.http) = {
+      get: "/api/live/streams/{stream_id}"
+    };
+  }
+  
+  rpc UpdateStream(UpdateStreamRequest) returns (UpdateStreamResponse) {
+    option (google.api.http) = {
+      put: "/api/live/streams/{stream_id}"
+      body: "*"
+    };
+  }
+  
+  rpc ArchiveStream(ArchiveStreamRequest) returns (ArchiveStreamResponse) {
+    option (google.api.http) = {
+      post: "/api/live/streams/{stream_id}/archive"
+    };
+  }
+  
+  rpc PublishStream(PublishStreamRequest) returns (PublishStreamResponse) {
+    option (google.api.http) = {
+      post: "/api/live/streams/{stream_id}/publish"
+      body: "*"
+    };
+  }
+  
+  // Live streaming
+  rpc CreateLiveStream(CreateLiveStreamRequest) returns (CreateLiveStreamResponse) {
+    option (google.api.http) = {
+      post: "/api/live/live-streams"
+      body: "*"
+    };
+  }
+  
+  rpc StartLiveStream(StartLiveStreamRequest) returns (StartLiveStreamResponse) {
+    option (google.api.http) = {
+      post: "/api/live/live-streams/{stream_id}/start"
+    };
+  }
+  
+  rpc StopLiveStream(StopLiveStreamRequest) returns (StopLiveStreamResponse) {
+    option (google.api.http) = {
+      post: "/api/live/live-streams/{stream_id}/stop"
+    };
+  }
+  
+  // User access
+  rpc GrantUserAccess(GrantUserAccessRequest) returns (GrantUserAccessResponse) {
+    option (google.api.http) = {
+      post: "/api/live/streams/{stream_id}/access"
+      body: "*"
+    };
+  }
+  
+  rpc RevokeUserAccess(RevokeUserAccessRequest) returns (RevokeUserAccessResponse) {
+    option (google.api.http) = {
+      delete: "/api/live/streams/{stream_id}/access/{user_id}"
+    };
+  }
+  
+  // Queries
+  rpc GetStreams(GetStreamsRequest) returns (GetStreamsResponse) {
+    option (google.api.http) = {
+      get: "/api/live/streams"
+    };
+  }
+  
+  rpc GetUserStreams(GetUserStreamsRequest) returns (GetUserStreamsResponse) {
+    option (google.api.http) = {
+      get: "/api/live/users/{user_id}/streams"
+    };
+  }
+  
+  rpc SearchStreams(SearchStreamsRequest) returns (SearchStreamsResponse) {
+    option (google.api.http) = {
+      get: "/api/live/streams/search"
+    };
+  }
+}
+
+// Request/Response messages
+message CreateStreamRequest {
+  string user_id = 1;
+  string title = 2;
+  string description = 3;
+  streams.common.StreamType stream_type = 4;
+  string category = 5;
+  repeated string tags = 6;
+}
+
+message CreateStreamResponse {
+  streams.common.Stream stream = 1;
+}
+
+message GetStreamRequest {
+  string stream_id = 1;
+}
+
+message GetStreamResponse {
+  streams.common.Stream stream = 1;
+}
+
+message UpdateStreamRequest {
+  string stream_id = 1;
+  string title = 2;
+  string description = 3;
+  repeated string tags = 4;
+}
+
+message UpdateStreamResponse {
+  streams.common.Stream stream = 1;
+}
+
+message ArchiveStreamRequest {
+  string stream_id = 1;
+}
+
+message ArchiveStreamResponse {
+  bool success = 1;
+}
+
+message PublishStreamRequest {
+  string stream_id = 1;
+  string stream_key = 2;
+  string rtmp_url = 3;
+}
+
+message PublishStreamResponse {
+  streams.common.Stream stream = 1;
+}
+
+message CreateLiveStreamRequest {
+  string user_id = 1;
+  string title = 2;
+  string description = 3;
+}
+
+message CreateLiveStreamResponse {
+  streams.common.LiveStream live_stream = 1;
+}
+
+message StartLiveStreamRequest {
+  string stream_id = 1;
+}
+
+message StartLiveStreamResponse {
+  bool success = 1;
+}
+
+message StopLiveStreamRequest {
+  string stream_id = 1;
+}
+
+message StopLiveStreamResponse {
+  bool success = 1;
+}
+
+message GrantUserAccessRequest {
+  string stream_id = 1;
+  string user_id = 2;
+  streams.common.AccessType access_type = 3;
+}
+
+message GrantUserAccessResponse {
+  bool success = 1;
+}
+
+message RevokeUserAccessRequest {
+  string stream_id = 1;
+  string user_id = 2;
+}
+
+message RevokeUserAccessResponse {
+  bool success = 1;
+}
+
+message GetStreamsRequest {
+  int32 page = 1;
+  int32 page_size = 2;
+}
+
+message GetStreamsResponse {
+  repeated streams.common.Stream streams = 1;
+  int32 total = 2;
+}
+
+message GetUserStreamsRequest {
+  string user_id = 1;
+}
+
+message GetUserStreamsResponse {
+  repeated streams.common.Stream streams = 1;
+}
+
+message SearchStreamsRequest {
+  string query = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+}
+
+message SearchStreamsResponse {
+  repeated streams.common.Stream streams = 1;
+  int32 total = 2;
+}

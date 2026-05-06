@@ -1,0 +1,58 @@
+/**
+ * List Container
+ */
+.listContainer {
+    list-style: none;
+    padding: 0 var(--space-8) var(--space-5) var(--space-8);
+    margin: 0;
+    flex: 1;
+    overflow-y: auto;
+    /* Custom scrollbar styling */
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+/* Custom scrollbar for webkit browsers */
+.listContainer::-webkit-scrollbar {
+    width: var(--space-2);
+}
+
+.listContainer::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.listContainer::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: var(--radius-sm);
+}
+
+.listContainer::-webkit-scrollbar-thumb:hover {
+    background-color: #94a3b8;
+}
+
+/* Dark theme support */
+@media (prefers-color-scheme: dark) {
+    .listContainer {
+        scrollbar-color: var(--gray-600, #4b5563) transparent;
+    }
+
+    .listContainer::-webkit-scrollbar-thumb {
+        background-color: var(--gray-600, #4b5563);
+    }
+
+    .listContainer::-webkit-scrollbar-thumb:hover {
+        background-color: var(--gray-500, #6b7280);
+    }
+}
+
+@media (max-width: 768px) {
+    .listContainer {
+        padding: 0 var(--space-5) var(--space-4) var(--space-5);
+    }
+}
+
+@media (max-width: 480px) {
+    .listContainer {
+        padding: 0 var(--space-4) var(--space-3) var(--space-4);
+    }
+}

@@ -1,0 +1,396 @@
+.commentContainer {
+    margin-left: calc(var(--depth, 0) * var(--space-5));
+    border-left: var(--space-0) solid transparent;
+    transition: var(--transition-all);
+}
+
+.commentContainer:hover {
+    border-left-color: var(--premier-purple);
+}
+
+.commentBox {
+    background: transparent;
+    border: none;
+    border-bottom: var(--space-px) solid var(--gray-100);
+    border-radius: 0;
+    padding: var(--space-2) var(--space-3);
+    margin-bottom: 0;
+    transition: background var(--transition-fast);
+    box-shadow: none;
+}
+
+.commentBox:hover {
+    background: var(--surface-hover);
+}
+
+/* Header */
+.commentHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: calc(var(--space-px) * 3);
+    flex-wrap: nowrap;
+}
+
+/* The user name text */
+.commentUser {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: var(--text-xs);
+    transition: color var(--transition-fast);
+    min-width: 0;
+    flex: 0 0 auto;
+    letter-spacing: calc(var(--space-px) * 0.01);
+}
+
+.commentUser:hover {
+    color: var(--premier-purple);
+    cursor: pointer;
+}
+
+/* Loading state for user name */
+.commentUser:has-text("Loading...") {
+    color: #6c757d;
+    font-style: italic;
+    animation: pulse 3s ease infinite; /* Reduced frequency and simplified timing for performance */
+}
+
+/* @keyframes pulse removed - using global.css */
+
+/* The time text */
+.commentTime {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    white-space: nowrap;
+    margin-left: auto;
+}
+
+/* The main comment content text */
+.commentContent {
+    color: var(--text-primary);
+    line-height: 1.35;
+    margin-bottom: var(--space-1);
+    word-wrap: break-word;
+    font-size: var(--text-sm);
+    letter-spacing: calc(var(--space-px) * 0.01);
+}
+
+.commentContent p {
+    margin: 0 0 var(--space-2) 0;
+}
+
+.commentContent p:last-child {
+    margin-bottom: 0;
+}
+
+/* Actions row: reply, like, etc. */
+.actions {
+    display: flex;
+    gap: calc(var(--space-px) * 3);
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* Base style for reply/like/dislike/share buttons */
+.replyButton {
+    background: none;
+    border: none;
+    color: #666666;
+    cursor: pointer;
+    font-size: var(--text-xs);
+    font-weight: 500;
+    padding: var(--space-px) var(--space-1);
+    border-radius: calc(var(--space-px) * 3);
+    transition: var(--transition-all);
+    display: flex;
+    align-items: center;
+    gap: calc(var(--space-px) * 2);
+}
+
+.replyButton:hover {
+    background-color: #f0f0f0;
+    color: var(--primary-color, var(--premier-green));
+}
+
+.replyButton:focus {
+    outline: calc(var(--space-px) * 3) solid var(--color-pl-green);
+    outline-offset: var(--space-0);
+}
+
+/* Variation for action (like,dislike) buttons */
+.actionButton {
+    font-size: var(--text-xs);
+}
+
+/* Variation for view replies button */
+.viewRepliesButton {
+    color: var(--premier-purple);
+    font-weight: 600;
+}
+
+/* Wrapper for the reply input field */
+.replyInputWrapper {
+    margin-top: calc(var(--space-px) * 3);
+    padding: var(--space-1);
+    background-color: #f9f9f9;
+    border-radius: calc(var(--space-px) * 3);
+    border: var(--space-px) solid #efefef;
+}
+
+/* Nested replies container */
+.repliesList {
+    margin-top: calc(var(--space-px) * 2);
+    padding-left: var(--space-3);
+    border-left: var(--space-px) solid #f8f8f8;
+}
+
+/* Enhanced avatar styling */
+.commentHeader .avatarWrapper {
+    flex-shrink: 0;
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    border: var(--space-px) solid #f1f3f4;
+    transition: border-color var(--transition-base);
+    width: var(--space-6);
+    height: var(--space-6);
+}
+
+.commentHeader:hover .avatarWrapper {
+    border-color: var(--primary-color, #007bff);
+}
+
+/* User info container for better layout */
+.userInfo {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.userMeta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+/* Loading skeleton effect */
+.loadingSkeleton {
+    background: #f0f0f0;
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    border-radius: var(--radius-base);
+    height: 1em;
+    min-width: calc(var(--space-16) + var(--space-4));
+}
+
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .commentContainer {
+        margin-left: calc(var(--depth, 0) * var(--space-3));
+    }
+    
+    .commentBox {
+        /* Use class: p-3 */ padding: var(--space-3);
+    }
+    
+    .actions {
+        gap: var(--space-2);
+    }
+    
+    .replyButton {
+        font-size: var(--text-sm);
+        padding: var(--space-2) var(--space-2);
+    }
+}
+
+@media (max-width: 480px) {
+    .commentContainer {
+        margin-left: calc(var(--depth, 0) * var(--space-2));
+    }
+    
+    .commentBox {
+        padding: var(--space-3);
+        border-radius: var(--radius-lg);
+    }
+    
+    .commentHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-2);
+    }
+    
+    .userMeta {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .commentTime {
+        margin-left: 0;
+    }
+}
+
+/* Accessibility improvements */
+
+.commentUser[aria-busy="true"] {
+    position: relative;
+}
+
+.commentUser[aria-busy="true"]::after {
+    content: "";
+    position: absolute;
+    right: calc(var(--space-5) * -1);
+    top: 50%;
+    transform: translateY(-50%);
+    width: var(--space-3);
+    height: var(--space-3);
+    border: var(--space-0) solid #e1e5e9;
+    border-top: var(--space-0) solid var(--primary-color, #007bff);
+    border-radius: var(--radius-full);
+    animation: spin 1s linear infinite;
+}
+
+/* @keyframes spin removed - using global.css - Note: this one had translateY which may need adjustment */
+
+/* ===== DARK THEME SUPPORT ===== */
+@media (prefers-color-scheme: dark) {
+    .commentContainer:hover {
+        border-left-color: var(--teal-400, #2dd4bf);
+    }
+
+    .commentBox {
+        background: var(--gray-800, #1f2937);
+        border-color: var(--gray-700, #374151);
+        color: var(--gray-200, #e5e7eb);
+        box-shadow: var(--shadow-md);
+    }
+
+    .commentBox:hover {
+        border-color: var(--gray-600, #4b5563);
+        box-shadow: var(--shadow-md);
+    }
+
+    .commentUser {
+        color: var(--gray-100, #f3f4f6);
+    }
+
+    .commentUser:hover {
+        color: var(--teal-400, #2dd4bf);
+    }
+
+    .commentUser:has-text("Loading...") {
+        color: var(--gray-400, #9ca3af);
+    }
+
+    .commentTime {
+        color: var(--gray-400, #9ca3af);
+    }
+
+    .commentContent {
+        color: var(--gray-200, #e5e7eb);
+    }
+
+    .replyButton {
+        color: var(--gray-400, #9ca3af);
+    }
+
+    .replyButton:hover {
+        background-color: var(--gray-700, #374151);
+        color: var(--teal-400, #2dd4bf);
+    }
+
+    .replyButton:focus {
+        outline-color: var(--teal-400, #2dd4bf);
+    }
+
+    .viewRepliesButton {
+        color: var(--teal-400, #2dd4bf);
+    }
+
+    .replyInputWrapper {
+        background-color: var(--gray-750, #2d3748);
+        border-top-color: var(--gray-700, #374151);
+    }
+
+    .repliesList {
+        border-top-color: var(--gray-700, #374151);
+    }
+
+    .commentHeader .avatarWrapper {
+        border-color: var(--gray-700, #374151);
+    }
+
+    .commentHeader:hover .avatarWrapper {
+        border-color: var(--teal-400, #2dd4bf);
+    }
+
+    .loadingSkeleton {
+        background: var(--gray-700, #374151);
+    }
+
+    .commentUser[aria-busy="true"]::after {
+        border-color: var(--gray-600, #4b5563);
+        border-top-color: var(--teal-400, #2dd4bf);
+    }
+
+    /* Enhanced Dark Theme Features */
+    .commentBox.highlighted {
+        background: rgba(45, 212, 191, 0.1);
+        border-color: var(--teal-400, #2dd4bf);
+    }
+
+    .commentBox.pinned {
+        background: rgba(251, 191, 36, 0.1);
+        border-color: var(--amber-400, #fbbf24);
+    }
+
+    .commentBox.author {
+        background: rgba(139, 92, 246, 0.1);
+        border-color: var(--violet-400, #a78bfa);
+    }
+
+    .commentUser.verified {
+        color: var(--teal-400, #2dd4bf);
+    }
+
+    .commentUser.moderator {
+        color: var(--amber-400, #fbbf24);
+    }
+
+    .commentUser.admin {
+        color: var(--violet-400, #a78bfa);
+    }
+
+    .replyButton.liked {
+        background-color: var(--emerald-600, #059669);
+        color: white;
+    }
+
+    .replyButton.disliked {
+        background-color: var(--red-600, #dc2626);
+        color: white;
+    }
+
+    .actions.expanded {
+        background-color: var(--gray-750, #2d3748);
+        border-radius: var(--radius-lg);
+        /* Use class: p-2 */ padding: var(--space-2);
+    }
+
+    .commentContent.edited {
+        border-left: calc(var(--space-px) * 3) solid var(--amber-400, #fbbf24);
+        padding-left: var(--space-3);
+        background-color: rgba(251, 191, 36, 0.05);
+    }
+
+    .commentTime.edited::after {
+        content: " (edited)";
+        color: var(--amber-400, #fbbf24);
+        font-size: var(--text-xs);
+    }
+}

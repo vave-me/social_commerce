@@ -1,0 +1,76 @@
+/* CommentsList.module.css */
+
+.container {
+    display: flex;
+    flex-direction: column;
+}
+
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* Use class: p-4 */ padding: var(--space-4);
+    font-size: var(--text-sm);
+}
+
+.emptyIcon {
+    color: #1aa89e;
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-2);
+}
+
+.emptyText {
+    margin: 0;
+    font-size: var(--text-sm);
+    text-align: center;
+}
+
+/* ===== DARK THEME SUPPORT ===== */
+@media (prefers-color-scheme: dark) {
+    .container {
+        background-color: var(--gray-800, #1f2937);
+        color: var(--gray-200, #e5e7eb);
+    }
+
+    .emptyState {
+        color: var(--gray-400, #9ca3af);
+    }
+
+    .emptyIcon {
+        color: var(--teal-400, #2dd4bf);
+    }
+
+    .emptyText {
+        color: var(--gray-400, #9ca3af);
+    }
+
+    /* Enhanced Dark Theme Features */
+    .container.loading {
+        background-color: var(--gray-750, #2d3748);
+    }
+
+    .container.error {
+        background-color: rgba(239, 68, 68, 0.1);
+        border: 1px solid var(--red-700, #b91c1c);
+    }
+
+    .emptyState.interactive {
+        background-color: var(--gray-750, #2d3748);
+        border-radius: var(--radius-lg);
+        padding: var(--space-6);
+        margin: var(--space-4);
+        border: 1px solid var(--gray-700, #374151);
+    }
+
+    .emptyState.interactive:hover {
+        background-color: var(--gray-700, #374151);
+        border-color: var(--teal-400, #2dd4bf);
+    }
+
+    .emptyIcon.animated {
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* @keyframes pulse removed - using global.css */
+}

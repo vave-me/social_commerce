@@ -1,0 +1,561 @@
+/* ImageGallery.module.css */
+
+.galleryCard {
+    position: relative;
+    background-color: #fff;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    width: 100%;
+    margin: 0 auto;
+    max-width: 650px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid #efefef;
+}
+
+/* Header */
+.postHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-bottom: 1px solid #f7f7f7;
+}
+
+.creatorInfo {
+    display: flex;
+    align-items: center;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    margin-right: 10px;
+    object-fit: cover;
+}
+
+.nameContainer {
+    line-height: 1.2;
+}
+
+.creatorName {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--gray-800);
+}
+
+.verifiedIcon {
+    margin-left: 4px;
+    color: #3897f0;
+    background-color: white;
+    border-radius: var(--radius-full);
+    padding: 1px;
+}
+
+.postMeta {
+    font-size: 0.7rem;
+    color: #8e8e8e;
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+}
+
+.followButton {
+    background-color: #0095f6;
+    color: white;
+    border: none;
+    border-radius: var(--radius-base);
+    padding: 4px 8px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.followButton svg {
+    margin-right: 4px;
+}
+
+.followingLabel {
+    color: var(--gray-800);
+    font-size: 0.7rem;
+    font-weight: 600;
+    background-color: #efefef;
+    padding: 4px 8px;
+    border-radius: var(--radius-base);
+    margin-right: 8px;
+}
+
+.moreButton {
+    background: none;
+    border: none;
+    color: var(--gray-800);
+    padding: 4px;
+    cursor: pointer;
+}
+
+/* Image Gallery */
+.imageContainer {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: var(--gray-50);
+}
+
+.galleryImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.navButton {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-full);
+    background-color: rgba(255, 255, 255, 0.8);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-800);
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    z-index: 2;
+}
+
+.prevButton {
+    left: 10px;
+}
+
+.nextButton {
+    right: 10px;
+}
+
+.paginationDots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 4px;
+    z-index: 2;
+}
+
+.paginationDot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.activeDot {
+    background-color: #0095f6;
+}
+
+.primaryActions {
+    display: flex;
+    gap: 16px;
+}
+
+.actionButton {
+    background: none;
+    border: none;
+    color: var(--gray-800);
+    padding: 4px;
+    cursor: pointer;
+}
+
+.likedButton {
+    color: #ed4956;
+}
+
+.savedButton {
+    color: var(--gray-800);
+}
+
+/* Post Content */
+.postContent {
+    padding: 0 12px 12px;
+}
+
+.likesCount {
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--gray-800);
+}
+
+.captionContainer {
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+    line-height: 1.3;
+    color: var(--gray-800);
+}
+
+.captionUsername {
+    font-weight: 600;
+    margin-right: 4px;
+}
+
+.caption {
+    word-wrap: break-word;
+}
+
+.hashtag {
+    color: #00376b;
+    cursor: pointer;
+}
+
+.moreLink {
+    color: #8e8e8e;
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.viewCommentsButton {
+    font-size: 0.8rem;
+    color: #8e8e8e;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+}
+
+/* Comments Drawer */
+.commentsDrawer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 300px;
+    background-color: white;
+    z-index: 10;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.commentsHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    border-bottom: 1px solid #efefef;
+}
+
+.commentsTitle {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--gray-800);
+}
+
+.closeButton {
+    background: none;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    color: #8e8e8e;
+}
+
+.commentsList {
+    flex: 1;
+    overflow-y: auto;
+    /* Use class: p-2 */ padding: var(--space-2);
+    margin-bottom: 12px;
+}
+
+.commentAvatar {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-full);
+    margin-right: 8px;
+}
+
+.commentContent {
+    flex: 1;
+}
+
+.commentHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+}
+
+.commentUserName {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--gray-800);
+}
+
+.commentTime {
+    font-size: 0.65rem;
+    color: #8e8e8e;
+}
+
+.commentText {
+    font-size: 0.75rem;
+    margin: 0 0 4px 0;
+    color: var(--gray-800);
+}
+
+.commentActions {
+    display: flex;
+    gap: 12px;
+}
+
+.commentLikeButton {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    color: #8e8e8e;
+    font-size: 0.65rem;
+    padding: 0;
+    cursor: pointer;
+}
+
+.commentInput {
+    display: flex;
+    align-items: center;
+    /* Use class: p-2 */ padding: var(--space-2);
+}
+
+.commentInputField {
+    flex: 1;
+    border: none;
+    /* Use class: p-2 */ padding: var(--space-2);
+    outline: none;
+}
+
+.commentPostButton {
+    background: none;
+    border: none;
+    color: #0095f6;
+    font-weight: 600;
+    font-size: 0.8rem;
+    opacity: 0.5;
+    cursor: pointer;
+}
+
+.commentPostButton:hover {
+    opacity: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+    .postHeader {
+        /* Use class: p-2 */ padding: var(--space-2);
+    }
+
+}
+
+/* =================================================================
+   DARK THEME SUPPORT
+   ================================================================= */
+
+@media (prefers-color-scheme: dark) {
+    .galleryCard {
+        background-color: #1f2937;
+        border-color: #374151;
+        box-shadow: var(--shadow-md);
+    }
+
+    /* Header */
+    .postHeader {
+        border-bottom-color: #374151;
+    }
+
+    .creatorName {
+        color: #f3f4f6;
+    }
+
+    .verifiedIcon {
+        background-color: #1f2937;
+        color: #60a5fa;
+    }
+
+    .postMeta {
+        color: #9ca3af;
+    }
+
+    .followButton {
+        background-color: #60a5fa;
+        color: #1f2937;
+    }
+
+    .followingLabel {
+        color: #f3f4f6;
+        background-color: #374151;
+    }
+
+    .moreButton {
+        color: #f3f4f6;
+    }
+
+    /* Image Gallery */
+    .imageContainer {
+        background-color: #374151;
+    }
+
+    .navButton {
+        background-color: rgba(31, 41, 55, 0.8);
+        color: #f3f4f6;
+        box-shadow: var(--shadow-md);
+    }
+
+    .paginationDot {
+        background-color: rgba(243, 244, 246, 0.5);
+    }
+
+    .activeDot {
+        background-color: #60a5fa;
+    }
+
+    .actionButton {
+        color: #f3f4f6;
+    }
+
+    .likedButton {
+        color: #ef4444;
+    }
+
+    .savedButton {
+        color: #f3f4f6;
+    }
+
+    /* Post Content */
+    .likesCount {
+        color: #f3f4f6;
+    }
+
+    .captionContainer {
+        color: #f3f4f6;
+    }
+
+    .hashtag {
+        color: #60a5fa;
+    }
+
+    .moreLink {
+        color: #9ca3af;
+    }
+
+    .viewCommentsButton {
+        color: #9ca3af;
+    }
+
+    /* Comments Drawer */
+    .commentsDrawer {
+        background-color: #1f2937;
+        box-shadow: var(--shadow-md);
+    }
+
+    .commentsHeader {
+        border-bottom-color: #374151;
+    }
+
+    .commentsTitle {
+        color: #f3f4f6;
+    }
+
+    .closeButton {
+        color: #9ca3af;
+    }
+
+    .commentUserName {
+        color: #f3f4f6;
+    }
+
+    .commentTime {
+        color: #9ca3af;
+    }
+
+    .commentText {
+        color: #f3f4f6;
+    }
+
+    .commentLikeButton {
+        color: #9ca3af;
+    }
+
+    .commentInput {
+        border-top-color: #374151;
+    }
+
+    .commentInputField {
+        color: #f3f4f6;
+        background-color: transparent;
+    }
+
+    .commentInputField::placeholder {
+        color: #6b7280;
+    }
+
+    .commentPostButton {
+        color: #60a5fa;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) and (prefers-color-scheme: dark) {
+    .galleryCard {
+        border-color: #60a5fa;
+        border-width: 2px;
+    }
+
+    .postHeader {
+        border-bottom-color: #60a5fa;
+    }
+
+    .followButton {
+        border: 2px solid #60a5fa;
+    }
+
+    .navButton {
+        border: 2px solid #60a5fa;
+    }
+
+    .commentsDrawer {
+        border-top: 2px solid #60a5fa;
+    }
+
+    .commentsHeader {
+        border-bottom-color: #60a5fa;
+    }
+
+    .commentInput {
+        border-top-color: #60a5fa;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .navButton,
+    .actionButton,
+    .followButton,
+    .moreButton,
+    .closeButton,
+    .commentLikeButton,
+    .commentPostButton {
+        transition: none;
+    }
+
+}

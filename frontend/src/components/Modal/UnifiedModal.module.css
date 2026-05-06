@@ -1,0 +1,456 @@
+/* UnifiedModal Component - Premium Professional Design with Glassmorphism */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--overlay-bg);
+    z-index: 9999;
+    padding: var(--space-5);
+    animation: fadeIn 0.2s ease;
+}
+
+/* Dark mode handled by CSS variables */
+
+/* Using global fadeIn animation */
+
+/* Modal Container */
+.modal {
+    width: 100%;
+    max-width: 560px;
+    max-height: 85vh;
+    background: var(--surface-primary);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-primary);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    position: relative;
+    animation: slideUp 0.3s ease-out;
+}
+
+/* Using global slideUp animation */
+
+
+/* Modal Header */
+.header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-4);
+    background: var(--surface-secondary);
+    border-bottom: 1px solid var(--border-primary);
+    z-index: 1;
+}
+
+.title {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+}
+
+/* Close Button */
+.closeButton {
+    width: var(--space-8);
+    height: var(--space-8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    transition: var(--transition-all);
+    position: relative;
+}
+
+.closeButton:hover {
+    color: var(--text-primary);
+    background: var(--surface-hover);
+}
+
+.closeButton:active {
+    transform: scale(0.95);
+}
+
+.closeButton svg {
+    width: var(--space-5);
+    height: var(--space-5);
+    position: relative;
+    z-index: 1;
+}
+
+/* Modal Body */
+.body {
+    position: relative;
+    padding: var(--space-7);
+    overflow-y: auto;
+    max-height: calc(85vh - 160px);
+    color: var(--text-primary);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    z-index: 1;
+    
+    /* Custom Scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: var(--modal-border) transparent;
+}
+
+.body::-webkit-scrollbar {
+    width: var(--space-2);
+}
+
+.body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.body::-webkit-scrollbar-thumb {
+    background: var(--modal-border);
+    border-radius: var(--radius-sm);
+}
+
+.body::-webkit-scrollbar-thumb:hover {
+    background: var(--text-tertiary);
+}
+
+/* Modal Footer */
+.footer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-5);
+    background: var(--footer-bg);
+    border-top: 1px solid var(--modal-border);
+    z-index: 1;
+}
+
+/* Buttons */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    min-height: var(--space-8);
+    white-space: nowrap;
+    border: 1.5px solid transparent;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--premier-purple);
+  outline-offset: 2px;
+}
+
+
+/* Primary Button */
+.buttonPrimary {
+    background: var(--premier-purple);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.buttonPrimary:focus-visible {
+  outline: 2px solid var(--premier-purple);
+  outline-offset: 2px;
+}
+
+.buttonPrimary:hover {
+    background: var(--premier-purple-hover);
+    transform: translateY(calc(var(--space-0) * -1));
+    box-shadow: var(--shadow-md);
+}
+
+.buttonPrimary:active {
+    transform: translateY(0);
+}
+
+/* Secondary Button */
+.buttonSecondary {
+    background: transparent;
+    color: var(--text-primary);
+    border-color: var(--modal-border);
+}
+
+.buttonSecondary:focus-visible {
+  outline: 2px solid var(--premier-purple);
+  outline-offset: 2px;
+}
+
+.buttonSecondary:hover {
+    background: var(--footer-bg);
+    border-color: var(--text-tertiary);
+}
+
+.buttonSecondary:active {
+    transform: scale(0.98);
+}
+
+/* Danger Button */
+.buttonDanger {
+    background: var(--color-error);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.buttonDanger:focus-visible {
+  outline: 2px solid var(--premier-purple);
+  outline-offset: 2px;
+}
+
+.buttonDanger:hover {
+    background: var(--color-error-hover);
+    transform: translateY(calc(var(--space-0) * -1));
+    box-shadow: var(--shadow-md);
+}
+
+.buttonDanger:active {
+    transform: translateY(0);
+}
+
+/* Success Button */
+.buttonSuccess {
+    background: var(--premier-green);
+    color: var(--premier-purple);
+    box-shadow: var(--shadow-sm);
+}
+
+.buttonSuccess:focus-visible {
+  outline: 2px solid var(--premier-purple);
+  outline-offset: 2px;
+}
+
+.buttonSuccess:hover {
+    background: var(--premier-green-hover);
+    transform: translateY(calc(var(--space-0) * -1));
+    box-shadow: var(--shadow-md);
+}
+
+/* Disabled State */
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.button:disabled:hover {
+    transform: none;
+    box-shadow: var(--button-shadow);
+}
+
+/* Modal Sizes */
+.modal.small {
+    max-width: 400px;
+}
+
+.modal.large {
+    max-width: 800px;
+}
+
+.modal.fullscreen {
+    max-width: 95vw;
+    max-height: 95vh;
+    height: 95vh;
+}
+
+/* Modal Positions */
+.overlay.center {
+    align-items: center;
+}
+
+.overlay.top {
+    align-items: flex-start;
+    padding-top: 10vh;
+}
+
+.overlay.bottom {
+    align-items: flex-end;
+    padding-bottom: 10vh;
+}
+
+/* Loading State */
+.loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-15);
+}
+
+.spinner {
+    width: var(--space-10);
+    height: var(--space-10);
+    border: 3px solid var(--modal-border);
+    border-top-color: var(--accent-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/* spin animation in global.css */
+
+/* Empty State */
+.empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-2) var(--space-5);
+    text-align: center;
+}
+
+.emptyIcon {
+    width: var(--space-16);
+    height: var(--space-16);
+    margin-bottom: var(--space-4);
+    color: var(--text-tertiary);
+}
+
+.emptyTitle {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.emptyText {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    max-width: var(--space-80);
+}
+
+/* Form Elements in Modal */
+.formGroup {
+    margin-bottom: var(--space-5);
+}
+
+.label {
+    display: block;
+    margin-bottom: var(--space-1);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.input {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    background: var(--surface-primary);
+    border: 1.5px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+.input:hover {
+    border-color: var(--text-tertiary);
+}
+
+.input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-md);
+}
+
+.textarea {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    background: var(--surface-primary);
+    border: 1.5px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    transition: var(--transition-all);
+    min-height: var(--space-10);
+    resize: vertical;
+}
+
+/* Mobile Responsive */
+@media (max-width: 640px) {
+    .overlay {
+        padding: 0;
+    }
+    
+    .modal {
+        max-width: 100%;
+        max-height: 100%;
+        height: 100%;
+        border-radius: 0;
+    }
+    
+    .header {
+        padding: var(--space-5);
+    }
+    
+    .body {
+        padding: var(--space-5);
+        max-height: calc(100vh - 140px);
+    }
+    
+    .footer {
+        padding: var(--space-4) var(--space-5);
+        gap: var(--space-2);
+    }
+    
+    .button {
+        padding: var(--space-3) var(--space-5);
+        font-size: var(--text-sm);
+    }
+
+.button:focus-visible {
+  outline: 2px solid var(--premier-purple);
+  outline-offset: 2px;
+}
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .overlay,
+    .modal,
+    .button,
+    .closeButton::before {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .modal {
+        border-width: 2px;
+    }
+    
+    .button {
+        border-width: 2px;
+    }
+
+.button:focus-visible {
+  outline: 2px solid var(--premier-purple);
+  outline-offset: 2px;
+}
+    
+    .input {
+        border-width: 2px;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .overlay {
+        display: none;
+    }
+}

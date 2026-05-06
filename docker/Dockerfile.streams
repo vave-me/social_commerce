@@ -1,0 +1,50 @@
+ARG service
+FROM golang:1.23.4-alpine AS builder
+ARG service
+
+WORKDIR /middleman
+
+# Retrieve application dependencies.
+# This allows the container build to reuse cached dependencies.
+# Expecting to copy go.mod and if present go.sum.
+COPY go.* ./
+RUN go mod download
+
+# Copy local code to the container image.
+COPY .. ./
+
+# Build the binary.
+RUN go build -ldflags="-s -w" -v -o service \
+    ./streams/cmd/service
+
+FROM alpine:3 AS runtime
+
+# Install FFmpeg with full codec support and streaming libraries
+RUN apk add --no-cache \
+    ffmpeg \
+    ffmpeg-libs \
+    ffmpeg-dev \
+    x264 \
+    x264-libs \
+    x264-dev \
+    x265 \
+    x265-libs \
+    x265-dev \
+    libvpx \
+    libvpx-dev \
+    opus \
+    opus-dev \
+    lame \
+    lame-dev \
+    ca-certificates \
+    tzdata \
+    curl \
+    bash
+
+COPY --from=builder /middleman/docker/wait-for .
+RUN chmod +x /wait-for
+
+# Copy the binary to the production image from the builder stage.
+COPY --from=builder /middleman/service /middleman/service
+
+CMD ["/middleman/service"]

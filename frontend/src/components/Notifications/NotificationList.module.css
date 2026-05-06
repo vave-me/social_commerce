@@ -1,0 +1,142 @@
+.listContainer {
+    display: flex;
+    flex-direction: column;
+    /* Use class: p-3 */ padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+/* Dark theme for list container */
+@media (prefers-color-scheme: dark) {
+    .listContainer {
+        background-color: var(--gray-800, #1f2937);
+        box-shadow: var(--shadow-md);
+    }
+}
+
+@media (max-width: 768px) {
+    .listContainer {
+        /* Use class: p-2 */ padding: var(--space-2);
+    /* Use class: p-2 */ padding: var(--space-2);
+    }
+}
+
+
+.categoryHeader {
+    display: flex;
+    align-items: center;
+    margin-bottom: var(--space-2);
+    padding-bottom: var(--space-1);
+    border-bottom: var(--space-px) solid #e9ecef;
+}
+
+/* Dark theme for category header */
+@media (prefers-color-scheme: dark) {
+    .categoryHeader {
+        border-bottom: var(--space-px) solid var(--gray-600, #4b5563);
+    }
+}
+
+@media (max-width: 768px) {
+    .categoryHeader {
+        margin-bottom: var(--space-2);
+    }
+}
+
+.categoryIcon {
+    font-size: var(--text-base);
+    color: #222;
+    margin-right: var(--space-2);
+    padding: var(--space-1);
+    border-radius: var(--radius-md);
+    background-color: rgba(26, 168, 158, 0.1);
+    transition: var(--transition-all);
+}
+
+/* Dark theme for category icon */
+@media (prefers-color-scheme: dark) {
+    .categoryIcon {
+        color: var(--primary-color, #60a5fa);
+        background-color: rgba(59, 130, 246, 0.2);
+    }
+}
+
+@media (max-width: 768px) {
+    .categoryIcon {
+        font-size: var(--text-sm);
+        margin-right: var(--space-2);
+    }
+}
+
+.categoryTitle {
+    font-size: var(--text-sm);
+    color: #111;
+    margin: var(--space-0);
+    font-weight: var(--font-semibold);
+    flex: 1;
+}
+
+/* Dark theme for category title */
+@media (prefers-color-scheme: dark) {
+    .categoryTitle {
+        color: var(--gray-50, #f9fafb);
+    }
+}
+
+@media (max-width: 768px) {
+    .categoryTitle {
+        font-size: var(--text-sm);
+    }
+}
+
+/* Empty state styling */
+.emptyState {
+    text-align: center;
+    padding: var(--space-5);
+    color: #6c757d;
+    font-size: var(--text-sm);
+}
+
+/* Dark theme for empty state */
+@media (prefers-color-scheme: dark) {
+    .emptyState {
+        color: var(--gray-400, #9ca3af);
+    }
+}
+
+/* Loading state styling */
+.loadingState {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-5);
+    color: #6c757d;
+    font-size: var(--text-sm);
+    gap: var(--space-2);
+}
+
+/* Dark theme for loading state */
+@media (prefers-color-scheme: dark) {
+    .loadingState {
+        color: var(--gray-400, #9ca3af);
+    }
+}
+
+.loadingSpinner {
+    width: var(--space-4);
+    height: var(--space-4);
+    border: calc(var(--space-px) * 2) solid #e9ecef;
+    border-top: calc(var(--space-px) * 2) solid var(--premier-green);
+    border-radius: var(--radius-full);
+    animation: spin var(--transition-base) linear infinite;
+}
+
+/* Dark theme for loading spinner */
+@media (prefers-color-scheme: dark) {
+    .loadingSpinner {
+        border: calc(var(--space-px) * 2) solid var(--gray-600, #4b5563);
+        border-top: calc(var(--space-px) * 2) solid var(--primary-color, #3b82f6);
+    }
+}
+
+/* @keyframes spin removed - using global.css */

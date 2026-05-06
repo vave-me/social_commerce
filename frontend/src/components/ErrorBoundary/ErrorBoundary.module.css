@@ -1,0 +1,148 @@
+.errorBoundary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-10);
+  padding: var(--space-8);
+  background-color: var(--surface-secondary);
+  border-radius: var(--radius-lg);
+  margin: var(--space-4);
+}
+
+.errorContent {
+  text-align: center;
+  max-width: var(--space-96);
+}
+
+.errorIcon {
+  color: var(--color-error);
+  margin-bottom: var(--space-6);
+  animation: pulse calc(var(--transition-base) * 2) infinite;
+}
+
+.errorTitle {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-4);
+}
+
+.errorMessage {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-6);
+  line-height: 1.6;
+}
+
+.errorDetails {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-error);
+}
+
+.errorId {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  margin-bottom: var(--space-6);
+}
+
+.errorId code {
+  background-color: var(--surface-tertiary);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  font-family: monospace;
+}
+
+.errorActions {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.resetButton,
+.reloadButton {
+  padding: var(--space-2) var(--space-6);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+  cursor: pointer;
+  transition: var(--transition-all);
+}
+
+.resetButton {
+  background-color: var(--premier-purple);
+  color: var(--white);
+}
+
+.resetButton:hover {
+  background-color: var(--premier-purple-hover);
+  transform: translateY(calc(var(--space-0) * -1));
+}
+
+.reloadButton {
+  background-color: transparent;
+  color: var(--premier-purple);
+  border: var(--space-px) solid var(--premier-purple);
+}
+
+.reloadButton:hover {
+  background-color: var(--premier-purple);
+  color: var(--white);
+}
+
+.errorDebug {
+  margin-top: var(--space-8);
+  text-align: left;
+  background-color: var(--surface-tertiary);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-xs);
+}
+
+.errorDebug summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+  color: var(--text-secondary);
+}
+
+.errorDebug pre {
+  overflow-x: auto;
+  margin: var(--space-2) 0;
+  padding: var(--space-2);
+  background-color: var(--surface-primary);
+  border-radius: var(--radius-md);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .errorBoundary {
+    background-color: var(--background-secondary-dark, #1a1a1a);
+  }
+  
+  .errorTitle {
+    color: var(--text-primary-dark, #f0f0f0);
+  }
+  
+  .errorMessage {
+    color: var(--text-secondary-dark, #b0b0b0);
+  }
+  
+  .errorId code {
+    background-color: var(--background-tertiary-dark, #2a2a2a);
+  }
+  
+  .errorDebug {
+    background-color: var(--background-tertiary-dark, #252525);
+  }
+  
+  .errorDebug pre {
+    background-color: var(--background-primary-dark, #1a1a1a);
+  }
+}
+
+/* Animation */
+/* @keyframes pulse removed - using global.css */

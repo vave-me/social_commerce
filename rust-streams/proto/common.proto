@@ -1,0 +1,100 @@
+syntax = "proto3";
+
+package streams.common;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "middleman/streams/streamspb";
+
+// Stream entity
+message Stream {
+  string stream_id = 1;
+  string user_id = 2;
+  string title = 3;
+  string description = 4;
+  StreamType stream_type = 5;
+  StreamStatus status = 6;
+  string category = 7;
+  repeated string tags = 8;
+  string thumbnail_url = 9;
+  string stream_url = 10;
+  string playback_url = 11;
+  int64 viewer_count = 12;
+  google.protobuf.Timestamp created_at = 13;
+  google.protobuf.Timestamp updated_at = 14;
+  google.protobuf.Timestamp published_at = 15;
+  StreamMetadata metadata = 16;
+}
+
+// Live stream entity
+message LiveStream {
+  string stream_id = 1;
+  string user_id = 2;
+  string title = 3;
+  string description = 4;
+  LiveStreamStatus status = 5;
+  string stream_key = 6;
+  string rtmp_url = 7;
+  string srt_url = 8;
+  string hls_url = 9;
+  string dash_url = 10;
+  int64 viewer_count = 11;
+  int64 peak_viewer_count = 12;
+  google.protobuf.Timestamp started_at = 13;
+  google.protobuf.Timestamp ended_at = 14;
+}
+
+// Enums
+enum StreamType {
+  STREAM_TYPE_UNKNOWN = 0;
+  STREAM_TYPE_VOD = 1;
+  STREAM_TYPE_LIVE = 2;
+  STREAM_TYPE_SCHEDULED = 3;
+}
+
+enum StreamStatus {
+  STREAM_STATUS_UNKNOWN = 0;
+  STREAM_STATUS_DRAFT = 1;
+  STREAM_STATUS_PUBLISHED = 2;
+  STREAM_STATUS_LIVE = 3;
+  STREAM_STATUS_ARCHIVED = 4;
+  STREAM_STATUS_DELETED = 5;
+}
+
+enum LiveStreamStatus {
+  LIVE_STREAM_STATUS_UNKNOWN = 0;
+  LIVE_STREAM_STATUS_CREATED = 1;
+  LIVE_STREAM_STATUS_WAITING = 2;
+  LIVE_STREAM_STATUS_LIVE = 3;
+  LIVE_STREAM_STATUS_ENDED = 4;
+  LIVE_STREAM_STATUS_ERROR = 5;
+}
+
+enum AccessType {
+  ACCESS_TYPE_UNKNOWN = 0;
+  ACCESS_TYPE_VIEW = 1;
+  ACCESS_TYPE_DOWNLOAD = 2;
+  ACCESS_TYPE_FULL = 3;
+}
+
+// Metadata
+message StreamMetadata {
+  int32 duration_seconds = 1;
+  string resolution = 2;
+  int64 bitrate = 3;
+  string codec = 4;
+  double framerate = 5;
+  int64 file_size = 6;
+}
+
+// Viewer tracking
+message ViewerSession {
+  string session_id = 1;
+  string stream_id = 2;
+  string user_id = 3;
+  string ip_address = 4;
+  string user_agent = 5;
+  google.protobuf.Timestamp started_at = 6;
+  google.protobuf.Timestamp ended_at = 7;
+  int32 watch_duration_seconds = 8;
+}

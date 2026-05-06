@@ -1,0 +1,181 @@
+/* Tags.module.css - Shared tags styling for all card components */
+
+/* Tags Container */
+.tagsContainer {
+    padding: 0 var(--card-padding-md);
+    margin-top: var(--space-sm);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+/* Individual Tag Badge */
+.tagBadge {
+    background-color: var(--surface-secondary);
+    color: var(--text-secondary);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    padding: var(--badge-padding-y) var(--badge-padding-x);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    cursor: default;
+    user-select: none;
+    line-height: 1;
+    
+    /* Modern text rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+    .tagBadge {
+        background-color: var(--gray-700, #374151);
+        color: var(--gray-300, #d1d5db);
+        border-color: var(--gray-600, #4b5563);
+    }
+}
+
+/* Interactive tag styling when clickable */
+.tagBadge[role="button"] {
+    cursor: pointer;
+}
+
+.tagBadge[role="button"]:hover,
+.tagBadge[role="button"]:focus {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    outline: none;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+@media (prefers-color-scheme: dark) {
+    .tagBadge[role="button"]:hover,
+    .tagBadge[role="button"]:focus {
+        background-color: var(--teal-600, #0d9488);
+        border-color: var(--teal-600, #0d9488);
+        color: var(--gray-50, #f9fafb);
+        box-shadow: var(--shadow-md);
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .tagBadge[role="button"] {
+        /* Add styles here */
+    }
+}
+
+.tagBadge[role="button"]:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-md);
+}
+
+@media (prefers-color-scheme: dark) {
+    .tagBadge[role="button"]:active {
+        box-shadow: var(--shadow-md);
+    }
+}
+
+/* More Tags Badge (overflow indicator) */
+.moreTagsBadge {
+    background-color: var(--surface-tertiary);
+    color: var(--text-tertiary);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    padding: var(--badge-padding-y) var(--badge-padding-x);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    cursor: help;
+    user-select: none;
+    line-height: 1;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    
+    /* Modern text rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+    .moreTagsBadge {
+        background-color: var(--gray-750, #2d3748);
+        color: var(--gray-500, #6b7280);
+        border-color: var(--gray-600, #4b5563);
+    }
+}
+
+.moreTagsBadge:hover {
+    background-color: var(--surface-secondary);
+    color: var(--text-secondary);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+@media (prefers-color-scheme: dark) {
+    .moreTagsBadge:hover {
+        background-color: var(--gray-700, #374151);
+        color: var(--gray-300, #d1d5db);
+        box-shadow: var(--shadow-md);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .tagsContainer {
+        padding-left: var(--card-padding-sm);
+        padding-right: var(--card-padding-sm);
+    }
+    
+    .tagBadge,
+    .moreTagsBadge {
+        font-size: 10px;
+        padding: 3px 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tagsContainer {
+        gap: 4px;
+        margin-bottom: 8px;
+    }
+    
+    .tagBadge,
+    .moreTagsBadge {
+        font-size: 9px;
+        padding: 2px 5px;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) and (prefers-color-scheme: dark) {
+    .tagBadge {
+        border-width: 2px;
+        border-color: var(--gray-500, #6b7280);
+    }
+    
+    .tagBadge[role="button"]:hover,
+    .tagBadge[role="button"]:focus {
+        border-color: var(--teal-400, #2dd4bf);
+    }
+    
+    .moreTagsBadge {
+        border-width: 2px;
+        border-color: var(--gray-500, #6b7280);
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .tagBadge,
+    .moreTagsBadge {
+        transition: none;
+    }
+    
+    .tagBadge[role="button"]:hover,
+    .tagBadge[role="button"]:active,
+    .moreTagsBadge:hover {
+        transform: none;
+    }
+} 

@@ -1,0 +1,243 @@
+.commentContainer {
+    margin-bottom: var(--space-2);
+    /* We'll replicate the dynamic padding-left: e.g. style={{ paddingLeft: Math.min(depth * 15, 30) }} in JSX */
+}
+
+.commentBox {
+    border-bottom: 1px solid var(--border-primary);
+    transition: background-color 0.2s ease; /* optional hover transition */
+}
+
+.commentBox:hover {
+    background-color: var(--surface-secondary);
+}
+
+/* Header */
+.commentHeader {
+    display: flex;
+    align-items: center;
+    margin-bottom: var(--space-1);
+}
+
+/* The user name text */
+.commentUser {
+    font-weight: 600;
+    font-size: var(--text-xs);
+    color: var(--primary-color);
+    margin-left: var(--space-2);
+}
+
+/* The time text */
+.commentTime {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    margin-left: auto;
+}
+
+/* The main comment content text */
+.commentContent {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    margin: var(--space-2) 0;
+    padding: var(--space-1) var(--space-1) var(--space-0) var(--space-3);
+    line-height: 1.4;
+}
+
+/* Actions row: reply, like, etc. */
+.actions {
+    display: flex;
+    gap: var(--space-2);
+}
+
+/* Base style for reply/like/dislike/share buttons */
+.replyButton {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-base);
+    transition: background-color 0.1s ease;
+}
+
+.replyButton:hover {
+    background-color: var(--primary-color-alpha-10);
+}
+
+.replyButton:focus {
+    outline: var(--space-px) solid var(--color-pl-green);
+    outline-offset: var(--space-0);
+}
+
+/* Variation for action (like,dislike) buttons */
+.actionButton {
+    color: var(--text-secondary);
+}
+
+.actionButton:hover {
+    background-color: var(--surface-hover-alpha-10);
+}
+
+/* Variation for view replies button */
+.viewRepliesButton {
+    color: var(--text-secondary);
+}
+
+.viewRepliesButton:hover {
+    background-color: var(--surface-hover-alpha-10);
+}
+
+/* Wrapper for the reply input field */
+.replyInputWrapper {
+    margin-top: var(--space-2);
+}
+
+/* Nested replies container */
+.repliesList {
+    margin-top: var(--space-2);
+    padding-left: var(--space-4);
+    border-left: var(--space-px) solid var(--border-primary);
+}
+
+/* ===== DARK THEME SUPPORT ===== */
+@media (prefers-color-scheme: dark) {
+    .commentBox {
+        border-bottom-color: var(--border-secondary);
+        background-color: var(--surface-primary);
+    }
+
+    .commentBox:hover {
+        background-color: var(--surface-secondary);
+    }
+
+    .commentUser {
+        color: var(--primary-color);
+    }
+
+    .commentTime {
+        color: var(--text-tertiary);
+    }
+
+    .commentContent {
+        color: var(--text-primary);
+    }
+
+    .replyButton {
+        color: var(--primary-color);
+    }
+
+    .replyButton:hover {
+        background-color: var(--primary-color-alpha-10);
+    }
+
+    .replyButton:focus {
+        outline-color: var(--primary-color);
+    }
+
+    .actionButton {
+        color: var(--text-tertiary);
+    }
+
+    .actionButton:hover {
+        background-color: var(--surface-tertiary);
+        color: var(--text-primary);
+    }
+
+    .viewRepliesButton {
+        color: var(--text-tertiary);
+    }
+
+    .viewRepliesButton:hover {
+        background-color: var(--surface-tertiary);
+        color: var(--text-primary);
+    }
+
+    .repliesList {
+        border-left-color: var(--border-secondary);
+    }
+
+    /* Enhanced Dark Theme Features */
+    .commentBox.highlighted {
+        background-color: var(--primary-color-alpha-10);
+        border-left: 3px solid var(--primary-color);
+        padding-left: 9px;
+    }
+
+    .commentBox.pinned {
+        background-color: var(--surface-warning-alpha-10);
+        border-left: 3px solid var(--color-warning);
+        padding-left: 9px;
+    }
+
+    .commentBox.author {
+        background-color: var(--primary-color-alpha-10);
+        border-left: 3px solid var(--color-accent-purple);
+        padding-left: 9px;
+    }
+
+    .commentUser.verified {
+        color: var(--primary-color);
+    }
+
+    .commentUser.verified::after {
+        content: "✓";
+        margin-left: 4px;
+        color: var(--primary-color);
+    }
+
+    .commentUser.moderator {
+        color: var(--color-warning);
+    }
+
+    .commentUser.moderator::after {
+        content: "⚡";
+        margin-left: 4px;
+        color: var(--color-warning);
+    }
+
+    .commentUser.admin {
+        color: var(--color-accent-purple);
+    }
+
+    .commentUser.admin::after {
+        content: "👑";
+        margin-left: 4px;
+        color: var(--color-accent-purple);
+    }
+
+    .replyButton.liked {
+        background-color: var(--color-success-600);
+        color: var(--text-inverse);
+    }
+
+    .replyButton.disliked {
+        background-color: var(--color-error-600);
+        color: var(--text-inverse);
+    }
+
+    .commentContent.edited {
+        border-left: 2px solid var(--color-warning);
+        padding-left: 10px;
+        background-color: var(--surface-warning-alpha-10);
+    }
+
+    .commentTime.edited::after {
+        content: " (edited)";
+        color: var(--color-warning);
+        font-size: 10px;
+        font-style: italic;
+    }
+
+    .commentContainer.depth1 {
+        border-left: 2px solid var(--border-secondary);
+    }
+
+    .commentContainer.depth2 {
+        border-left: 2px solid var(--color-neutral-600);
+    }
+
+    .commentContainer.depth3 {
+        border-left: 2px solid var(--color-neutral-500);
+    }
+}

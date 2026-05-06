@@ -1,0 +1,42 @@
+.cardBase {
+  background: var(--surface, var(--white));
+  border-radius: var(--radius-lg, var(--space-3));
+  border: var(--space-px) solid var(--border, #e5e7eb);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform var(--transition-fast);
+}
+
+@media (prefers-color-scheme: dark) {
+  .cardBase {
+    background: var(--gray-800, #1f2937);
+    border-color: var(--gray-700, #374151);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.hoverable:hover {
+  transform: translateY(calc(var(--space-px) * -1));
+  box-shadow: var(--shadow-md);
+}
+
+@media (prefers-color-scheme: dark) {
+  .hoverable:hover {
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.compact {
+  min-height: initial;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) and (prefers-color-scheme: dark) {
+  .cardBase {
+    border-width: calc(var(--space-px) * 2);
+    border-color: var(--gray-500, #6b7280);
+  }
+} 

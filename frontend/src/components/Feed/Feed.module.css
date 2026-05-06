@@ -1,0 +1,215 @@
+.feed {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: var(--space-6);
+    max-width: calc(var(--space-96) * 2.08);
+    margin: calc(0) auto;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.feedItem {
+    background: var(--surface-primary);
+    border: var(--space-px) solid var(--border-primary);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-sizing: border-box;
+    padding: var(--space-6);
+    transition: var(--transition-all);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    background-clip: padding-box;
+}
+
+.feedItem:hover {
+    transform: translateY(calc(var(--space-px) * -1));
+    box-shadow: var(--shadow-md);
+    border-color: var(--premier-purple-light);
+}
+
+.feedItem:focus-within {
+    outline: calc(var(--space-px) * 2) solid var(--premier-purple-light);
+    outline-offset: calc(var(--space-px) * 2);
+    transform: translateY(calc(var(--space-px) * -1));
+}
+
+
+.loadingTrigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--space-5);
+    margin: var(--space-8) calc(0);
+}
+
+.loading {
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    padding: var(--space-3) var(--space-6);
+    background: var(--surface-secondary);
+    border-radius: var(--radius-xl);
+    border: var(--space-px) solid var(--border-primary);
+    box-shadow: var(--shadow-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    transition: var(--transition-all);
+}
+
+.loading::before {
+    content: '';
+    width: var(--space-4);
+    height: var(--space-4);
+    border: calc(var(--space-px) * 2) solid var(--border-primary);
+    border-top-color: var(--premier-purple);
+    border-radius: var(--radius-full);
+    animation: spin var(--transition-base) linear infinite;
+}
+
+.cardSkeleton {
+    background: var(--surface-primary);
+    padding: var(--space-6);
+    border: var(--space-px) solid var(--border-primary);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
+    animation: pulse calc(var(--transition-slow) * 2) ease-in-out infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+.cardSkeleton::before {
+    content: '';
+    position: absolute;
+    top: calc(0);
+    left: calc(-100 * 1%);
+    width: calc(100 * 1%);
+    height: calc(100 * 1%);
+    background: var(--bg-primary),
+        transparent
+    );
+    animation: shimmer calc(var(--transition-slow) * 1.5) infinite;
+}
+
+/* Using global shimmer animation */
+
+.skeletonHeader {
+    height: var(--space-6);
+    background: var(--surface-tertiary);
+    margin-bottom: var(--space-4);
+    width: 60%;
+    border-radius: var(--radius-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.skeletonContent {
+    height: var(--space-20);
+    background: var(--surface-tertiary);
+    margin-bottom: var(--space-4);
+    border-radius: var(--radius-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.skeletonFooter {
+    height: var(--space-5);
+    background: var(--surface-tertiary);
+    width: 40%;
+    border-radius: var(--radius-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+/* @keyframes pulse removed - using global.css */
+
+.emptyState {
+    text-align: center;
+    padding: var(--space-12) var(--space-8);
+    color: var(--text-secondary);
+    background: var(--surface-secondary);
+    border-radius: var(--radius-xl);
+    border: var(--space-px) solid var(--border-primary);
+    margin: var(--space-8) calc(0);
+    position: relative;
+}
+
+.emptyState::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: var(--bg-primary), rgba(0, 255, 135, 0.1));
+    border-radius: var(--radius-xl);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.emptyState:hover::before {
+    opacity: 1;
+}
+
+.emptyState h3 {
+    margin: 0 0 var(--space-4) 0;
+    color: var(--text-primary);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+}
+
+.emptyState p {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 400px;
+    margin: calc(0) auto;
+}
+
+@media (max-width: 768px) {
+    .feed {
+        padding: var(--space-4);
+        gap: var(--space-5);
+    }
+
+    .feedItem {
+        border-radius: var(--radius-xl);
+        padding: var(--space-5);
+    }
+    
+    .feedItem:hover {
+        transform: translateY(calc(var(--space-px) * -1));
+    }
+    
+    .emptyState {
+        padding: var(--space-8) var(--space-6);
+        margin: var(--space-6) 0;
+    }
+    
+    .emptyState h3 {
+        font-size: var(--text-base);
+    }
+}
+
+@media (max-width: 480px) {
+    .feed {
+        padding: var(--space-3);
+        gap: var(--space-4);
+    }
+    
+    .feedItem {
+        padding: var(--space-4);
+        border-radius: var(--radius-xl);
+    }
+    
+    .emptyState {
+        padding: var(--space-6) var(--space-4);
+        margin: var(--space-4) 0;
+    }
+}
+
+/* Dark mode handled by CSS variables */ 

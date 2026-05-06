@@ -1,0 +1,16 @@
+[package]
+name = "streamspb"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <redacted-email@example.com>"]
+description = "Protocol buffer definitions for streams service"
+
+[dependencies]
+tonic = "0.11"
+prost = "0.12"
+prost-types = "0.12"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[build-dependencies]
+tonic-build = "0.11"

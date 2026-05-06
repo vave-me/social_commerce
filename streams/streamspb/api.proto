@@ -1,0 +1,452 @@
+syntax = "proto3";
+
+package streamspb;
+
+import "google/protobuf/timestamp.proto";
+import "streamspb/common.proto";
+import "streamspb/events.proto";
+
+service StreamsService {
+  // Stream Management
+  rpc CreateStream(CreateStreamRequest) returns (CreateStreamResponse) {}
+  rpc GetStream(GetStreamRequest) returns (GetStreamResponse) {}
+  rpc UpdateStream(UpdateStreamRequest) returns (UpdateStreamResponse) {}
+  rpc PublishStream(PublishStreamRequest) returns (PublishStreamResponse) {}
+  rpc ArchiveStream(ArchiveStreamRequest) returns (ArchiveStreamResponse) {}
+  
+  // Stream Pricing and Access
+  rpc SetStreamPricing(SetStreamPricingRequest) returns (SetStreamPricingResponse) {}
+  rpc GrantUserAccess(GrantUserAccessRequest) returns (GrantUserAccessResponse) {}
+  rpc RevokeUserAccess(RevokeUserAccessRequest) returns (RevokeUserAccessResponse) {}
+  
+  // User Interaction
+  rpc UpdateWatchProgress(UpdateWatchProgressRequest) returns (UpdateWatchProgressResponse) {}
+  rpc RateStream(RateStreamRequest) returns (RateStreamResponse) {}
+  
+  // Stream Discovery
+  rpc GetCatalog(GetCatalogRequest) returns (GetCatalogResponse) {}
+  rpc SearchStreams(SearchStreamsRequest) returns (SearchStreamsResponse) {}
+  rpc GetUserStreams(GetUserStreamsRequest) returns (GetUserStreamsResponse) {}
+  rpc GetContinueWatching(GetContinueWatchingRequest) returns (GetContinueWatchingResponse) {}
+  
+  // Series Management
+  rpc CreateSeries(CreateSeriesRequest) returns (CreateSeriesResponse) {}
+  rpc GetSeries(GetSeriesRequest) returns (GetSeriesResponse) {}
+  rpc AddSeason(AddSeasonRequest) returns (AddSeasonResponse) {}
+  rpc AddEpisode(AddEpisodeRequest) returns (AddEpisodeResponse) {}
+  
+  // Live Streaming
+  rpc CreateLiveStream(CreateLiveStreamRequest) returns (CreateLiveStreamResponse) {}
+  rpc StartLiveStream(StartLiveStreamRequest) returns (StartLiveStreamResponse) {}
+  rpc StopLiveStream(StopLiveStreamRequest) returns (StopLiveStreamResponse) {}
+  rpc GetLiveStream(GetLiveStreamRequest) returns (GetLiveStreamResponse) {}
+  rpc GetActiveLiveStreams(GetActiveLiveStreamsRequest) returns (GetActiveLiveStreamsResponse) {}
+  
+  // Stream Session Management
+  rpc CreateStreamSession(CreateStreamSessionRequest) returns (CreateStreamSessionResponse) {}
+  rpc ValidateStreamKey(ValidateStreamKeyRequest) returns (ValidateStreamKeyResponse) {}
+  rpc EndStreamSession(EndStreamSessionRequest) returns (EndStreamSessionResponse) {}
+  
+  // HLS Streaming is handled via HTTP endpoints, not gRPC
+  // Viewer metrics recording
+  rpc RecordViewerMetrics(RecordViewerMetricsRequest) returns (RecordViewerMetricsResponse) {}
+  
+  // Recording Management
+  rpc CreateRecording(CreateRecordingRequest) returns (CreateRecordingResponse) {}
+  rpc GetRecording(GetRecordingRequest) returns (GetRecordingResponse) {}
+  rpc PublishRecording(PublishRecordingRequest) returns (PublishRecordingResponse) {}
+}
+
+// Stream Management Messages
+message CreateStreamRequest {
+  string title = 1;
+  string description = 2;
+  string synopsis = 3;
+  StreamType stream_type = 4;
+  string stream_url = 5;
+  string thumbnail_url = 6;
+  string trailer_url = 7;
+  int64 duration = 8;
+  ContentRating content_rating = 9;
+  AccessType access_type = 10;
+  repeated string genre = 11;
+  string language = 12;
+  string country = 13;
+  string studio = 14;
+  google.protobuf.Timestamp release_date = 15;
+}
+
+message CreateStreamResponse {
+  string stream_id = 1;
+}
+
+message GetStreamRequest {
+  string stream_id = 1;
+  string user_id = 2; // Optional - to check access
+}
+
+message GetStreamResponse {
+  Stream stream = 1;
+  bool has_access = 2;
+  int64 watch_progress = 3;
+}
+
+message UpdateStreamRequest {
+  string stream_id = 1;
+  string title = 2;
+  string description = 3;
+  string synopsis = 4;
+  string thumbnail_url = 5;
+  string trailer_url = 6;
+  ContentRating content_rating = 7;
+  repeated string genre = 8;
+  repeated string tags = 9;
+}
+
+message UpdateStreamResponse {
+  bool success = 1;
+}
+
+message PublishStreamRequest {
+  string stream_id = 1;
+}
+
+message PublishStreamResponse {
+  bool success = 1;
+  google.protobuf.Timestamp published_at = 2;
+}
+
+message ArchiveStreamRequest {
+  string stream_id = 1;
+}
+
+message ArchiveStreamResponse {
+  bool success = 1;
+}
+
+// Pricing and Access Messages
+message SetStreamPricingRequest {
+  string stream_id = 1;
+  int64 rental_price = 2;
+  int64 rental_duration = 3; // hours
+  int64 purchase_price = 4;
+  int64 ppv_price = 5;
+}
+
+message SetStreamPricingResponse {
+  bool success = 1;
+}
+
+message GrantUserAccessRequest {
+  string stream_id = 1;
+  string user_id = 2;
+  AccessType access_type = 3;
+  int64 duration = 4; // hours
+}
+
+message GrantUserAccessResponse {
+  bool success = 1;
+  google.protobuf.Timestamp expires_at = 2;
+}
+
+message RevokeUserAccessRequest {
+  string stream_id = 1;
+  string user_id = 2;
+}
+
+message RevokeUserAccessResponse {
+  bool success = 1;
+}
+
+// User Interaction Messages
+message UpdateWatchProgressRequest {
+  string stream_id = 1;
+  string user_id = 2;
+  int64 progress = 3; // seconds
+  bool completed = 4;
+}
+
+message UpdateWatchProgressResponse {
+  bool success = 1;
+}
+
+message RateStreamRequest {
+  string stream_id = 1;
+  string user_id = 2;
+  int32 rating = 3; // 1-5
+  bool is_like = 4;
+}
+
+message RateStreamResponse {
+  bool success = 1;
+}
+
+// Discovery Messages
+message GetCatalogRequest {
+  string user_id = 1; // Optional - for personalized catalog
+  int32 page = 2;
+  int32 page_size = 3;
+  CatalogFilters filters = 4;
+}
+
+message GetCatalogResponse {
+  repeated StreamSummary streams = 1;
+  int32 total_count = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+  bool has_more = 5;
+  repeated Category categories = 6;
+  repeated string featured_ids = 7;
+}
+
+message SearchStreamsRequest {
+  string query = 1;
+  StreamFilters filters = 2;
+}
+
+message SearchStreamsResponse {
+  repeated Stream streams = 1;
+  int32 total_count = 2;
+}
+
+message GetUserStreamsRequest {
+  string user_id = 1;
+}
+
+message GetUserStreamsResponse {
+  repeated Stream streams = 1;
+}
+
+message GetContinueWatchingRequest {
+  string user_id = 1;
+}
+
+message GetContinueWatchingResponse {
+  repeated ContinueWatchingItem items = 1;
+}
+
+message ContinueWatchingItem {
+  Stream stream = 1;
+  int64 watch_progress = 2;
+  google.protobuf.Timestamp last_watched_at = 3;
+}
+
+// Series Management Messages
+message CreateSeriesRequest {
+  string title = 1;
+  string description = 2;
+  string thumbnail_url = 3;
+  repeated string genre = 4;
+  string studio = 5;
+}
+
+message CreateSeriesResponse {
+  string series_id = 1;
+}
+
+message GetSeriesRequest {
+  string series_id = 1;
+}
+
+message GetSeriesResponse {
+  Series series = 1;
+}
+
+message AddSeasonRequest {
+  string series_id = 1;
+  int32 season_number = 2;
+  string title = 3;
+  string description = 4;
+  string thumbnail_url = 5;
+}
+
+message AddSeasonResponse {
+  string season_id = 1;
+}
+
+message AddEpisodeRequest {
+  string series_id = 1;
+  int32 season_number = 2;
+  int32 episode_number = 3;
+  string stream_id = 4;
+  string title = 5;
+  int64 duration = 6;
+  google.protobuf.Timestamp air_date = 7;
+}
+
+message AddEpisodeResponse {
+  string episode_id = 1;
+}
+
+// Filters
+message CatalogFilters {
+  int32 page = 1;
+  int32 page_size = 2;
+  StreamType stream_type = 3;
+  string genre = 4;
+  AccessType access_type = 5;
+  string sort_by = 6;
+  string search_query = 7;
+}
+
+message StreamFilters {
+  StreamType stream_type = 1;
+  int64 min_duration = 2;
+  int64 max_duration = 3;
+  repeated ContentRating content_rating = 4;
+  repeated string genre = 5;
+  string language = 6;
+  string country = 7;
+  string studio = 8;
+  AccessType access_type = 9;
+  double min_rating = 10;
+  string released_after = 11;
+  string released_before = 12;
+  string sort_by = 13;
+  string sort_order = 14;
+}
+
+// Live Streaming Messages
+message CreateLiveStreamRequest {
+  string title = 1;
+  string description = 2;
+  string thumbnail_url = 3;
+  string channel_id = 4;
+  string user_id = 5;
+  bool record_enabled = 6;
+  bool low_latency_mode = 7;
+  int32 max_viewers = 8;
+  repeated string allowed_resolutions = 9;
+}
+
+message CreateLiveStreamResponse {
+  string live_stream_id = 1;
+  string stream_key = 2;
+  string rtmp_url = 3;
+  string srt_url = 4;
+  string webrtc_url = 5;
+}
+
+message StartLiveStreamRequest {
+  string live_stream_id = 1;
+  string stream_key = 2;
+}
+
+message StartLiveStreamResponse {
+  bool success = 1;
+  string session_id = 2;
+  string hls_url = 3;
+  string dash_url = 4;
+}
+
+message StopLiveStreamRequest {
+  string live_stream_id = 1;
+  string session_id = 2;
+}
+
+message StopLiveStreamResponse {
+  bool success = 1;
+  int64 duration = 2;
+  int32 peak_viewers = 3;
+  string recording_id = 4;
+}
+
+message GetLiveStreamRequest {
+  string live_stream_id = 1;
+}
+
+message GetLiveStreamResponse {
+  LiveStream live_stream = 1;
+  bool is_live = 2;
+  int32 current_viewers = 3;
+  string hls_url = 4;
+}
+
+message GetActiveLiveStreamsRequest {
+  int32 page = 1;
+  int32 page_size = 2;
+  string category = 3;
+}
+
+message GetActiveLiveStreamsResponse {
+  repeated LiveStream live_streams = 1;
+  int32 total_count = 2;
+}
+
+// Stream Session Messages
+message CreateStreamSessionRequest {
+  string stream_id = 1;
+  string user_id = 2;
+  string stream_type = 3; // "live" or "vod"
+}
+
+message CreateStreamSessionResponse {
+  string session_id = 1;
+  string stream_key = 2;
+  google.protobuf.Timestamp expires_at = 3;
+}
+
+message ValidateStreamKeyRequest {
+  string stream_key = 1;
+}
+
+message ValidateStreamKeyResponse {
+  bool valid = 1;
+  string stream_id = 2;
+  string user_id = 3;
+}
+
+message EndStreamSessionRequest {
+  string session_id = 1;
+}
+
+message EndStreamSessionResponse {
+  bool success = 1;
+  int64 duration = 2;
+}
+
+// Viewer Metrics Messages (HLS streaming is handled via HTTP, not gRPC)
+
+message RecordViewerMetricsRequest {
+  string stream_id = 1;
+  string session_id = 2;
+  string user_id = 3;
+  int64 watch_time = 4;
+  int64 buffer_events = 5;
+  string quality_level = 6;
+  double average_bitrate = 7;
+}
+
+message RecordViewerMetricsResponse {
+  bool success = 1;
+}
+
+// Recording Messages
+message CreateRecordingRequest {
+  string live_stream_id = 1;
+  string session_id = 2;
+  string title = 3;
+  string description = 4;
+}
+
+message CreateRecordingResponse {
+  string recording_id = 1;
+}
+
+message GetRecordingRequest {
+  string recording_id = 1;
+}
+
+message GetRecordingResponse {
+  Recording recording = 1;
+}
+
+message PublishRecordingRequest {
+  string recording_id = 1;
+  string stream_id = 2;
+}
+
+message PublishRecordingResponse {
+  bool success = 1;
+  string stream_id = 2;
+}

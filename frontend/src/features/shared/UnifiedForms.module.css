@@ -1,0 +1,574 @@
+/* ===== UNIFIED FORM SYSTEM - PREMIER LEAGUE DESIGN ===== */
+/* Consolidates all form styles to eliminate duplication */
+
+/* ===== FORM CONTAINER ===== */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.formSection {
+    max-width: 680px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.formHeader {
+    margin-bottom: 24px;
+}
+
+.formTitle {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #37003c;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.025em;
+}
+
+.formSubtitle {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #37003c;
+    margin: 16px 0 8px 0;
+}
+
+.formDescription {
+    color: #6b7280;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* ===== FORM GROUPS ===== */
+.field {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+    transition: all 0.15s ease;
+}
+
+.field:hover {
+    background-color: #fafafa;
+    border-color: #d1d5db;
+}
+
+/* Remove double border on focus */
+.field:focus-within {
+    background-color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.fieldInline {
+    composes: field;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.fieldRow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+/* ===== LABELS ===== */
+.label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #37003c;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    margin-bottom: 6px;
+}
+
+.labelInline {
+    composes: label;
+    margin-bottom: 0;
+    margin-right: 12px;
+}
+
+.required {
+    color: #ef4444;
+    margin-left: 2px;
+    font-weight: 700;
+}
+
+.optional {
+    color: #9ca3af;
+    font-size: 0.625rem;
+    font-weight: 500;
+    margin-left: 8px;
+    text-transform: none;
+}
+
+/* ===== INPUT FIELDS ===== */
+.input,
+.textarea,
+.select {
+    width: 100%;
+    padding: 10px 12px;
+    background: #ffffff;
+    border: 1.5px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    color: #111827;
+    transition: all 0.15s ease;
+    min-height: 40px;
+    font-family: inherit;
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+    outline: none;
+    /* Premier League green focus - clean single border */
+    border-color: #00ff87;
+    border-width: 2px;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+    color: #9ca3af;
+}
+
+.input:disabled,
+.textarea:disabled,
+.select:disabled {
+    background: #f3f4f6;
+    color: #9ca3af;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Input variants */
+.inputSmall {
+    composes: input;
+    padding: 6px 10px;
+    min-height: 32px;
+    font-size: 0.8125rem;
+}
+
+.inputLarge {
+    composes: input;
+    padding: 12px 16px;
+    min-height: 48px;
+    font-size: 1rem;
+}
+
+/* Textarea specific */
+.textarea {
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.5;
+}
+
+.textareaAutosize {
+    composes: textarea;
+    resize: none;
+    overflow: hidden;
+}
+
+/* Select specific */
+.select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+}
+
+/* ===== INPUT GROUPS ===== */
+.inputGroup {
+    display: flex;
+    align-items: stretch;
+}
+
+.inputGroup > .input {
+    border-radius: 0;
+    flex: 1;
+}
+
+.inputGroup > .input:first-child {
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+}
+
+.inputGroup > .input:last-child {
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+.inputAddon {
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    background: #f3f4f6;
+    border: 1.5px solid #d1d5db;
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.inputAddon:first-child {
+    border-right: 0;
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+}
+
+.inputAddon:last-child {
+    border-left: 0;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+/* ===== CHECKBOXES & RADIOS ===== */
+.checkbox,
+.radio {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkboxInput,
+.radioInput {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.checkboxControl,
+.radioControl {
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid #d1d5db;
+    background: #ffffff;
+    margin-right: 8px;
+    transition: all 0.15s ease;
+    position: relative;
+}
+
+.checkboxControl {
+    border-radius: 4px;
+}
+
+.radioControl {
+    border-radius: 50%;
+}
+
+.checkboxInput:checked + .checkboxControl,
+.radioInput:checked + .radioControl {
+    background: #00ff87;
+    border-color: #00ff87;
+}
+
+.checkboxInput:checked + .checkboxControl::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid #37003c;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.radioInput:checked + .radioControl::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    background: #37003c;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.checkboxInput:focus-visible + .checkboxControl,
+.radioInput:focus-visible + .radioControl {
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.15);
+}
+
+.checkboxLabel,
+.radioLabel {
+    font-size: 0.875rem;
+    color: #111827;
+    font-weight: 500;
+}
+
+/* ===== TOGGLE SWITCH ===== */
+.toggle {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.toggleInput {
+    position: absolute;
+    opacity: 0;
+}
+
+.toggleControl {
+    width: 44px;
+    height: 24px;
+    background: #d1d5db;
+    border-radius: 12px;
+    position: relative;
+    transition: all 0.15s ease;
+    margin-right: 8px;
+}
+
+.toggleInput:checked + .toggleControl {
+    background: #00ff87;
+}
+
+.toggleControl::after {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 20px;
+    height: 20px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.15s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.toggleInput:checked + .toggleControl::after {
+    transform: translateX(20px);
+}
+
+.toggleLabel {
+    font-size: 0.875rem;
+    color: #111827;
+    font-weight: 500;
+}
+
+/* ===== VALIDATION STATES ===== */
+.error {
+    border-color: #ef4444 !important;
+}
+
+.error:focus {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+}
+
+.success {
+    border-color: #10b981 !important;
+}
+
+.success:focus {
+    border-color: #10b981 !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15) !important;
+}
+
+.warning {
+    border-color: #f59e0b !important;
+}
+
+.warning:focus {
+    border-color: #f59e0b !important;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15) !important;
+}
+
+/* ===== HELPER TEXT ===== */
+.helperText {
+    font-size: 0.75rem;
+    margin-top: 4px;
+    line-height: 1.4;
+}
+
+.helperText.default {
+    color: #6b7280;
+}
+
+.helperText.error {
+    color: #dc2626;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.helperText.success {
+    color: #059669;
+    font-weight: 600;
+}
+
+.helperText.warning {
+    color: #d97706;
+    font-weight: 600;
+}
+
+.charCount {
+    font-size: 0.6875rem;
+    color: #9ca3af;
+    text-align: right;
+    margin-top: 4px;
+}
+
+.charCount.exceeded {
+    color: #ef4444;
+    font-weight: 600;
+}
+
+/* ===== FORM ACTIONS ===== */
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.actionsEnd {
+    composes: actions;
+    justify-content: flex-end;
+}
+
+.actionsCenter {
+    composes: actions;
+    justify-content: center;
+}
+
+/* ===== DARK MODE ===== */
+@media (prefers-color-scheme: dark) {
+    .field {
+        background: #1f2937;
+        border-color: #374151;
+    }
+    
+    .formTitle,
+    .formSubtitle {
+        color: #f3f4f6;
+    }
+    
+    .formDescription {
+        color: #9ca3af;
+    }
+    
+    .label {
+        color: #00ff87;
+    }
+    
+    .input,
+    .textarea,
+    .select {
+        background: #111827;
+        border-color: #374151;
+        color: #f3f4f6;
+    }
+    
+    .input:focus,
+    .textarea:focus,
+    .select:focus {
+        background: #1f2937;
+        border-color: #00ff87;
+    }
+    
+    .input::placeholder,
+    .textarea::placeholder {
+        color: #6b7280;
+    }
+    
+    .input:disabled,
+    .textarea:disabled,
+    .select:disabled {
+        background: #374151;
+        color: #6b7280;
+    }
+    
+    .checkboxControl,
+    .radioControl {
+        background: #374151;
+        border-color: #4b5563;
+    }
+    
+    .checkboxLabel,
+    .radioLabel,
+    .toggleLabel {
+        color: #e5e7eb;
+    }
+    
+    .toggleControl {
+        background: #4b5563;
+    }
+    
+    .inputAddon {
+        background: #374151;
+        border-color: #4b5563;
+        color: #9ca3af;
+    }
+    
+    .actions {
+        border-top-color: #374151;
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .fieldRow {
+        grid-template-columns: 1fr;
+    }
+    
+    .fieldInline {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .labelInline {
+        margin-bottom: 6px;
+        margin-right: 0;
+    }
+    
+    .actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .actions > * {
+        width: 100%;
+    }
+}
+
+/* ===== ACCESSIBILITY ===== */
+@media (prefers-reduced-motion: reduce) {
+    .field,
+    .input,
+    .textarea,
+    .select,
+    .checkboxControl,
+    .radioControl,
+    .toggleControl,
+    .toggleControl::after {
+        transition: none !important;
+    }
+}
+
+@media (prefers-contrast: high) {
+    .field,
+    .input,
+    .textarea,
+    .select {
+        border-width: 2px;
+    }
+    
+    .input:focus,
+    .textarea:focus,
+    .select:focus {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+}

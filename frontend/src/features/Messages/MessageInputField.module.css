@@ -1,0 +1,187 @@
+/* MessageInputField.module.css - Light Mode Only */
+.messageInput {
+    flex: 1;
+    padding: var(--space-3) var(--space-4);
+    border: var(--space-px) solid var(--border-primary);
+    border-radius: var(--radius-xl);
+    font-size: var(--text-base);
+    font-family: inherit;
+    resize: none;
+    background: var(--surface-secondary);
+    color: var(--text-primary);
+    outline: none;
+    transition: var(--transition-all);
+    min-height: var(--space-9);
+    max-height: calc(var(--space-12) * 3.125);
+    line-height: 1.5;
+    box-shadow: var(--shadow-xs);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-secondary) var(--surface-tertiary);
+}
+
+.messageInput::placeholder {
+    color: var(--text-tertiary);
+}
+
+.messageInput:focus {
+    border-color: var(--primary-color);
+    background: var(--surface-primary);
+    box-shadow: 0 0 0 var(--space-1) var(--primary-color-alpha-10);
+}
+
+.messageInput::-webkit-scrollbar {
+    width: var(--space-1);
+}
+
+.messageInput::-webkit-scrollbar-track {
+    background: var(--surface-tertiary);
+    border-radius: var(--radius-lg);
+}
+
+.messageInput::-webkit-scrollbar-thumb {
+    background-color: var(--border-secondary);
+    border-radius: var(--radius-lg);
+}
+
+.messageInput::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-tertiary);
+}
+
+/* Character count and length limit */
+.messageInputWrapper {
+    position: relative;
+    flex: 1;
+}
+
+.characterCount {
+    position: absolute;
+    right: var(--space-5);
+    bottom: calc(var(--space-4) * -1.125);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.messageInputWrapper:focus-within .characterCount {
+    opacity: 1;
+}
+
+.characterCount.nearLimit {
+    color: var(--color-warning);
+}
+
+.characterCount.atLimit {
+    color: var(--color-error);
+}
+
+/* Mention and tag styling */
+.mention {
+    color: var(--primary-color);
+    background-color: var(--primary-color-alpha-10);
+    padding: 0 var(--space-0);
+    border-radius: var(--radius-base);
+}
+
+.tag {
+    color: var(--color-accent-purple);
+    background-color: var(--color-accent-purple-light);
+    padding: 0 var(--space-0);
+    border-radius: var(--radius-base);
+}
+
+/* Auto-growing behavior */
+.autoGrow {
+    overflow: hidden;
+    transition: height var(--transition-fast);
+}
+
+/* =================================================================
+   DARK THEME SUPPORT
+   ================================================================= */
+
+@media (prefers-color-scheme: dark) {
+    .messageInput {
+        background: var(--surface-tertiary);
+        color: var(--text-primary);
+        border-color: var(--border-tertiary);
+        box-shadow: var(--shadow-sm);
+        scrollbar-color: var(--text-tertiary) var(--surface-tertiary);
+    }
+
+    .messageInput::placeholder {
+        color: var(--text-tertiary);
+    }
+
+    .messageInput:focus {
+        border-color: var(--primary-color);
+        background: var(--surface-secondary);
+        box-shadow: 0 0 0 var(--space-1) var(--primary-color-alpha-10);
+    }
+
+    .messageInput::-webkit-scrollbar-track {
+        background: var(--surface-tertiary);
+    }
+
+    .messageInput::-webkit-scrollbar-thumb {
+        background-color: var(--text-tertiary);
+    }
+
+    .messageInput::-webkit-scrollbar-thumb:hover {
+        background-color: var(--text-secondary);
+    }
+
+    .characterCount {
+        color: var(--text-tertiary);
+    }
+
+    .characterCount.nearLimit {
+        color: var(--color-warning);
+    }
+
+    .characterCount.atLimit {
+        color: var(--color-error);
+    }
+
+    /* Mention and tag styling */
+    .mention {
+        color: var(--primary-color);
+        background-color: var(--primary-color-alpha-10);
+    }
+
+    .tag {
+        color: var(--color-accent-purple);
+        background-color: var(--color-accent-purple-light);
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) and (prefers-color-scheme: dark) {
+    .messageInput {
+        border-width: var(--space-0);
+        border-color: var(--primary-color);
+    }
+
+    .messageInput:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 var(--space-1) var(--primary-color-alpha-20);
+    }
+
+    .mention {
+        border: var(--space-px) solid var(--primary-color);
+    }
+
+    .tag {
+        border: var(--space-px) solid var(--color-accent-purple);
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .messageInput,
+    .characterCount,
+    .autoGrow {
+        transition: none;
+    }
+}

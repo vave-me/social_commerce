@@ -1,0 +1,185 @@
+/* ActivityDebug.module.css - Premier League Design System */
+
+.debugPanel {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(0, 0, 0, 0.9);
+    color: #ffffff;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    max-width: 400px;
+    max-height: 300px;
+    overflow: auto;
+    z-index: 999999;
+    border: 2px solid #374151;
+    backdrop-filter: blur(8px);
+}
+
+.debugHeader {
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #00ff87;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.debugInfo {
+    margin-bottom: 8px;
+    color: #e5e7eb;
+}
+
+.debugLabel {
+    font-weight: bold;
+    color: #00ff87;
+}
+
+.loadingText {
+    color: #fbbf24;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.errorsSection {
+    margin-bottom: 8px;
+}
+
+.errorHeader {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+.errorItem {
+    color: #f87171;
+    font-size: 11px;
+    margin-left: 10px;
+}
+
+.apiTestsSection {
+    margin-bottom: 8px;
+}
+
+.apiTest {
+    margin-left: 10px;
+    font-size: 11px;
+}
+
+.testSuccess {
+    color: #00ff87;
+}
+
+.testFailed {
+    color: #ef4444;
+}
+
+.testDetails {
+    margin-left: 15px;
+    color: #9ca3af;
+    font-size: 10px;
+}
+
+.runButton {
+    background: #00ff87;
+    color: #37003c;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.15s ease;
+}
+
+.runButton:hover:not(:disabled) {
+    background: #00cc6e;
+    transform: translateY(-1px);
+}
+
+.runButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #6b7280;
+}
+
+/* Scrollbar styling */
+.debugPanel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.debugPanel::-webkit-scrollbar-track {
+    background: rgba(55, 0, 60, 0.2);
+}
+
+.debugPanel::-webkit-scrollbar-thumb {
+    background: #00ff87;
+    border-radius: 3px;
+}
+
+.debugPanel::-webkit-scrollbar-thumb:hover {
+    background: #00cc6e;
+}
+
+/* Dark mode support (already dark by default) */
+@media (prefers-color-scheme: light) {
+    .debugPanel {
+        background: rgba(255, 255, 255, 0.95);
+        color: #111827;
+        border-color: #e5e7eb;
+    }
+    
+    .debugHeader {
+        color: #37003c;
+    }
+    
+    .debugInfo {
+        color: #374151;
+    }
+    
+    .debugLabel {
+        color: #37003c;
+    }
+    
+    .loadingText {
+        color: #f59e0b;
+    }
+    
+    .errorHeader {
+        color: #dc2626;
+    }
+    
+    .errorItem {
+        color: #ef4444;
+    }
+    
+    .testSuccess {
+        color: #00cc6e;
+    }
+    
+    .testDetails {
+        color: #6b7280;
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .debugPanel {
+        bottom: 60px;
+        max-width: 350px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 480px) {
+    .debugPanel {
+        left: 5px;
+        right: 5px;
+        max-width: none;
+        bottom: 55px;
+    }
+}

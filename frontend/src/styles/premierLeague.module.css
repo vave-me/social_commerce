@@ -1,0 +1,342 @@
+/* Premier League Color Scheme */
+/* CSS Module cannot use :root selector - use local classes only */
+
+/* Hero Section */
+.heroSection {
+  background: var(--pl-purple);
+  color: var(--pl-white);
+  padding: 80px 0 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.heroSection::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: transparent;
+  opacity: 0.1;
+  animation: pulse 4s ease-in-out infinite;
+}
+
+/* @keyframes pulse removed - using global.css */
+
+.heroTitle {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.heroSubtitle {
+  font-size: 1.25rem;
+  opacity: 0.9;
+  margin-bottom: 2rem;
+}
+
+/* Match Cards */
+.matchCard {
+  background: var(--pl-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--pl-shadow);
+  padding: var(--space-5);
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  cursor: pointer;
+}
+
+.matchCard:hover {
+  box-shadow: var(--pl-shadow-hover);
+  transform: translateY(-1px);
+}
+
+.matchHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.competition {
+  background: var(--pl-purple);
+  color: var(--pl-white);
+  padding: 4px 12px;
+  border-radius: var(--radius-base);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.matchTeams {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.team {
+  flex: 1;
+  text-align: center;
+}
+
+.teamName {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.vs {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--pl-gray-dark);
+}
+
+.matchDate {
+  text-align: center;
+  margin-top: 16px;
+  color: var(--pl-gray-dark);
+  font-size: 0.875rem;
+}
+
+/* Stream Cards */
+.streamCard {
+  background: var(--pl-white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--pl-shadow);
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  cursor: pointer;
+}
+
+.streamCard:hover {
+  box-shadow: var(--pl-shadow-hover);
+  transform: translateY(-1px);
+}
+
+.streamThumbnail {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  overflow: hidden;
+  background: var(--pl-gray);
+}
+
+.streamThumbnail img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.streamBadge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--pl-green);
+  color: var(--pl-black);
+  padding: 4px 8px;
+  border-radius: var(--radius-base);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.streamContent {
+  /* Use class: p-4 */ padding: var(--space-4);
+  font-weight: 600;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.streamMeta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--pl-gray-dark);
+  font-size: 0.875rem;
+}
+
+/* Section Headers */
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.sectionTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--pl-purple);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.viewAllButton {
+  background: none;
+  border: 2px solid var(--pl-purple);
+  color: var(--pl-purple);
+  /* Use class: p-2 */ padding: var(--space-2);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.viewAllButton:hover {
+  background: var(--pl-purple);
+  color: var(--pl-white);
+}
+
+/* Grid Layouts */
+.matchGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.streamGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.mainContent {
+  padding: 40px 0;
+  background: var(--pl-gray-light);
+}
+
+/* News Section */
+.newsSection {
+  background: var(--pl-white);
+  padding: 40px 0;
+}
+
+.newsCard {
+  display: flex;
+  gap: 20px;
+  background: var(--pl-white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--pl-shadow);
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  cursor: pointer;
+}
+
+.newsCard:hover {
+  box-shadow: var(--pl-shadow-hover);
+}
+
+.newsThumbnail {
+  width: 200px;
+  height: 150px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.newsThumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.newsContent {
+  flex: 1;
+  padding: var(--space-5);
+}
+
+.newsTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.newsExcerpt {
+  color: var(--pl-gray-dark);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.newsDate {
+  color: var(--pl-gray-dark);
+  font-size: 0.75rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .heroTitle {
+    font-size: 2rem;
+  }
+
+  
+  .heroSubtitle {
+    font-size: 1rem;
+  }
+  
+  .matchGrid,
+  .streamGrid {
+    grid-template-columns: 1fr;
+  }
+
+  
+  .newsCard {
+    flex-direction: column;
+  }
+
+  
+  .newsThumbnail {
+    width: 100%;
+  }
+
+}
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {.container,
+  .wrapper,
+  .card,
+  .panel {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+  }
+  
+  .input,
+  .textarea,
+  .select {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+  }
+  
+  .btn,
+  .button {
+    background: var(--premier-green);
+    color: var(--gray-950);
+    border-color: var(--premier-green);
+  }
+
+.button:focus-visible {
+  outline: 2px solid var(--premier-purple);
+  outline-offset: 2px;
+}
+  
+  .btn:hover,
+  .button:hover {
+    background: var(--premier-green-hover);
+    border-color: var(--premier-green-hover);
+  }
+}

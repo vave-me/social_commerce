@@ -1,0 +1,216 @@
+/* TopicDropdown.module.css */
+
+/* --- Dropdown / Sheet Common Base --- */
+.dropdownContainer {
+    background: var(--surface-primary);
+    border: none;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Common Content Styling --- */
+.dropdownContent {
+    overflow-y: auto;
+    flex-grow: 1;
+    padding-bottom: var(--ai-space-xs, 4px);
+    overscroll-behavior: contain;
+}
+
+/* --- Desktop Popover Specific --- */
+.dropdownPopover {
+    /* Inherits common styles from .dropdownContainer */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    max-width: 400px;
+    max-height: min(75vh, 400px);
+    border-radius: var(--radius-lg, 12px);
+    z-index: var(--z-dropdown, 105);
+    margin-top: -2px;
+}
+
+.popoverPointer {
+    position: absolute;
+    top: -4px;
+    left: 24px;
+    width: 12px;
+    height: 12px;
+    background: var(--surface-primary);
+    border-left: 1px solid var(--border-primary);
+    border-top: 1px solid var(--border-primary);
+    transform: rotate(45deg);
+    z-index: -1;
+}
+
+/* --- Mobile Sheet Specific --- */
+.backdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--overlay-backdrop);
+    z-index: var(--z-modal-backdrop);
+    animation: fadeIn 0.2s ease-out;
+    touch-action: none;
+    isolation: isolate;
+}
+
+.dropdownSheet {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: auto;
+    width: 100%;
+    max-width: 100%;
+    border-radius: var(--radius-xl, 16px) var(--radius-xl, 16px) 0 0;
+    transform-origin: bottom center;
+    z-index: var(--z-modal);
+    max-height: 85vh;
+    padding-bottom: env(safe-area-inset-bottom, 16px);
+    animation: slideUp 0.25s cubic-bezier(0, 0, 0.2, 1) ease-out;
+    box-shadow: var(--shadow-xl);
+    border: none;
+    isolation: isolate;
+    contain: layout style paint;
+    will-change: transform;
+    margin: 0;
+    inset: auto 0 0 0;
+}
+
+/* Mobile sheet header - consistent with other modals */
+.sheetHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* Use class: p-3 */ padding: var(--space-3);
+    background-color: var(--surface-secondary);
+    flex-shrink: 0;
+    position: relative;
+}
+
+/* Add drag handle like SignOutMenu for better UX */
+.sheetHeader::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32px;
+    height: 4px;
+    background-color: var(--premier-green, #00ff87);
+    border-radius: 2px;
+}
+
+.sheetTitle {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.sheetCloseButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: none;
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.sheetCloseButton:hover {
+    background-color: var(--premier-green, #00ff87);
+    color: var(--premier-purple, #37003c);
+}
+
+.sheetCloseButton:focus {
+    outline: none;
+    border: 2px solid var(--premier-green, #00ff87);
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+/* --- Animations --- */
+/* @keyframes slideUp removed - using global.css */
+
+/* @keyframes fadeIn removed - using global.css */
+
+/* Focus styles for accessibility */
+.sheetCloseButton:focus-visible {
+    outline: none;
+    border: 2px solid var(--premier-green, #00ff87);
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+/* --- Dark Mode Support --- */
+@media (prefers-color-scheme: dark) {
+    .dropdownContainer {
+        background-color: var(--surface-primary);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .dropdownContent {
+        background-color: var(--surface-primary);
+        border-color: var(--border-primary);
+    }
+
+    .dropdownPopover {
+        background-color: var(--surface-primary);
+        border-color: var(--border-primary);
+    }
+
+    .popoverPointer {
+        background: var(--gray-800);
+        border-left-color: var(--gray-700);
+        border-top-color: var(--gray-700);
+    }
+
+    .backdrop {
+        background-color: var(--overlay-backdrop-dark);
+    }
+
+    .dropdownSheet {
+        background-color: var(--surface-primary);
+        box-shadow: var(--shadow-xl);
+    }
+
+    .sheetHeader {
+        background-color: var(--surface-primary);
+        border-bottom-color: var(--border-primary);
+    }
+
+    .sheetHeader::before {
+        background-color: var(--premier-green, #00ff87);
+    }
+
+    .sheetTitle {
+        color: var(--text-primary);
+    }
+
+    .sheetCloseButton {
+        color: var(--text-secondary);
+    }
+
+    .sheetCloseButton:hover {
+        background-color: var(--premier-green, #00ff87);
+        color: var(--premier-purple, #37003c);
+    }
+    
+    .sheetCloseButton:focus {
+        outline: none;
+        border: 2px solid var(--premier-green, #00ff87);
+        box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+    }
+
+}

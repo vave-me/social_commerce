@@ -1,0 +1,6 @@
+version: v1
+managed:
+  enabled: false
+plugins:
+  # For Rust, we'll use tonic-build in build.rs instead
+  # This file is kept for consistency with Go structure

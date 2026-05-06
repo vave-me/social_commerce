@@ -1,0 +1,100 @@
+/* Premium About Page - Professional Design with Theme Support */
+
+.container {
+    --bg-primary: var(--white);
+    --bg-secondary: var(--gray-50);
+    --text-primary: var(--gray-950);
+    --text-secondary: var(--gray-600);
+    --text-muted: var(--gray-500);
+    --border-primary: rgba(0, 0, 0, 0.08);
+    --accent-primary: var(--premier-purple);
+    --accent-secondary: var(--premier-green);
+    --card-bg: var(--white);
+    --card-shadow: var(--shadow-md);
+    --card-shadow-hover: var(--shadow-lg);
+    
+    max-width: calc(var(--space-12) * 29);
+    margin: var(--space-0) auto;
+    padding: var(--space-8) var(--space-4);
+    min-height: calc(100 * 1vh);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+/* Dark Mode */
+
+@media (prefers-color-scheme: dark) {
+    .container {
+        background: var(--surface-primary, var(--gray-950));
+        color: var(--text-primary, var(--gray-50));
+    }
+    
+    .header {
+        background: #1f1f1f;
+        box-shadow: var(--shadow-md);
+        border: var(--space-px) solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .title {
+        color: var(--premier-green);
+        
+    }
+    
+    .subtitle {
+        color: var(--text-secondary, var(--gray-400));
+    }
+    
+    .section {
+        background: var(--surface-secondary, var(--gray-900));
+        border: var(--space-px) solid var(--border-primary, rgba(255, 255, 255, 0.08));
+    }
+    
+    .section:hover {
+        box-shadow: var(--shadow-md);
+        border-color: var(--premier-green);
+    }
+    
+    .iconWrapper {
+        background: var(--premier-green);
+        color: var(--gray-950);
+        box-shadow: var(--shadow-md);
+    }
+    
+    .contact {
+        background: var(--surface-secondary, var(--gray-900));
+        border: var(--space-px) solid var(--border-primary, rgba(255, 255, 255, 0.08));
+    }
+    
+    .contactLink {
+        background: var(--premier-green);
+        color: var(--gray-950);
+    }
+    
+    .contactLink:hover {
+        background: #00e67a;
+        color: var(--gray-950);
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: var(--space-4);
+    }
+
+    .header {
+        padding: var(--space-6);
+        margin-bottom: var(--space-8);
+    }
+
+    .title {
+        font-size: var(--text-2xl);
+    }
+
+    .sections {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: var(--space-6);
+    }
+}

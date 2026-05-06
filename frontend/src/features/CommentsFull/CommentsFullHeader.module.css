@@ -1,0 +1,96 @@
+.header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-2) 0;
+    background-color: var(--surface-primary);
+    border-bottom: 1px solid var(--border-primary);
+}
+
+/* The "X" close button in the top-right corner */
+.closeButton {
+    position: absolute;
+    top: 50%;
+    right: var(--space-3);
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.closeButton:hover {
+    color: var(--primary-color);
+}
+
+.closeButton:focus {
+    outline: var(--space-px) solid var(--color-pl-green);
+    outline-offset: var(--space-0);
+}
+
+.heading {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--primary-color);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1); /* if you want spacing between the image and text */
+}
+
+.heading img {
+    max-height: var(--space-5); /* if you want to constrain the thumbnail size */
+    display: inline-block;
+}
+
+/* ===== DARK THEME SUPPORT ===== */
+@media (prefers-color-scheme: dark) {
+    .header {
+        background-color: var(--color-neutral-800);
+        border-bottom-color: var(--border-secondary);
+    }
+
+    .closeButton {
+        color: var(--text-tertiary);
+    }
+
+    .closeButton:hover {
+        color: var(--primary-color);
+    }
+
+    .closeButton:focus {
+        outline-color: var(--primary-color);
+    }
+
+    .heading {
+        color: var(--primary-color);
+    }
+
+    /* Enhanced Dark Theme Features */
+    .header.sticky {
+        background-color: var(--color-neutral-700);
+        border-bottom: var(--space-0) solid var(--color-neutral-600);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .closeButton.danger {
+        color: var(--color-error);
+    }
+
+    .closeButton.danger:hover {
+        color: var(--color-error-600);
+        background-color: var(--color-error-alpha-10);
+        border-radius: var(--radius-base);
+    }
+
+    .heading.featured {
+        color: var(--color-warning);
+    }
+
+    .heading.premium {
+        color: var(--primary-color);
+    }
+}

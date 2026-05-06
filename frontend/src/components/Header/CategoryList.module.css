@@ -1,0 +1,142 @@
+/* CategoryList.module.css */
+
+.sectionTitle {
+    padding: var(--ai-space-md, 12px) var(--ai-space-lg, 16px) var(--ai-space-xs, 4px);
+    font-size: var(--ai-text-xs, 12px);
+    font-weight: var(--ai-font-weight-bold, 700);
+    text-transform: uppercase;
+    color: #6b7280;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+}
+
+.categoryList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.loadingIndicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-8);
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.errorMessage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-8);
+    color: #dc2626;
+    font-size: 14px;
+}
+
+.emptyState {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-8);
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.subcategoryHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    /* Use class: p-3 */ padding: var(--space-3);
+    background-color: rgba(55, 0, 60, 0.03);
+}
+
+.backButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: none;
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    color: #6b7280;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.backButton:hover {
+    background-color: rgba(0, 255, 135, 0.1);
+    color: #37003c;
+}
+
+.subcategoryTitle {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: #37003c;
+}
+
+.viewAllButton {
+    display: block;
+    width: 100%;
+    padding: var(--ai-space-md, 12px) var(--ai-space-lg, 16px);
+    border: none;
+    background-color: #f3f4f6;
+    color: #6b7280;
+    font-size: var(--ai-text-sm, 14px);
+    font-weight: var(--ai-font-weight-medium, 500);
+    cursor: pointer;
+    transition: var(--ai-transition-colors);
+    border-top: 1px solid #e5e7eb;
+}
+
+.viewAllButton:hover {
+    background-color: rgba(0, 255, 135, 0.1);
+    color: #00ff87;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .sectionTitle {
+        color: #9ca3af;
+    }
+
+    .loadingIndicator,
+    .emptyState {
+        color: #9ca3af;
+    }
+
+    .errorMessage {
+        color: #ef4444;
+    }
+
+    .subcategoryHeader {
+        background-color: #1f2937;
+        border-bottom-color: #374151;
+    }
+
+    .backButton {
+        color: #9ca3af;
+    }
+
+    .backButton:hover {
+        background-color: rgba(0, 255, 135, 0.2);
+        color: #00ff87;
+    }
+
+    .subcategoryTitle {
+        color: #f3f4f6;
+    }
+
+    .viewAllButton {
+        background-color: #374151;
+        color: #d1d5db;
+        border-top-color: #374151;
+    }
+
+    .viewAllButton:hover {
+        background-color: rgba(0, 255, 135, 0.2);
+        color: #00ff87;
+    }
+}

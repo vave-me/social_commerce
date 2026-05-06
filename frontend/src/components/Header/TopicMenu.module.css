@@ -1,0 +1,302 @@
+/*
+  TopicMenu.module.css
+  Styled to match DealSocial design
+*/
+
+.topicMenuContainer {
+    position: relative;
+    z-index: var(--z-dropdown);
+}
+
+/* Menu toggle button */
+.topicButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Dark theme for topic button */
+@media (prefers-color-scheme: dark) {
+    .topicButton {
+        color: var(--gray-400, #9ca3af);
+    }
+}
+
+.topicButton:hover {
+    background-color: var(--premier-green, #00ff87);
+    color: var(--premier-purple, #37003c);
+}
+
+.topicButton:focus {
+    outline: none;
+    border: 2px solid var(--premier-green, #00ff87);
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+/* Dark theme for topic button hover */
+@media (prefers-color-scheme: dark) {
+    .topicButton:hover {
+        background-color: var(--premier-green, #00ff87);
+        color: var(--premier-purple, #37003c);
+    }
+    
+    .topicButton:focus {
+        outline: none;
+        border: 2px solid var(--premier-green, #00ff87);
+        box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+    }
+}
+
+/* Active state */
+.topicButton.active {
+    background-color: var(--premier-green, #00ff87);
+    color: var(--premier-purple, #37003c);
+}
+
+/* Dark theme for topic button active */
+@media (prefers-color-scheme: dark) {
+    .topicButton.active {
+        background-color: var(--premier-green, #00ff87);
+        color: var(--premier-purple, #37003c);
+    }
+}
+
+/* Menu dropdown */
+.menuDropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 220px;
+    background-color: white;
+    border-radius: var(--radius-lg, 12px);
+    box-shadow: var(--shadow-md);
+    z-index: calc(var(--z-dropdown) + 10);
+    overflow: hidden;
+    animation: menuFadeIn 0.2s ease forwards;
+    border: 1px solid var(--neutral-gray-200, #E5E7EB);
+}
+
+/* Dark theme for menu dropdown */
+@media (prefers-color-scheme: dark) {
+    .menuDropdown {
+        background-color: var(--gray-800, #1f2937);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--gray-700, #374151);
+    }
+}
+
+@keyframes menuFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-1px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Menu header */
+.menuHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* Use class: p-3 */ padding: var(--space-3);
+}
+
+/* Dark theme for menu header */
+@media (prefers-color-scheme: dark) {
+    .menuHeader {
+        border-bottom: 1px solid var(--gray-700, #374151);
+    }
+}
+
+.menuTitle {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--neutral-gray-800, #1F2937);
+}
+
+/* Dark theme for menu title */
+@media (prefers-color-scheme: dark) {
+    .menuTitle {
+        color: var(--gray-50, #f9fafb);
+    }
+}
+
+.closeButton {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Dark theme for close button */
+@media (prefers-color-scheme: dark) {
+    .closeButton {
+        color: var(--gray-400, #9ca3af);
+    }
+}
+
+.closeButton:hover {
+    background-color: var(--premier-green, #00ff87);
+    color: var(--premier-purple, #37003c);
+}
+
+.closeButton:focus {
+    outline: none;
+    border: 2px solid var(--premier-green, #00ff87);
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+/* Dark theme for close button hover */
+@media (prefers-color-scheme: dark) {
+    .closeButton:hover {
+        background-color: var(--premier-green, #00ff87);
+        color: var(--premier-purple, #37003c);
+    }
+    
+    .closeButton:focus {
+        outline: none;
+        border: 2px solid var(--premier-green, #00ff87);
+        box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+    }
+}
+
+/* Category list */
+.categoryList {
+    list-style: none;
+    margin: 0;
+    /* Use class: p-2 */ padding: var(--space-2);
+    width: 100%;
+    padding: var(--space-2) var(--space-4);
+    text-align: left;
+    background: none;
+    border: none;
+    color: var(--neutral-gray-800, #1F2937);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Dark theme for category button */
+@media (prefers-color-scheme: dark) {
+    .categoryButton {
+        color: var(--gray-200, #e5e7eb);
+    }
+}
+
+.categoryButton:hover {
+    background-color: rgba(0, 255, 135, 0.1);
+    color: var(--premier-green, #00ff87);
+}
+
+.categoryButton:focus {
+    outline: none;
+    border: 2px solid var(--premier-green, #00ff87);
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+/* Dark theme for category button hover */
+@media (prefers-color-scheme: dark) {
+    .categoryButton:hover {
+        background-color: rgba(0, 255, 135, 0.1);
+        color: var(--premier-green, #00ff87);
+    }
+    
+    .categoryButton:focus {
+        outline: none;
+        border: 2px solid var(--premier-green, #00ff87);
+        box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+    }
+}
+
+/* Mobile overlay */
+.menuOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+    z-index: calc(var(--z-dropdown) + 5);
+    animation: fadeIn 0.2s ease forwards;
+}
+
+/* Dark theme for menu overlay */
+@media (prefers-color-scheme: dark) {
+    .menuOverlay {
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+}
+
+/* @keyframes fadeIn removed - using global.css */
+
+/* Focus styles for accessibility */
+.topicButton:focus-visible,
+.closeButton:focus-visible,
+.categoryButton:focus-visible {
+    outline: none;
+    border: 2px solid var(--premier-green, #00ff87);
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+/* Dark theme for focus styles */
+@media (prefers-color-scheme: dark) {
+    .topicButton:focus-visible,
+    .closeButton:focus-visible,
+    .categoryButton:focus-visible {
+        outline: none;
+        border: 2px solid var(--premier-green, #00ff87);
+        box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+    }
+}
+
+/* Media queries for responsive design */
+@media (max-width: 768px) {
+    .menuDropdown {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-height: 80vh;
+        overflow-y: auto;
+        border-radius: 16px 16px 0 0;
+        animation: slideUp 0.3s ease forwards;
+    }
+
+    /* @keyframes slideUp removed - using global.css */
+
+    .menuHeader {
+        position: sticky;
+        top: 0;
+        background-color: white;
+        z-index: 1;
+    }
+
+    /* Dark theme for mobile menu header */
+    @media (prefers-color-scheme: dark) {
+        .menuHeader {
+            background-color: var(--gray-800, #1f2937);
+        }
+    }
+}

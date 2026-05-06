@@ -1,0 +1,194 @@
+/* ModeSwitcher - Elegant, Professional, Compact Design */
+
+.compactButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: 40px;
+    min-width: 120px;
+    max-width: 160px;
+    padding: 0 20px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--text-secondary);
+    background: var(--surface-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+    
+    /* Subtle shadow for depth */
+    box-shadow: var(--shadow-sm);
+}
+
+/* Hover state - elegant lift effect */
+.compactButton:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Active state - pressed effect */
+.compactButton:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-xs);
+}
+
+/* Focus state for accessibility */
+
+/* Button text styling */
+.buttonText {
+    font-size: 14px;
+    font-weight: 500;
+    color: inherit;
+    transition: color 0.2s ease;
+}
+
+.buttonText:focus-visible {
+  outline: 2px solid var(--premier-purple);
+  outline-offset: 2px;
+}
+
+/* Icon styling - same size for both modes */
+.compactButton svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2;
+    transition: transform 0.2s ease;
+}
+
+/* Subtle icon animation on hover */
+.compactButton:hover svg {
+    transform: scale(1.05);
+}
+
+/* AI Mode specific styling - blue accent */
+.aiMode {
+    color: var(--color-primary-600);
+    background: var(--color-primary-50);
+    border-color: var(--color-primary-100);
+}
+
+.aiMode:hover {
+    background: var(--color-primary-100);
+    border-color: var(--color-primary-200);
+    color: var(--color-primary-700);
+}
+
+/* Classic Mode specific styling - neutral */
+.classicMode {
+    color: var(--text-secondary);
+    background: var(--surface-primary);
+    border-color: var(--border-primary);
+}
+
+.classicMode:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-hover);
+    color: var(--text-primary);
+}
+
+/* Disabled state */
+.compactButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.compactButton:disabled:hover {
+    background: var(--surface-primary);
+    border-color: var(--border-primary);
+    transform: none;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Loading/transitioning state */
+.transitioning {
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .compactButton {
+        height: 36px;
+        min-width: 110px;
+        padding: 0 16px;
+        font-size: 13px;
+    }
+    
+    .compactButton svg {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .buttonText {
+        font-size: 13px;
+    }
+
+.buttonText:focus-visible {
+  outline: 2px solid var(--premier-purple);
+  outline-offset: 2px;
+}
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .compactButton {
+        border-width: 2px;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .compactButton,
+    .compactButton svg {
+        transition: none;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .compactButton {
+        background: var(--surface-primary);
+        border-color: var(--border-primary);
+        color: var(--text-primary);
+    }
+    
+    .compactButton:hover {
+        background: var(--surface-hover);
+        border-color: var(--border-hover);
+        color: var(--text-primary);
+    }
+    
+    .aiMode {
+        background: var(--color-primary-900);
+        border-color: var(--color-primary);
+        color: var(--color-primary-100);
+    }
+    
+    .aiMode:hover {
+        background: var(--color-primary);
+        border-color: var(--color-primary-400);
+        color: var(--color-primary-50);
+    }
+    
+    .classicMode {
+        background: var(--surface-primary);
+        border-color: var(--border-primary);
+        color: var(--text-primary);
+    }
+    
+    .classicMode:hover {
+        background: var(--surface-hover);
+        border-color: var(--border-hover);
+        color: var(--text-primary);
+    }
+}

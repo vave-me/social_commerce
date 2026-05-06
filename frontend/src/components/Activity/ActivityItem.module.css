@@ -1,0 +1,310 @@
+/*
+  ActivityItem.module.css
+  Styles for individual activity items in the activity feed
+*/
+
+.itemContainer {
+    display: flex;
+    align-items: flex-start;
+    background-color: var(--surface, var(--white));
+    border-left: var(--space-1) solid var(--primary-color, var(--premier-green));
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    margin-bottom: var(--space-4);
+    transition: var(--transition-all);
+    box-shadow: var(--shadow-md);
+}
+
+.itemContainer:hover {
+    background-color: var(--surface-hover, #f9fafb);
+    box-shadow: var(--shadow-md);
+}
+
+/* When isRead is true */
+.isRead {
+    background-color: var(--surface-tertiary, #f3f4f6);
+    border-left-color: var(--border, #e5e7eb);
+}
+
+/* Avatar image */
+.avatar {
+    width: calc(var(--space-12) + var(--space-1));
+    height: calc(var(--space-12) + var(--space-1));
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    margin-right: var(--space-4);
+    border: 2px solid var(--primary-color, var(--premier-green));
+    background-color: var(--primary-light, #e0e7ff);
+}
+
+/* Content area with flex column and spacing */
+.content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+/* Header row */
+.header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+}
+
+/* Username styling */
+.userName {
+    font-weight: 600;
+    font-size: var(--text-base);
+    color: var(--text, #374151);
+}
+
+/* message text */
+.message {
+    font-size: var(--text-sm);
+    color: var(--text-secondary, #6b7280);
+}
+
+/* timestamp text */
+.timestamp {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary, #9ca3af);
+    margin-left: auto;
+}
+
+/* item name or target */
+.targetItem {
+    font-size: var(--text-sm);
+    color: var(--text-secondary, #6b7280);
+    margin-left: calc(var(--space-16) + var(--space-1));
+}
+
+/* Reactions and actions row */
+.reactionsAndActions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-left: calc(var(--space-16) + var(--space-1));
+    gap: var(--space-3);
+}
+
+/* Reaction section container */
+.reactionSection {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* Reaction counts container */
+.reactionCounts {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* Single reaction count label */
+.reactionCount {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+    color: var(--text-secondary, #6b7280);
+}
+
+/* Actions row container */
+.actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* Base button for ActionButton and DeleteButton */
+.baseButton {
+    border: none;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition-all);
+}
+
+/* ActionButton */
+.actionButton {
+    background-color: var(--primary-color, var(--premier-green));
+    color: var(--white);
+}
+
+.actionButton:hover {
+    background-color: var(--primary-hover, var(--premier-green));
+    transform: translateY(-1px);
+}
+
+/* DeleteButton */
+.deleteButton {
+    background-color: var(--danger, #ef4444);
+    color: var(--white);
+    padding: var(--space-1);
+    width: var(--space-8);
+    height: var(--space-8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.deleteButton:hover {
+    background-color: var(--danger-hover, #dc2626);
+    transform: translateY(-1px);
+}
+
+/* Focus states for accessibility */
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .itemContainer {
+        /* Use class: p-3 */ padding: var(--space-3);
+        height: var(--space-10);
+        margin-right: var(--space-3);
+    }
+
+    .targetItem,
+    .reactionsAndActions {
+        margin-left: calc(var(--space-12) + var(--space-1));
+    }
+
+    .actions {
+        margin-top: var(--space-2);
+    }
+}
+
+@media (max-width: 480px) {
+    .reactionsAndActions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .timestamp {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .actions {
+        margin-top: var(--space-2);
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .itemContainer,
+    .actionButton:hover,
+    .deleteButton:hover {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* ================================
+   DARK THEME SUPPORT
+================================ */
+
+@media (prefers-color-scheme: dark) {
+    /* ============= ITEM CONTAINER ============= */
+    .itemContainer {
+        background-color: var(--gray-800);
+        border-left-color: var(--primary-color);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--gray-700);
+        border-left: var(--space-1) solid var(--primary-color);
+    }
+
+    .itemContainer:hover {
+        background-color: var(--gray-700);
+        box-shadow: var(--shadow-md);
+    }
+
+    /* ============= READ STATE ============= */
+    .isRead {
+        background-color: var(--gray-900);
+        border-left-color: var(--gray-600);
+        border-color: var(--gray-700);
+    }
+
+    /* ============= AVATAR ============= */
+    .avatar {
+        border-color: var(--primary-color);
+        background-color: var(--gray-700);
+    }
+
+    /* ============= TEXT CONTENT ============= */
+    .userName {
+        color: var(--gray-50);
+    }
+
+    .message {
+        color: var(--gray-300);
+    }
+
+    .timestamp {
+        color: var(--gray-400);
+    }
+
+    .targetItem {
+        color: var(--gray-300);
+    }
+
+    /* ============= REACTIONS ============= */
+    .reactionCount {
+        color: var(--gray-300);
+    }
+
+    /* ============= BUTTONS ============= */
+    .actionButton {
+        background-color: var(--primary-color);
+        color: var(--gray-50);
+    }
+
+    .actionButton:hover {
+        background-color: var(--primary-color-hover);
+        box-shadow: var(--shadow-md);
+    }
+
+    .deleteButton {
+        background-color: var(--danger);
+        color: var(--gray-50);
+    }
+
+    .deleteButton:hover {
+        background-color: var(--danger-hover);
+        box-shadow: var(--shadow-md);
+    }
+
+    /* ============= FOCUS STATES ============= */
+
+    /* ============= MOBILE RESPONSIVE OVERRIDES ============= */
+    @media (max-width: 768px) {
+        .itemContainer {
+            background-color: var(--gray-800);
+            border-color: var(--gray-700);
+        }
+
+        .itemContainer:hover {
+            background-color: var(--gray-700);
+        }
+
+        .isRead {
+            background-color: var(--gray-900);
+            border-color: var(--gray-700);
+        }
+    }
+
+    @media (max-width: 480px) {
+        .itemContainer {
+            background-color: var(--gray-800);
+            border-color: var(--gray-700);
+        }
+    }
+}

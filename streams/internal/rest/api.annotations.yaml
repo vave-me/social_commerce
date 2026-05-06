@@ -1,0 +1,123 @@
+type: google.api.Service
+config_version: 3
+name: streams.googleapis.com
+title: Video Streaming API
+apis:
+  - name: streamspb.StreamsService
+http:
+  rules:
+    # Stream Management
+    - selector: streamspb.StreamsService.CreateStream
+      post: /api/streams/video/create
+      body: "*"
+    
+    - selector: streamspb.StreamsService.GetStream
+      get: /api/streams/video/{stream_id}
+    
+    - selector: streamspb.StreamsService.UpdateStream
+      put: /api/streams/video/{stream_id}/update
+      body: "*"
+    
+    - selector: streamspb.StreamsService.PublishStream
+      post: /api/streams/video/{stream_id}/publish
+    
+    - selector: streamspb.StreamsService.ArchiveStream
+      post: /api/streams/video/{stream_id}/archive
+    
+    # Stream Pricing and Access
+    - selector: streamspb.StreamsService.SetStreamPricing
+      post: /api/streams/video/{stream_id}/pricing/set
+      body: "*"
+    
+    - selector: streamspb.StreamsService.GrantUserAccess
+      post: /api/streams/video/{stream_id}/access/grant
+      body: "*"
+    
+    - selector: streamspb.StreamsService.RevokeUserAccess
+      delete: /api/streams/video/{stream_id}/access/revoke/{user_id}
+    
+    # User Interaction
+    - selector: streamspb.StreamsService.UpdateWatchProgress
+      post: /api/streams/video/{stream_id}/watch/progress
+      body: "*"
+    
+    - selector: streamspb.StreamsService.RateStream
+      post: /api/streams/video/{stream_id}/rate/submit
+      body: "*"
+    
+    # Stream Discovery
+    - selector: streamspb.StreamsService.GetCatalog
+      get: /api/streams/catalog/list
+    
+    - selector: streamspb.StreamsService.SearchStreams
+      get: /api/streams/search/query
+    
+    - selector: streamspb.StreamsService.GetUserStreams
+      get: /api/streams/user/{user_id}/videos/list
+    
+    - selector: streamspb.StreamsService.GetContinueWatching
+      get: /api/streams/user/{user_id}/continue-watching/list
+    
+    # Series Management
+    - selector: streamspb.StreamsService.CreateSeries
+      post: /api/streams/series/create
+      body: "*"
+    
+    - selector: streamspb.StreamsService.GetSeries
+      get: /api/streams/series/{series_id}/details
+    
+    - selector: streamspb.StreamsService.AddSeason
+      post: /api/streams/series/{series_id}/seasons/add
+      body: "*"
+    
+    - selector: streamspb.StreamsService.AddEpisode
+      post: /api/streams/series/{series_id}/seasons/{season_number}/episodes/add
+      body: "*"
+    
+    # Live Streaming
+    - selector: streamspb.StreamsService.CreateLiveStream
+      post: /api/streams/live/create
+      body: "*"
+    
+    - selector: streamspb.StreamsService.StartLiveStream
+      post: /api/streams/live/{live_stream_id}/start
+      body: "*"
+    
+    - selector: streamspb.StreamsService.StopLiveStream
+      post: /api/streams/live/{live_stream_id}/stop
+      body: "*"
+    
+    - selector: streamspb.StreamsService.GetLiveStream
+      get: /api/streams/live/{live_stream_id}/details
+    
+    - selector: streamspb.StreamsService.GetActiveLiveStreams
+      get: /api/streams/live/active/list
+    
+    # Stream Session Management
+    - selector: streamspb.StreamsService.CreateStreamSession
+      post: /api/streams/video/{stream_id}/sessions/create
+      body: "*"
+    
+    - selector: streamspb.StreamsService.ValidateStreamKey
+      post: /api/streams/session/validate-key
+      body: "*"
+    
+    - selector: streamspb.StreamsService.EndStreamSession
+      post: /api/streams/session/{session_id}/end
+    
+    # Viewer Metrics (HLS Streaming is handled via HTTP, not gRPC)
+    - selector: streamspb.StreamsService.RecordViewerMetrics
+      post: /api/streams/video/{stream_id}/metrics/record
+      body: "*"
+    
+    # Recording Management
+    - selector: streamspb.StreamsService.CreateRecording
+      post: /api/streams/recordings/create
+      body: "*"
+    
+    - selector: streamspb.StreamsService.GetRecording
+      get: /api/streams/recordings/{recording_id}/details
+    
+    - selector: streamspb.StreamsService.PublishRecording
+      post: /api/streams/recordings/{recording_id}/publish
+      body: "*"

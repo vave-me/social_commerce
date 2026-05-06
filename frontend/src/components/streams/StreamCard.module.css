@@ -1,0 +1,314 @@
+/* StreamCard.module.css - Premium Modern Stream Card */
+
+/* Card extends global card styles */
+.card {
+    composes: card card-hover card-clickable from global;
+    margin-bottom: var(--space-4);
+}
+
+/* Thumbnail Container */
+.thumbnailContainer {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 aspect ratio */
+    overflow: hidden;
+    background: #000;
+}
+
+.thumbnail {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.thumbnailPlaceholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-neutral-900);
+    color: var(--color-neutral-500);
+}
+
+/* Badges */
+.badges {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    gap: 8px;
+    z-index: var(--z-base);
+}
+
+.liveBadge {
+    background: #ef4444;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: -0.2px;
+}
+
+.liveDot {
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: var(--radius-full);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.premiumBadge {
+    background: var(--color-primary-600);
+    color: var(--color-neutral-0);
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    letter-spacing: -0.2px;
+}
+
+.qualityBadge {
+    background: rgba(15, 20, 25, 0.9);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+}
+
+/* Play Overlay */
+.playOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    cursor: pointer;
+}
+
+.card:hover .playOverlay {
+    opacity: 1;
+}
+
+.playButton {
+    width: 56px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-neutral-900);
+    transition: var(--transition-all);
+    box-shadow: var(--shadow-md);
+}
+
+.playButton:hover {
+    transform: scale(1.1);
+    background: var(--color-neutral-0);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Duration */
+.duration {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 2px 8px;
+    border-radius: var(--radius-base);
+    font-size: 12px;
+    font-weight: 500;
+    z-index: var(--z-base);
+}
+
+/* Content Section */
+.content {
+    padding: var(--space-4);
+    font-weight: var(--font-semibold);
+    color: var(--color-primary-600);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+    margin-bottom: var(--space-2);
+}
+
+.title {
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+    color: var(--color-neutral-900);
+    margin: 0 0 var(--space-2) 0;
+    line-height: var(--leading-snug);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    letter-spacing: var(--tracking-tight);
+}
+
+.description {
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--color-neutral-600);
+    margin: 0 0 var(--space-3) 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Stream Info */
+.streamInfo {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.infoItem {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+    color: var(--color-neutral-600);
+}
+
+.infoItem svg {
+    color: var(--color-primary-600);
+    width: 16px;
+    height: 16px;
+}
+
+/* Watch Button extends global btn-primary */
+.watchButton {
+    composes: btn btn-primary from global;
+    display: block;
+    width: 100%;
+    font-size: var(--text-sm);
+    min-height: 32px;
+}
+
+/* Animation - using global pulse animation */
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .card {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        margin-bottom: 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    
+    .badges {
+        top: 8px;
+        left: 8px;
+    }
+    
+    .liveBadge,
+    .premiumBadge,
+    .qualityBadge {
+        font-size: 10px;
+        padding: 3px 10px;
+    }
+    
+    .playButton {
+        width: 48px;
+        height: 32px;
+    }
+    
+    .content {
+        /* Use class: p-3 */ padding: var(--space-3);
+    }
+    
+    .streamInfo {
+        gap: 12px;
+    }
+    
+    .watchButton {
+        /* Use class: p-2 */ padding: var(--space-2);
+    }
+}
+
+/* Dark Theme Support */
+@media (prefers-color-scheme: dark) {
+    /* Update specific component classes for dark mode */
+    .container {
+        background: var(--surface-primary, var(--gray-950));
+        color: var(--text-primary, var(--gray-50));
+    }
+    
+    .wrapper {
+        background: var(--surface-primary, var(--gray-950));
+        color: var(--text-primary, var(--gray-50));
+    }
+    
+    .content {
+        background: var(--surface-primary, var(--gray-950));
+        color: var(--text-primary, var(--gray-50));
+    }
+    
+    .card {
+        background: var(--surface-secondary, var(--gray-900));
+        border-color: var(--border-primary, rgba(255, 255, 255, 0.08));
+    }
+    
+    .item {
+        background: var(--surface-secondary, var(--gray-900));
+        border-color: var(--border-primary, rgba(255, 255, 255, 0.08));
+    }
+    
+    .header {
+        color: var(--text-primary, var(--gray-50));
+    }
+    
+    .title {
+        color: var(--text-primary, var(--gray-50));
+    }
+    
+    .text {
+        color: var(--text-secondary, var(--gray-400));
+    }
+    
+    .description {
+        color: var(--text-secondary, var(--gray-400));
+    }
+    
+    .button {
+        background: var(--surface-tertiary, var(--gray-800));
+        color: var(--text-primary, var(--gray-50));
+        border-color: var(--border-primary, rgba(255, 255, 255, 0.08));
+    }
+
+.button:focus-visible {
+  outline: 2px solid var(--premier-purple);
+  outline-offset: 2px;
+}
+
+    .input {
+        background: var(--surface-secondary, var(--gray-900));
+        border-color: var(--border-primary, rgba(255, 255, 255, 0.08));
+        color: var(--text-primary, var(--gray-50));
+    }
+
+}

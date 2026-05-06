@@ -1,0 +1,284 @@
+.fixturesWidget {
+  background: white;
+  border-radius: var(--radius-base);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.header {
+  background: var(--gray-100);
+  /* Use class: p-3 */ padding: var(--space-3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--premier-purple);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dateSelector {
+  display: flex;
+  gap: 8px;
+}
+
+.dateSelector button {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  text-transform: uppercase;
+}
+
+.dateSelector button:hover {
+  color: var(--premier-purple);
+}
+
+.dateSelector button.active {
+  color: var(--premier-purple);
+  border-bottom: 2px solid var(--premier-purple);
+}
+
+.fixturesList {
+  padding: 0;
+}
+
+.fixture {
+  border-bottom: 1px solid #f0f0f0;
+  transition: background-color 0.2s ease;
+}
+
+.fixture:hover {
+  background-color: var(--gray-50);
+}
+
+.fixture:last-child {
+  border-bottom: none;
+}
+
+.teams {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Use class: p-3 */ padding: var(--space-3);
+}
+
+.homeTeam,
+.awayTeam {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.homeTeam {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.awayTeam {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.teamName {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
+}
+
+.teamLogo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.time,
+.live,
+.finished {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: var(--radius-base);
+  white-space: nowrap;
+}
+
+.time {
+  color: #666;
+  background: #f0f0f0;
+}
+
+.live {
+  color: white;
+  background: #e90052;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* @keyframes pulse removed - using global.css */
+
+.finished {
+  color: #666;
+  background: #e0e0e0;
+}
+
+.matchInfo {
+  display: flex;
+  justify-content: space-between;
+  /* Use class: p-2 */ padding: var(--space-2);
+  border-top: 1px solid #f0f0f0;
+  font-size: 12px;
+  color: #666;
+}
+
+.date {
+  font-weight: 600;
+}
+
+.competition {
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.noFixtures {
+  padding: 40px 16px;
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+}
+
+.viewAll {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  /* Use class: p-3 */ padding: var(--space-3);
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease;
+}
+
+.viewAll:hover {
+  background: #2d0030;
+}
+
+.viewAll svg {
+  transition: transform 0.2s ease;
+}
+
+.viewAll:hover svg {
+  transform: translateX(1px);
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #f0f0f0;
+  border-top: 3px solid var(--premier-purple);
+  border-radius: var(--radius-full);
+  animation: spin 1s linear infinite;
+}
+
+/* @keyframes spin removed - using global.css */
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .teamName {
+    max-width: 80px;
+    font-size: 12px;
+  }
+  
+  .teamLogo {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .dateSelector {
+    display: none;
+  }
+}
+
+/* Dark Theme Support */
+@media (prefers-color-scheme: dark) {
+    /* Update specific component classes for dark mode */
+    .container {
+        background: var(--surface-primary, var(--gray-950));
+        color: var(--text-primary, var(--gray-50));
+    }
+    
+    .wrapper {
+        background: var(--surface-primary, var(--gray-950));
+        color: var(--text-primary, var(--gray-50));
+    }
+    
+    .content {
+        background: var(--surface-primary, var(--gray-950));
+        color: var(--text-primary, var(--gray-50));
+    }
+    
+    .card {
+        background: var(--surface-secondary, var(--gray-900));
+        border-color: var(--border-primary, rgba(255, 255, 255, 0.08));
+    }
+    
+    .item {
+        background: var(--surface-secondary, var(--gray-900));
+        border-color: var(--border-primary, rgba(255, 255, 255, 0.08));
+    }
+    
+    .header {
+        color: var(--text-primary, var(--gray-50));
+    }
+    
+    .title {
+        color: var(--text-primary, var(--gray-50));
+    }
+    
+    .text {
+        color: var(--text-secondary, var(--gray-400));
+    }
+    
+    .description {
+        color: var(--text-secondary, var(--gray-400));
+    }
+    
+    .button {
+        background: var(--surface-tertiary, var(--gray-800));
+        color: var(--text-primary, var(--gray-50));
+        border-color: var(--border-primary, rgba(255, 255, 255, 0.08));
+    }
+
+.button:focus-visible {
+  outline: 2px solid var(--premier-purple);
+  outline-offset: 2px;
+}
+
+    .input {
+        background: var(--surface-secondary, var(--gray-900));
+        border-color: var(--border-primary, rgba(255, 255, 255, 0.08));
+        color: var(--text-primary, var(--gray-50));
+    }
+
+}

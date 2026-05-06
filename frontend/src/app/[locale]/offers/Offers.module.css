@@ -1,0 +1,55 @@
+/**
+ * CSS Modules for OffersPage
+ */
+
+.container {
+    /* Use class: p-4 */ padding: var(--space-4);
+    margin: 0 auto;
+}
+
+@media (max-width: 480px) {
+    .container {
+        /* Use class: p-3 */ padding: var(--space-3);
+}
+
+.sectionTitle {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+    .sectionTitle {
+        color: var(--gray-50);
+    }
+}
+
+@media (max-width: 480px) {
+    .sectionTitle {
+        font-size: 20px;
+    }
+}
+
+.loadingMessage {
+    text-align: center;
+    font-size: 16px;
+    color: #555;
+}
+
+@media (prefers-color-scheme: dark) {
+    .loadingMessage {
+        color: var(--gray-300);
+    }
+}
+
+.noOffersMessage {
+    text-align: center;
+    font-size: 16px;
+    color: #777;
+}
+
+@media (prefers-color-scheme: dark) {
+    .noOffersMessage {
+        color: var(--gray-400);
+    }
+}

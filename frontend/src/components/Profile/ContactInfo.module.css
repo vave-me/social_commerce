@@ -1,0 +1,265 @@
+/* ContactInfo.module.css */
+/* Modern, professional contact info styling */
+
+.contactContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    /* Use class: p-2 */ padding: var(--space-2);
+    align-items: center;
+    gap: 12px;
+    /* Use class: p-3 */ padding: var(--space-3);
+    border-radius: 12px;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    border: 1px solid #e2e8f0;
+}
+
+@media (prefers-color-scheme: dark) {
+    .contactItem {
+        background-color: var(--gray-700, #374151);
+        border-color: var(--gray-600, #4b5563);
+    }
+}
+
+.contactItem:hover {
+    background-color: #f1f5f9;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+@media (prefers-color-scheme: dark) {
+    .contactItem:hover {
+        background-color: var(--gray-600, #4b5563);
+        box-shadow: var(--shadow-md);
+        border-color: var(--gray-500, #6b7280);
+    }
+}
+
+.iconWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: white;
+    border-radius: var(--radius-full);
+    color: #0ea5e9;
+    font-size: 18px;
+    box-shadow: var(--shadow-md);
+    flex-shrink: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+    .iconWrapper {
+        background-color: var(--gray-800, #1f2937);
+        color: var(--primary-color, #3b82f6);
+        box-shadow: var(--shadow-md);
+    }
+}
+
+.contactLink {
+    color: #334155;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.2s ease;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (prefers-color-scheme: dark) {
+    .contactLink {
+        color: var(--gray-200, #e5e7eb);
+    }
+}
+
+.contactLink:hover {
+    color: #0ea5e9;
+}
+
+@media (prefers-color-scheme: dark) {
+    .contactLink:hover {
+        color: var(--primary-color, #3b82f6);
+    }
+}
+
+/* Contact labels */
+.contactLabel {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 4px;
+    display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+    .contactLabel {
+        color: var(--gray-400, #9ca3af);
+    }
+}
+
+/* Contact actions */
+.contactActions {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.actionButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+@media (prefers-color-scheme: dark) {
+    .actionButton {
+        background-color: var(--gray-800, #1f2937);
+        border-color: var(--gray-600, #4b5563);
+        color: var(--gray-400, #9ca3af);
+    }
+}
+
+.actionButton:hover {
+    color: #0ea5e9;
+    background-color: #e0f2fe;
+    border-color: #bae6fd;
+}
+
+@media (prefers-color-scheme: dark) {
+    .actionButton:hover {
+        color: var(--primary-color, #3b82f6);
+        background-color: var(--gray-700, #374151);
+        border-color: var(--primary-color, #3b82f6);
+    }
+}
+
+.copyButton:hover {
+    color: #8b5cf6;
+    background-color: #f3e8ff;
+    border-color: #d8b4fe;
+}
+
+@media (prefers-color-scheme: dark) {
+    .copyButton:hover {
+        color: var(--purple-400, #a78bfa);
+        background-color: var(--gray-700, #374151);
+        border-color: var(--purple-400, #a78bfa);
+    }
+}
+
+/* Empty state */
+.noContactInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 18px;
+    text-align: center;
+    color: #64748b;
+    background-color: #f8fafc;
+    border-radius: 12px;
+    border: 1px dashed #cbd5e1;
+}
+
+@media (prefers-color-scheme: dark) {
+    .noContactInfo {
+        color: var(--gray-400, #9ca3af);
+        background-color: var(--gray-800, #1f2937);
+        border-color: var(--gray-600, #4b5563);
+    }
+}
+
+.noContactIcon {
+    font-size: 32px;
+    margin-bottom: 12px;
+    color: #94a3b8;
+}
+
+@media (prefers-color-scheme: dark) {
+    .noContactIcon {
+        color: var(--gray-500, #6b7280);
+    }
+}
+
+.noContactText {
+    font-size: 15px;
+    margin-bottom: 16px;
+}
+
+.addContactButton {
+    /* Use class: p-2 */ padding: var(--space-2);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+@media (prefers-color-scheme: dark) {
+    .addContactButton {
+        background-color: var(--primary-color, #3b82f6);
+        color: var(--gray-50, #f9fafb);
+    }
+}
+
+.addContactButton:hover {
+    background-color: #0284c7;
+    transform: translateY(-1px);
+}
+
+@media (prefers-color-scheme: dark) {
+    .addContactButton:hover {
+        background-color: var(--primary-hover, #60a5fa);
+        box-shadow: var(--shadow-md);
+    }
+}
+
+/* Loading state */
+.loading {
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+    color: #64748b;
+}
+
+@media (prefers-color-scheme: dark) {
+    .loading {
+        color: var(--gray-400, #9ca3af);
+    }
+}
+
+/* Responsive styles */
+@media (max-width: 640px) {
+    .contactItem {
+        padding: 10px 12px;
+    }
+
+    .iconWrapper {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .contactLink {
+        font-size: 15px;
+    }
+
+    .actionButton {
+        width: 28px;
+        height: 28px;
+    }
+
+    .noContactInfo {
+        padding: 24px 16px;
+    }
+}

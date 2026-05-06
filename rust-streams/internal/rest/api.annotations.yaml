@@ -1,0 +1,52 @@
+type: google.api.Service
+config_version: 3
+
+http:
+  rules:
+    # Stream management
+    - selector: streams.v1.StreamsService.CreateStream
+      post: /api/live/streams
+      body: "*"
+    
+    - selector: streams.v1.StreamsService.GetStream
+      get: /api/live/streams/{stream_id}
+    
+    - selector: streams.v1.StreamsService.UpdateStream
+      put: /api/live/streams/{stream_id}
+      body: "*"
+    
+    - selector: streams.v1.StreamsService.ArchiveStream
+      post: /api/live/streams/{stream_id}/archive
+    
+    - selector: streams.v1.StreamsService.PublishStream
+      post: /api/live/streams/{stream_id}/publish
+      body: "*"
+    
+    # Live streaming
+    - selector: streams.v1.StreamsService.CreateLiveStream
+      post: /api/live/live-streams
+      body: "*"
+    
+    - selector: streams.v1.StreamsService.StartLiveStream
+      post: /api/live/live-streams/{stream_id}/start
+    
+    - selector: streams.v1.StreamsService.StopLiveStream
+      post: /api/live/live-streams/{stream_id}/stop
+    
+    # User access
+    - selector: streams.v1.StreamsService.GrantUserAccess
+      post: /api/live/streams/{stream_id}/access
+      body: "*"
+    
+    - selector: streams.v1.StreamsService.RevokeUserAccess
+      delete: /api/live/streams/{stream_id}/access/{user_id}
+    
+    # Queries
+    - selector: streams.v1.StreamsService.GetStreams
+      get: /api/live/streams
+    
+    - selector: streams.v1.StreamsService.GetUserStreams
+      get: /api/live/users/{user_id}/streams
+    
+    - selector: streams.v1.StreamsService.SearchStreams
+      get: /api/live/streams/search

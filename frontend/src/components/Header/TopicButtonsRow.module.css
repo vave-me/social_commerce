@@ -1,0 +1,103 @@
+/* TopicButtonsRow.module.css */
+
+/* The scrollable row */
+.scrollRow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-3);
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    min-height: var(--space-8);
+    background: transparent;
+    position: relative;
+}
+
+.scrollRow::-webkit-scrollbar {
+    display: none;
+}
+
+/* Enhanced scrollbar variant - shown when auto-scroll is disabled */
+.scrollRow.showScrollbar {
+    scrollbar-width: thin;
+}
+
+.scrollRow.showScrollbar::-webkit-scrollbar {
+    display: block;
+    height: 6px;
+}
+
+.scrollRow.showScrollbar::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.04);
+    border-radius: var(--radius-sm);
+    margin: 0 var(--space-4);
+}
+
+.scrollRow.showScrollbar::-webkit-scrollbar-thumb {
+    background: rgba(107, 114, 128, 0.4);
+    border-radius: var(--radius-sm);
+    transition: background-color var(--transition-fast) ease;
+}
+
+.scrollRow.showScrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--ai-color-text-secondary, #374151);
+}
+
+/* Auto-scroll animation smoothness enhancement */
+.scrollRow.autoScrolling {
+    scroll-behavior: auto;
+}
+
+/* Scroll indicators for better UX when content overflows */
+.scrollRow::before,
+.scrollRow::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: var(--ai-space-xl, 20px);
+    pointer-events: none;
+    transition: opacity var(--ai-transition-slow, 0.3s) ease;
+    opacity: 0;
+    z-index: 1;
+}
+
+.scrollRow.hasOverflow::before {
+    left: 0;
+    background: var(--ai-color-surface, var(--white));
+    opacity: 1;
+}
+
+.scrollRow.hasOverflow::after {
+    right: 0;
+    background: var(--ai-color-surface, var(--white));
+    opacity: 1;
+}
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .scrollRow {
+    background: rgba(17, 24, 39, 0.02);
+  }
+  
+  .scrollRow.showScrollbar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  
+  .scrollRow.showScrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  
+  .scrollRow.showScrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+  
+  .scrollRow.hasOverflow::before,
+  .scrollRow.hasOverflow::after {
+    background: linear-gradient(90deg, rgba(17, 24, 39, 0.95) 0%, transparent 100%);
+  }
+}

@@ -1,0 +1,422 @@
+/* WishlistButton.module.css - Modern Button Design */
+
+/* ===== WISHLIST BUTTON - MODERN PROFESSIONAL DESIGN ===== */
+
+/* ===== BASE BUTTON ===== */
+.wishlistButton {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* Use class: p-2 */ padding: var(--space-2);
+    border-radius: var(--radius-lg);
+    background: transparent;
+    cursor: pointer;
+    transition: var(--transition-all);
+    color: #6b7280;
+    min-width: var(--space-9);
+    min-height: var(--space-9);
+}
+
+.wishlistButton:hover {
+    background: rgba(220, 38, 38, 0.1);
+    color: #dc2626;
+}
+
+.wishlistButton:active {
+    opacity: 0.9;
+}
+
+.wishlistButton.active {
+    color: #dc2626;
+    background: rgba(220, 38, 38, 0.1);
+}
+
+.wishlistButton.active:hover {
+    background: rgba(220, 38, 38, 0.15);
+}
+
+/* ===== ICON STYLES ===== */
+.icon {
+    width: var(--space-5);
+    height: var(--space-5);
+    transition: var(--transition-all);
+}
+
+.wishlistButton.active .icon {
+    fill: currentColor;
+}
+
+/* ===== LOADING STATE ===== */
+.wishlistButton.loading {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.loadingSpinner {
+    width: var(--space-4);
+    height: var(--space-4);
+    border: var(--space-0) solid #e5e7eb;
+    border-top: var(--space-0) solid #dc2626;
+    border-radius: var(--radius-full);
+    animation: spin var(--transition-slow) linear infinite;
+}
+
+/* @keyframes spin removed - using global.css */
+
+/* ===== COMPACT VARIANT ===== */
+.wishlistButton.compact {
+    padding: var(--space-1);
+    min-width: var(--space-8);
+    min-height: var(--space-8);
+    border-radius: var(--radius-md);
+}
+
+.wishlistButton.compact .icon {
+    width: var(--space-4);
+    height: var(--space-4);
+}
+
+.wishlistButton.compact .loadingSpinner {
+    width: var(--space-3);
+    height: var(--space-3);
+}
+
+/* ===== LARGE VARIANT ===== */
+.wishlistButton.large {
+    /* Use class: p-3 */ padding: var(--space-3);
+    min-height: var(--space-8);
+    border-radius: var(--radius-lg);
+}
+
+.wishlistButton.large .icon {
+    width: var(--space-6);
+    height: var(--space-6);
+}
+
+.wishlistButton.large .loadingSpinner {
+    width: var(--space-5);
+    height: var(--space-5);
+}
+
+/* ===== WITH TEXT VARIANT ===== */
+.wishlistButton.withText {
+    /* Use class: p-2 */ padding: var(--space-2);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-sm);
+    font-weight: 500;
+}
+
+.wishlistButton.withText .icon {
+    width: var(--space-4);
+    height: var(--space-4);
+}
+
+.wishlistButton.withText.compact {
+    padding: var(--space-1) var(--space-2);
+    gap: var(--space-1);
+    font-size: var(--text-xs);
+}
+
+.wishlistButton.withText.large {
+    /* Use class: p-3 */ padding: var(--space-3);
+    font-size: var(--text-sm);
+}
+
+/* ===== OUTLINED VARIANT ===== */
+.wishlistButton.outlined {
+    border: var(--space-px) solid #e5e7eb;
+    background: var(--white);
+}
+
+.wishlistButton.outlined:hover {
+    border-color: #dc2626;
+    background: rgba(220, 38, 38, 0.05);
+}
+
+.wishlistButton.outlined.active {
+    border-color: #dc2626;
+    background: rgba(220, 38, 38, 0.1);
+}
+
+/* ===== FILLED VARIANT ===== */
+.wishlistButton.filled {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.wishlistButton.filled:hover {
+    background: #e5e7eb;
+    color: #1f2937;
+}
+
+.wishlistButton.filled.active {
+    background: #dc2626;
+    color: white;
+}
+
+.wishlistButton.filled.active:hover {
+    background: #b91c1c;
+}
+
+/* ===== ERROR STATE ===== */
+.wishlistButton.error {
+    color: #dc2626;
+    background: rgba(220, 38, 38, 0.1);
+}
+
+.wishlistButton.error:hover {
+    background: rgba(220, 38, 38, 0.15);
+}
+
+/* ===== DISABLED STATE ===== */
+.wishlistButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ===== TOOLTIP ===== */
+.wishlistButton[data-tooltip] {
+    position: relative;
+}
+
+.wishlistButton[data-tooltip]:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + var(--space-2));
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-base);
+    font-size: var(--text-xs);
+    white-space: nowrap;
+    z-index: 1000;
+    animation: tooltipFade var(--transition-fast) ease-out;
+}
+
+/* Animation moved to global.css */
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .wishlistButton {
+        min-width: var(--space-8);
+        min-height: var(--space-8);
+        padding: var(--space-1);
+    }
+
+    .icon {
+        width: var(--space-4);
+        height: var(--space-4);
+    }
+
+    .wishlistButton.withText {
+        padding: var(--space-1) var(--space-2);
+        font-size: var(--text-xs);
+    }
+
+    .wishlistButton.withText .icon {
+        width: calc(var(--space-3) + var(--space-0));
+        height: calc(var(--space-3) + var(--space-0));
+    }
+
+    .wishlistButton.large {
+        min-width: var(--space-10);
+        min-height: var(--space-10);
+        padding: var(--space-2);
+    }
+
+    .wishlistButton.large .icon {
+        width: var(--space-5);
+        height: var(--space-5);
+    }
+}
+
+@media (max-width: 480px) {
+    .wishlistButton {
+        min-width: var(--space-7);
+        min-height: var(--space-7);
+        padding: var(--space-1);
+    }
+
+    .icon {
+        width: var(--space-4);
+        height: var(--space-4);
+    }
+
+    .wishlistButton.withText {
+        padding: var(--space-1) var(--space-2);
+        font-size: var(--text-xs);
+        gap: var(--space-1);
+    }
+
+    .wishlistButton.withText .icon {
+        width: var(--space-3);
+        height: var(--space-3);
+    }
+
+    .wishlistButton.compact {
+        min-width: var(--space-6);
+        min-height: var(--space-6);
+        padding: var(--space-0);
+    }
+
+    .wishlistButton.compact .icon {
+        width: calc(var(--space-3) + var(--space-0));
+        height: calc(var(--space-3) + var(--space-0));
+    }
+}
+
+/* ===== ACCESSIBILITY ===== */
+@media (prefers-reduced-motion: reduce) {
+    .wishlistButton,
+    .icon,
+    .loadingSpinner {
+        transition: none;
+        animation: none;
+    }
+
+    .wishlistButton:hover {
+        transform: none;
+    }
+
+    .wishlistButton:active {
+        transform: none;
+    }
+
+    .wishlistButton.active .icon {
+        transform: none;
+    }
+}
+
+@media (prefers-contrast: high) {
+    .wishlistButton {
+        border: var(--space-px) solid var(--black);
+    }
+
+    .wishlistButton:hover {
+        background: var(--black);
+        color: var(--white);
+    }
+
+    .wishlistButton.active {
+        background: var(--black);
+        color: var(--white);
+    }
+
+    .wishlistButton.outlined {
+        border: calc(var(--space-px) * 2) solid var(--black);
+    }
+
+    .wishlistButton.filled {
+        background: var(--black);
+        color: var(--white);
+    }
+}
+
+/* ===== FOCUS MANAGEMENT ===== */
+.wishlistButton:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* ===== ANIMATION VARIANTS ===== */
+.wishlistButton.bounce:hover {
+    animation: bounce calc(var(--transition-base) * 1.71) ease-in-out;
+}
+
+/* @keyframes bounce removed - using global.css */
+
+.wishlistButton.pulse:hover {
+    animation: pulse calc(var(--transition-base) * 1.71) ease-in-out;
+}
+
+/* @keyframes pulse removed - using global.css */
+
+/* ===== THEME VARIANTS ===== */
+.wishlistButton.primary {
+    color: #2563eb;
+}
+
+.wishlistButton.primary:hover {
+    background: rgba(37, 99, 235, 0.1);
+}
+
+.wishlistButton.primary.active {
+    background: rgba(37, 99, 235, 0.1);
+}
+
+.wishlistButton.secondary {
+    color: #6b7280;
+}
+
+.wishlistButton.secondary:hover {
+    background: rgba(107, 114, 128, 0.1);
+}
+
+.wishlistButton.secondary.active {
+    background: rgba(107, 114, 128, 0.1);
+}
+
+.wishlistButton.success {
+    color: #059669;
+}
+
+.wishlistButton.success:hover {
+    background: rgba(5, 150, 105, 0.1);
+}
+
+.wishlistButton.success.active {
+    background: rgba(5, 150, 105, 0.1);
+}
+
+.wishlistButton.warning {
+    color: #d97706;
+}
+
+.wishlistButton.warning:hover {
+    background: rgba(217, 119, 6, 0.1);
+}
+
+.wishlistButton.warning.active {
+    background: rgba(217, 119, 6, 0.1);
+}
+
+/* ===== DEPRECATED STYLES (for backwards compatibility) ===== */
+.heartButton {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* Use class: p-2 */ padding: var(--space-2);
+    border-radius: var(--radius-lg);
+    background: transparent;
+    cursor: pointer;
+    transition: var(--transition-all);
+    color: #6b7280;
+    min-width: var(--space-9);
+    min-height: var(--space-9);
+}
+
+.heartButton:hover {
+    background: rgba(220, 38, 38, 0.1);
+    color: #dc2626;
+}
+
+.heartButton.active {
+    color: #dc2626;
+    background: rgba(220, 38, 38, 0.1);
+}
+
+.heartIcon {
+    width: var(--space-5);
+    height: var(--space-5);
+    transition: var(--transition-all);
+}
+
+.heartButton.active .heartIcon {
+    fill: currentColor;
+}
+
+/* Dark mode handled by CSS variables */ 

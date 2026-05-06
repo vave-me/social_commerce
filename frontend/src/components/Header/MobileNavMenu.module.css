@@ -1,0 +1,559 @@
+/* MobileNavMenu.module.css */
+/* No changes needed - CSS is well-structured and uses good practices */
+
+/* ----- Overlay ----- */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--overlay-backdrop);
+    z-index: var(--z-overlay); /* Using global z-index scale */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--duration-normal) var(--ease-out),
+    visibility var(--duration-normal) var(--ease-out);
+    /* Backdrop filter removed for performance */
+    will-change: opacity;
+    /* Ensure proper stacking */
+    isolation: isolate;
+}
+
+/* Dark theme for overlay */
+@media (prefers-color-scheme: dark) {
+    .overlay {
+        background: var(--overlay-backdrop-dark);
+    }
+}
+
+.overlayVisible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ----- Menu Wrapper ----- */
+.menuWrapper {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 320px; /* Optimal width for mobile */
+    z-index: calc(var(--z-overlay) + 1); /* Above overlay */
+    pointer-events: none; /* Allow backdrop clicks */
+}
+
+/* ----- Menu Container ----- */
+.menu {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    background: var(--surface-primary);
+    box-shadow: var(--shadow-xl);
+    display: flex;
+    flex-direction: column;
+    pointer-events: auto;
+    /* Optimize for touch scrolling */
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+}
+
+/* Dark theme for menu */
+@media (prefers-color-scheme: dark) {
+    .menu {
+        background: var(--surface-primary);
+        box-shadow: var(--shadow-xl);
+    }
+}
+
+/* ----- Menu Header ----- */
+.menuHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* Use class: p-4 */ padding: var(--space-4);
+    background: var(--surface-primary);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* Dark theme for menu header */
+@media (prefers-color-scheme: dark) {
+    .menuHeader {
+        background: var(--surface-primary);
+        border-bottom: 1px solid var(--border-primary);
+    }
+}
+
+.title {
+    font-size: 18px; /* Consider variable */
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+/* Dark theme for title */
+@media (prefers-color-scheme: dark) {
+    .title {
+        color: var(--text-primary);
+    }
+}
+
+.closeButton {
+    width: 44px; /* Minimum touch target */
+    height: 44px; /* WCAG 2.1 compliance */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-lg);
+    color: var(--text-secondary);
+    transition: background-color 0.2s ease;
+    /* Enhanced touch feedback */
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.closeButton:focus {
+    outline: none;
+    border: 2px solid var(--premier-green, #00ff87);
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+/* Dark theme for close button */
+@media (prefers-color-scheme: dark) {
+    .closeButton {
+        color: var(--text-secondary);
+    }
+}
+
+.closeButton:hover {
+    background: var(--premier-green, #00ff87);
+    color: var(--premier-purple, #37003c);
+}
+
+.closeButton:active {
+    background-color: var(--premier-green-hover, #00cc6e);
+    transform: scale(0.95);
+}
+
+/* Dark theme for close button active */
+@media (prefers-color-scheme: dark) {
+    .closeButton:active {
+        background-color: var(--surface-tertiary);
+    }
+}
+
+/* ----- User Section ----- */
+.userSection {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    /* Use class: p-4 */ padding: var(--space-4);
+    background: var(--surface-secondary);
+}
+
+/* Dark theme for user section */
+@media (prefers-color-scheme: dark) {
+    .userSection {
+        background: var(--surface-secondary);
+        border-bottom: 1px solid var(--border-primary);
+    }
+}
+
+.userAvatar {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    background: var(--surface-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Dark theme for user avatar */
+@media (prefers-color-scheme: dark) {
+    .userAvatar {
+        background: var(--surface-tertiary);
+    }
+}
+
+.userInfo {
+    flex: 1;
+    min-width: 0; /* Allow text truncation */
+}
+
+.userName {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+    /* Handle long names */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Dark theme for user name */
+@media (prefers-color-scheme: dark) {
+    .userName {
+        color: var(--text-primary);
+    }
+}
+
+.userEmail {
+    font-size: 14px;
+    color: var(--text-secondary);
+    /* Handle long emails */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Dark theme for user email */
+@media (prefers-color-scheme: dark) {
+    .userEmail {
+        color: var(--text-secondary);
+    }
+}
+
+/* ----- Navigation Section ----- */
+.navSection {
+    flex: 1; /* Allows this section to grow and scroll */
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto; /* Enable vertical scroll */
+    overscroll-behavior: contain; /* Prevent scroll chaining */
+    padding: var(--space-4) 0; /* Vertical padding */
+    /* Custom scrollbar styling */
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+.navSection::-webkit-scrollbar {
+    width: 4px;
+}
+
+.navSection::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.navSection::-webkit-scrollbar-thumb {
+    background-color: var(--premier-green, #00ff87);
+    border-radius: var(--radius-base);
+}
+
+/* Dark theme for navigation section scrollbar */
+@media (prefers-color-scheme: dark) {
+    .navSection {
+        scrollbar-color: var(--border-secondary) transparent;
+    }
+
+    .navSection::-webkit-scrollbar-thumb {
+        background-color: var(--premier-green, #00ff87);
+    }
+}
+
+.navGroup {
+    margin-bottom: var(--space-5); /* Space between groups */
+    padding: 0 var(--space-4); /* Horizontal padding for group content */
+}
+.navGroup:last-child {
+    margin-bottom: 0; /* No margin on last group */
+}
+
+.navGroupTitle {
+    margin: 0 0 var(--space-3);
+    padding: 0 4px; /* Small horizontal padding */
+    font-size: 12px; /* Consider variable */
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-tertiary);
+}
+
+/* Dark theme for nav group title */
+@media (prefers-color-scheme: dark) {
+    .navGroupTitle {
+        color: var(--text-secondary);
+    }
+}
+
+.navList {
+    list-style: none;
+    margin: 0;
+    /* Use class: p-2 */ padding: var(--space-2);
+    overflow-y: auto;
+    /* Optimize scrolling performance */
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+}
+
+.navItem {
+    display: flex;
+    align-items: center;
+    /* Use class: p-3 */ padding: var(--space-3);
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: var(--radius-lg);
+    margin-bottom: 2px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+}
+
+.navItem:focus {
+    outline: none;
+    border: 2px solid var(--premier-green, #00ff87);
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+/* Dark theme for nav item */
+@media (prefers-color-scheme: dark) {
+    .navItem {
+        color: var(--text-primary);
+    }
+}
+
+.navItem:hover {
+    background: rgba(0, 255, 135, 0.1);
+    color: var(--premier-green, #00ff87);
+}
+
+.navItem:active {
+    background-color: var(--surface-tertiary);
+}
+
+/* Dark theme for nav item active */
+@media (prefers-color-scheme: dark) {
+    .navItem:active {
+        background-color: var(--surface-tertiary);
+    }
+}
+
+.navItem.active {
+    background: var(--premier-green, #00ff87);
+    color: var(--premier-purple, #37003c);
+    font-weight: 600;
+}
+
+/* Dark theme for nav item active state */
+@media (prefers-color-scheme: dark) {
+    .navItem.active {
+        background-color: var(--premier-green, #00ff87);
+        color: var(--premier-purple, #37003c);
+    }
+}
+
+.navItemIcon {
+    width: 24px;
+    height: 24px;
+    margin-right: 12px;
+    flex-shrink: 0;
+    color: inherit;
+}
+
+.navItemLabel {
+    flex: 1;
+    font-weight: 500;
+    color: inherit;
+}
+
+.badge {
+    background-color: var(--color-error);
+    color: var(--color-white);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 10px;
+    min-width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 8px;
+}
+
+/* Dark theme for badge */
+@media (prefers-color-scheme: dark) {
+    .badge {
+        background-color: var(--color-error);
+    }
+}
+
+.actionButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    /* Use class: p-3 */ padding: var(--space-3);
+    background: var(--premier-green, #00ff87);
+    color: var(--premier-purple, #37003c);
+    border: none;
+    border-radius: var(--radius-lg);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    min-height: 44px; /* WCAG 2.1 compliance */
+}
+
+/* Dark theme for action button */
+@media (prefers-color-scheme: dark) {
+    .actionButton {
+        background-color: var(--premier-green, #00ff87);
+        color: var(--premier-purple, #37003c);
+    }
+}
+
+.actionButton:hover {
+    background: var(--premier-green-hover, #00cc6e);
+}
+
+.actionButton:active {
+    transform: translateY(0);
+}
+
+.actionButton:focus {
+    outline: none;
+    border: 2px solid var(--premier-purple, #37003c);
+    box-shadow: 0 0 0 3px rgba(55, 0, 60, 0.1);
+}
+
+.actionButton.danger {
+    background-color: var(--danger, #ef4444);
+}
+
+.actionButton.danger:hover {
+    background: #dc2626;
+}
+
+/* Dark theme for danger button */
+@media (prefers-color-scheme: dark) {
+    .actionButton.danger {
+        background: var(--color-error);
+    }
+
+    .actionButton.danger:hover {
+        background: #b91c1c;
+    }
+}
+
+/* Animation classes for enter/exit */
+.menuEnter {
+    transform: translateX(100%);
+}
+
+.menuEnterActive {
+    transform: translateX(0);
+    transition: transform 300ms ease-out;
+}
+
+.menuExit {
+    transform: translateX(0);
+}
+
+.menuExitActive {
+    transform: translateX(100%);
+    transition: transform 250ms ease-in;
+}
+
+.noAnimation {
+    transition: none ;
+}
+
+/* Staggered animation for nav items */
+.navList > li {
+    animation: navItemFadeIn 0.3s ease forwards;
+    opacity: 0;
+}
+
+.navList > li:nth-child(1) { animation-delay: 0.05s; }
+.navList > li:nth-child(2) { animation-delay: 0.1s; }
+.navList > li:nth-child(3) { animation-delay: 0.15s; }
+.navList > li:nth-child(4) { animation-delay: 0.2s; }
+.navList > li:nth-child(5) { animation-delay: 0.25s; }
+
+/* Fade in animation for nav items */
+@keyframes navItemFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 480px) {
+    .menuWrapper {
+        max-width: 100%;
+    }
+
+    .menu {
+        width: 100%;
+    }
+
+    .menuHeader,
+    .userSection,
+    .navGroup {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    /* Safe area adjustments for devices with notches */
+    .menu {
+        padding-top: env(safe-area-inset-top, 0);
+        padding-bottom: env(safe-area-inset-bottom, 0);
+    }
+
+    .header { padding-left: max(16px, env(safe-area-inset-left)); }
+    .userSection { padding-left: max(16px, env(safe-area-inset-left)); }
+    .navGroup { padding-left: max(16px, env(safe-area-inset-left)); }
+    .accountActions {
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+    }
+}
+
+/* High contrast and forced colors support */
+@media (forced-colors: active) {
+    .menu { border: 2px solid ButtonText; }
+    .closeButton:focus-visible,
+    .navItem:focus-visible,
+    .actionButton:focus-visible {
+        outline: 2px solid ButtonText;
+    }
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .navList > li {
+        animation: none;
+        opacity: 1;
+    }
+
+    .menuEnterActive,
+    .menuExitActive {
+        transition: none;
+    }
+}
+
+/* Landscape orientation adjustments for short screens */
+@media (max-height: 500px) and (orientation: landscape) {
+    .menu {
+        overflow-y: auto;
+    }
+
+    .menuHeader {
+        /* Use class: p-3 */ padding: var(--space-3);
+    }
+}

@@ -1,0 +1,382 @@
+/* FloatingAiButton.module.css - Blue themed, always visible "AI MODE" label */
+
+/* === MAIN FLOATING BUTTON === */
+.floatingButton {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    height: 44px;
+    background: var(--premier-green, #00ff87);
+    border: 1px solid rgba(0, 255, 135, 0.2);
+    border-radius: 22px;
+    box-shadow: 0 2px 8px rgba(0, 255, 135, 0.15),
+                0 1px 2px rgba(0, 255, 135, 0.1);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    z-index: var(--z-sticky); /* Using global z-index scale */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    padding: 0;
+    
+    /* Performance optimizations */
+    will-change: transform;
+    backface-visibility: hidden;
+    isolation: isolate;
+    contain: layout style;
+    
+    /* Default width (round button) */
+    width: 48px;
+    
+    /* Base styles */
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+}
+
+/* === VARIANTS === */
+
+/* Round variant (default) */
+.floatingButton.round {
+    width: 44px;
+    border-radius: 22px;
+    justify-content: center;
+}
+
+/* Pill variant (always expanded with label) */
+.floatingButton.pill {
+    border-radius: 22px;
+    justify-content: flex-start;
+    width: 100px;
+    padding-right: 12px;
+}
+
+/* Minimal variant */
+.floatingButton.minimal {
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+    bottom: 75px;
+}
+
+/* === BUTTON CONTENT === */
+.buttonContent {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.iconContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.labelContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-left: 2px;
+    margin-left: -6px;
+    opacity: 1;
+    transform: translateX(0);
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    white-space: nowrap;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.labelText {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--premier-purple, #37003c);
+    line-height: 1.2;
+    margin: 0;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+}
+
+.labelSubtitle {
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--premier-purple, #37003c);
+    opacity: 0.8;
+    line-height: 1;
+    margin-top: 1px;
+    display: none; /* Hide subtitle since we're only using "AI MODE" */
+}
+
+/* === ICON STYLES === */
+.icon {
+    color: var(--premier-purple, #37003c);
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2;
+    position: relative;
+    width: 20px;
+    height: 20px;
+}
+
+/* === HOVER STATES === */
+.floatingButton:hover {
+    background: var(--premier-green-hover, #00cc6e);
+    box-shadow: 0 4px 12px rgba(0, 255, 135, 0.2),
+                0 2px 4px rgba(0, 255, 135, 0.15);
+    transform: translateY(-1px);
+}
+
+/* No size changes on hover */
+.floatingButton:hover .icon {
+    opacity: 0.9;
+}
+
+/* === ACTIVE STATES === */
+.floatingButton:active {
+    transform: scale(0.95);
+}
+
+/* === FOCUS STATES === */
+.floatingButton:focus-visible {
+    outline: none;
+    border: 2px solid var(--premier-green, #00ff87);
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+/* === DISABLED STATE === */
+.floatingButton.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    background: var(--gray-400);
+}
+
+.floatingButton.disabled .labelContainer {
+    opacity: 0.6;
+}
+
+/* === PULSE ANIMATION === */
+.pulse {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: rgba(0, 255, 135, 0.1);
+    animation: pulse 3s ease-in-out infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* @keyframes pulse removed - using global.css */
+
+.floatingButton.minimal .pulse {
+    animation-duration: 2.5s;
+}
+
+/* === RESPONSIVE DESIGN === */
+@media (min-width: 769px) {
+    .floatingButton {
+        bottom: 100px ;
+        right: 24px ;
+    }
+}
+
+@media (max-width: 768px) {
+    .floatingButton {
+        bottom: 70px; /* Adjusted to not overlap with bottom nav */
+        right: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .floatingButton {
+        bottom: 65px; /* Further adjusted for smaller screens */
+        right: 12px;
+        height: 40px;
+    }
+
+    .floatingButton.round {
+        width: 40px;
+        height: 40px;
+    }
+
+    .floatingButton.pill {
+        width: 90px;
+        padding-right: 10px;
+    }
+
+    .floatingButton.minimal {
+        width: 36px;
+        height: 36px;
+        bottom: 65px;
+    }
+
+    .iconContainer {
+        width: 44px;
+        height: 44px;
+    }
+
+    .floatingButton.minimal .iconContainer {
+        width: 36px;
+        height: 36px;
+    }
+
+    .icon {
+        width: 18px;
+        height: 18px;
+    }
+
+    .labelText {
+        font-size: 11px;
+    }
+
+    .labelContainer {
+        padding-left: 2px;
+        margin-left: -2px;
+    }
+}
+
+@media (max-width: 360px) {
+    .floatingButton {
+        bottom: 65px;
+        right: 12px;
+        height: 36px;
+    }
+
+    .floatingButton.round {
+        width: 36px;
+        height: 36px;
+    }
+
+    .floatingButton.pill {
+        width: 85px;
+        padding-right: 8px;
+    }
+
+    .floatingButton.minimal {
+        width: 32px ;
+        height: 32px ;
+        bottom: 60px ;
+    }
+
+    .iconContainer {
+        width: 40px;
+        height: 40px;
+    }
+
+    .floatingButton.minimal .iconContainer {
+        width: 32px;
+        height: 32px;
+    }
+
+    .icon {
+        width: 16px;
+        height: 16px;
+    }
+
+    .labelText {
+        font-size: 10px;
+    }
+
+    .labelContainer {
+        padding-left: 2px;
+        margin-left: -2px;
+    }
+}
+
+/* === ACCESSIBILITY === */
+@media (prefers-contrast: high) {
+    .floatingButton {
+        background: var(--premier-green, #00ff87);
+        border: 2px solid var(--premier-purple, #37003c);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .labelText,
+    .icon {
+        color: var(--premier-purple, #37003c);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floatingButton,
+    .labelContainer,
+    .icon {
+        transition: none ;
+    }
+
+    .floatingButton:hover {
+        transform: none ;
+    }
+
+    .pulse {
+        animation: none ;
+    }
+}
+
+/* === SAFE AREA SUPPORT === */
+@supports (padding: max(0px)) {
+    .floatingButton {
+        bottom: max(80px, calc(64px + env(safe-area-inset-bottom, 0px))) ;
+        right: max(20px, env(safe-area-inset-right, 20px)) ;
+    }
+    
+    @media (max-width: 480px) {
+        .floatingButton {
+            bottom: max(75px, calc(59px + env(safe-area-inset-bottom, 0px))) ;
+            right: max(16px, env(safe-area-inset-right, 16px)) ;
+        }
+    }
+    
+    @media (max-width: 360px) {
+        .floatingButton {
+            bottom: max(70px, calc(54px + env(safe-area-inset-bottom, 0px))) ;
+            right: max(12px, env(safe-area-inset-right, 12px)) ;
+        }
+    }
+}
+
+/* === ACCESSIBILITY ENHANCEMENTS === */
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    .floatingButton {
+        background: var(--premier-green, #00ff87) ;
+        border: 2px solid var(--premier-purple, #37003c) ;
+        box-shadow: var(--shadow-md);
+    }
+
+    .labelText,
+    .labelSubtitle {
+        color: var(--premier-purple, #37003c);
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .floatingButton,
+    .icon,
+    .labelContainer,
+    .buttonContent {
+        transition: none;
+    }
+
+    .floatingButton:hover {
+        transform: none;
+    }
+    
+    .pulse {
+        animation: none;
+        opacity: 0;
+    }
+}
+
+ 

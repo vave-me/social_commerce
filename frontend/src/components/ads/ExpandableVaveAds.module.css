@@ -1,0 +1,89 @@
+/* Expandable Vave Ads Container Styles */
+.container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+    margin-bottom: var(--space-5);
+}
+
+.compactSection {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.expandButton {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    /* Use class: p-3 */ padding: var(--space-3);
+    border: var(--space-px) solid #e5e7eb;
+    border-radius: var(--radius-lg);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: #4b5563;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    outline: none;
+}
+
+.expandButton:hover {
+    background: #e5e7eb;
+    color: #1f2937;
+    transform: translateY(calc(var(--space-px) * -1));
+    box-shadow: var(--shadow-md);
+}
+
+.expandButton:active {
+    transform: translateY(var(--space-0));
+}
+
+.expandText {
+    font-size: var(--text-sm);
+}
+
+.expandedSection {
+    width: 100%;
+    animation: slideDown var(--transition-base) ease-out;
+    overflow: hidden;
+}
+
+/* @keyframes slideDown removed - using global.css */
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .container {
+        gap: var(--space-3);
+        margin-top: var(--space-4);
+        margin-bottom: var(--space-4);
+    }
+
+    .expandButton {
+        padding: var(--space-2) var(--space-5);
+        font-size: var(--text-sm);
+        width: 100%;
+        max-width: var(--space-80);
+    }
+
+    .expandText {
+        font-size: var(--text-xs);
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .expandButton {
+        background: #1f2937;
+        border-color: #374151;
+        color: #9ca3af;
+    }
+
+    .expandButton:hover {
+        background: #374151;
+        color: #f3f4f6;
+        border-color: #4b5563;
+    }
+}

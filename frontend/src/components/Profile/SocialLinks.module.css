@@ -1,0 +1,63 @@
+.socialContainer {
+    display: flex;
+    gap: 20px;
+}
+
+@media (max-width: 768px) {
+    .socialContainer {
+        gap: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .socialContainer {
+        gap: 16px;
+    }
+}
+
+.socialLink {
+    color: var(--premier-purple);
+    font-size: 26px;
+    transition: color 0.2s ease-in-out;
+}
+
+@media (prefers-color-scheme: dark) {
+    .socialLink {
+        color: var(--gray-400, #9ca3af);
+    }
+}
+
+.socialLink:hover {
+    color: #1aa89e;
+}
+
+@media (prefers-color-scheme: dark) {
+    .socialLink:hover {
+        color: var(--primary-color, #3b82f6);
+    }
+}
+
+.socialLink:focus {
+    outline: none;
+    color: #1aa89e;
+    box-shadow: var(--shadow-md);
+}
+
+@media (prefers-color-scheme: dark) {
+    .socialLink:focus {
+        color: var(--primary-color, #3b82f6);
+        box-shadow: var(--shadow-md);
+    }
+}
+
+@media (max-width: 768px) {
+    .socialLink {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .socialLink {
+        font-size: 22px;
+    }
+}

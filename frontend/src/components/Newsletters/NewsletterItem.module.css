@@ -1,0 +1,436 @@
+/**
+ * Container for each NewsletterItem
+ */
+.itemContainer {
+    display: flex;
+    flex-direction: column;
+    background-color: #f9f9f9;
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    margin-bottom: var(--space-5);
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-all);
+}
+
+/* Dark theme for item container */
+@media (prefers-color-scheme: dark) {
+    .itemContainer {
+        background-color: var(--gray-800, #1f2937);
+        box-shadow: var(--shadow-md);
+    }
+}
+
+.itemContainer:hover {
+    background-color: var(--white);
+    box-shadow: var(--shadow-md);
+}
+
+/* Dark theme for item container hover */
+@media (prefers-color-scheme: dark) {
+    .itemContainer:hover {
+        background-color: var(--gray-700, #374151);
+        box-shadow: var(--shadow-md);
+    }
+}
+
+@media (max-width: 480px) {
+    .itemContainer {
+        padding: var(--space-4);
+        margin-bottom: var(--space-4);
+    }
+}
+
+/**
+ * Content Wrapper
+ */
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+@media (max-width: 480px) {
+    .content {
+        gap: var(--space-2);
+    }
+}
+
+/**
+ * Header containing title and author
+ */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@media (max-width: 600px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-1);
+    }
+}
+
+/**
+ * Title of the newsletter
+ */
+.title {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--premier-purple);
+    margin: 0;
+}
+
+/* Dark theme for title */
+@media (prefers-color-scheme: dark) {
+    .title {
+        color: var(--gray-50, #f9fafb);
+    }
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: var(--text-lg);
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: var(--text-base);
+    }
+}
+
+/**
+ * Author Information
+ */
+.authorInfo {
+    font-size: var(--text-sm);
+    color: #7f8c8d;
+}
+
+/* Dark theme for author info */
+@media (prefers-color-scheme: dark) {
+    .authorInfo {
+        color: var(--gray-300, #d1d5db);
+    }
+}
+
+@media (max-width: 768px) {
+    .authorInfo {
+        font-size: var(--text-sm);
+    }
+}
+
+@media (max-width: 480px) {
+    .authorInfo {
+        font-size: var(--text-xs);
+    }
+}
+
+/**
+ * Description of the newsletter
+ */
+.description {
+    font-size: var(--text-base);
+    color: #34495e;
+    margin: 0;
+}
+
+/* Dark theme for description */
+@media (prefers-color-scheme: dark) {
+    .description {
+        color: var(--gray-200, #e5e7eb);
+    }
+}
+
+@media (max-width: 480px) {
+    .description {
+        font-size: var(--text-sm);
+    }
+}
+
+/**
+ * Meta Information (createdAt, scheduledAt)
+ */
+.metaInfo {
+    display: flex;
+    gap: var(--space-5);
+    font-size: var(--text-sm);
+    color: #95a5a6;
+}
+
+/* Dark theme for meta info */
+@media (prefers-color-scheme: dark) {
+    .metaInfo {
+        color: var(--gray-400, #9ca3af);
+    }
+}
+
+@media (max-width: 768px) {
+    .metaInfo {
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+}
+
+@media (max-width: 480px) {
+    .metaInfo {
+        font-size: var(--text-sm);
+    }
+}
+
+/**
+ * Created At
+ */
+.createdAt {
+    /* Base styles inherited from metaInfo */
+}
+
+/**
+ * Scheduled At or Sent At
+ */
+.scheduledAt {
+    /* Base styles inherited from metaInfo */
+}
+
+/**
+ * Actions Container
+ */
+.actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+}
+
+@media (max-width: 480px) {
+    .actions {
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+}
+
+/**
+ * Generic Action Button
+ */
+.actionButton {
+    background-color: var(--premier-green);
+    color: var(--white);
+    border: none;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    transition: var(--transition-all);
+}
+
+/* Dark theme for action button */
+@media (prefers-color-scheme: dark) {
+    .actionButton {
+        background-color: var(--primary-color, #3b82f6);
+    }
+}
+
+.actionButton:hover {
+    background-color: #1c5980;
+    transform: translateY(calc(var(--space-px) * -1));
+}
+
+/* Dark theme for action button hover */
+@media (prefers-color-scheme: dark) {
+    .actionButton:hover {
+        background-color: var(--primary-color, #2563eb);
+    }
+}
+
+.actionButton:focus {
+    outline: calc(var(--space-px) * 3) solid var(--color-pl-green);
+    outline-offset: var(--space-0);
+}
+
+/* Dark theme for action button focus */
+@media (prefers-color-scheme: dark) {
+    .actionButton:focus {
+        outline: 3px solid var(--color-pl-green);
+    }
+}
+
+.actionButton svg {
+    font-size: var(--text-sm);
+}
+
+@media (max-width: 480px) {
+    .actionButton {
+        padding: var(--space-1) var(--space-3);
+        font-size: var(--text-sm);
+    }
+}
+
+/**
+ * Delete Button (Danger)
+ */
+.deleteButton {
+    background-color: #e74c3c;
+}
+
+/* Dark theme for delete button */
+@media (prefers-color-scheme: dark) {
+    .deleteButton {
+        background-color: var(--danger, #ef4444);
+    }
+}
+
+.deleteButton:hover {
+    background-color: #c0392b;
+}
+
+/* Dark theme for delete button hover */
+@media (prefers-color-scheme: dark) {
+    .deleteButton:hover {
+        background-color: var(--danger, #dc2626);
+    }
+}
+
+/**
+ * Items Section
+ */
+.itemsSection {
+    margin-top: calc(var(--space-3) + var(--space-px) * 3);
+}
+
+@media (max-width: 480px) {
+    .itemsSection {
+        margin-top: var(--space-3);
+    }
+}
+
+/**
+ * Items Title
+ */
+.itemsTitle {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--premier-purple);
+    margin-bottom: var(--space-2);
+}
+
+/* Dark theme for items title */
+@media (prefers-color-scheme: dark) {
+    .itemsTitle {
+        color: var(--gray-50, #f9fafb);
+    }
+}
+
+@media (max-width: 768px) {
+    .itemsTitle {
+        font-size: calc(var(--text-sm) + var(--space-px));
+    }
+}
+
+@media (max-width: 480px) {
+    .itemsTitle {
+        font-size: var(--text-sm);
+        margin-bottom: calc(var(--space-1) + var(--space-0));
+    }
+}
+
+/**
+ * Items List
+ */
+.itemsList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/**
+ * Individual Item
+ */
+.item {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-2) var(--space-3);
+    background-color: #ecf0f1;
+    border-radius: var(--radius-md);
+    margin-bottom: calc(var(--space-1) + var(--space-0));
+}
+
+/* Dark theme for item */
+@media (prefers-color-scheme: dark) {
+    .item {
+        background-color: var(--gray-700, #374151);
+    }
+}
+
+@media (max-width: 768px) {
+    .item {
+        flex-direction: column;
+        gap: var(--space-1);
+    }
+}
+
+@media (max-width: 480px) {
+    .item {
+        padding: var(--space-1) var(--space-3);
+        margin-bottom: calc(var(--space-1) + var(--space-px));
+    }
+}
+
+/**
+ * Item Name
+ */
+.itemName {
+    font-size: var(--text-sm);
+    color: #34495e;
+}
+
+/* Dark theme for item name */
+@media (prefers-color-scheme: dark) {
+    .itemName {
+        color: var(--gray-200, #e5e7eb);
+    }
+}
+
+@media (max-width: 768px) {
+    .itemName {
+        font-size: var(--text-sm);
+    }
+}
+
+@media (max-width: 480px) {
+    .itemName {
+        font-size: var(--text-xs);
+    }
+}
+
+/**
+ * Item Price
+ */
+.itemPrice {
+    font-size: var(--text-sm);
+    color: #7f8c8d;
+}
+
+/* Dark theme for item price */
+@media (prefers-color-scheme: dark) {
+    .itemPrice {
+        color: var(--gray-300, #d1d5db);
+    }
+}
+
+@media (max-width: 768px) {
+    .itemPrice {
+        font-size: var(--text-sm);
+    }
+}
+
+@media (max-width: 480px) {
+    .itemPrice {
+        font-size: var(--text-xs);
+    }
+}

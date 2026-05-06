@@ -1,0 +1,128 @@
+.mediaContainer {
+    position: relative;
+    width: 100%;
+    max-width: calc(var(--space-12) * 8.75);
+    aspect-ratio: 4 / 3; /* ensures 4:3 ratio if the browser supports aspect-ratio */
+    background-color: #fff;
+    box-sizing: border-box;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.styledImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    cursor: pointer;
+}
+
+.thumbWrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.blackThumbWrapper {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+}
+
+.videoThumb {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+}
+
+.videoWrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    border-radius: var(--radius-md);
+}
+
+.videoElement {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+}
+
+/* Overlays for Play / Pause */
+.playOverlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* .pauseOverlay extends .playOverlay logic - you can reuse the same class or separate if desired */
+.pauseOverlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Icons for play/pause */
+.playIcon {
+    color: #fff;
+    width: var(--space-10);
+    height: var(--space-10);
+}
+
+.pauseIcon {
+    color: #fff;
+    width: var(--space-10);
+    height: var(--space-10);
+}
+
+/* Removed dark theme - using CSS variables */
+
+
+
+
+
+
+
+
+
+/* === HIGH CONTRAST MODE === */
+@media (prefers-contrast: high) {
+    .mediaContainer {
+        border: var(--space-0) solid currentColor;
+    }
+
+    .thumbWrapper,
+    .blackThumbWrapper,
+    .videoWrapper {
+        border: var(--space-0) solid currentColor;
+    }
+}
+
+/* === REDUCED MOTION === */
+@media (prefers-reduced-motion: reduce) {
+    .styledImage:hover,
+    .videoThumb:hover,
+    .videoElement:hover {
+        transition: none;
+    }
+
+    .playIcon:hover,
+    .pauseIcon:hover {
+        transform: none;
+    }
+}

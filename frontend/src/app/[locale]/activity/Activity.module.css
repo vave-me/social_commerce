@@ -1,0 +1,259 @@
+/*
+  Activity.module.css
+  Main container styles for the activity feed component
+*/
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: var(--space-10) auto var(--space-20);
+    background: var(--surface-primary);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--border-color);
+    animation: fadeInUp var(--transition-slow) ease-out;
+}
+
+/* Decorative top border */
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--premier-purple) 0%, var(--premier-green) 100%);
+    z-index: 1;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    padding: var(--space-6) var(--space-6) var(--space-5);
+    background: var(--premier-purple);
+    color: var(--white);
+    position: relative;
+}
+
+.iconWrapper {
+    font-size: 24px;
+    margin-right: var(--space-4);
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-lg);
+    /* Use class: p-2 */ padding: var(--space-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.title {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.02em;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    padding: var(--space-3) var(--space-4);
+    background: var(--surface-secondary);
+    border-bottom: 1px solid var(--border-color);
+    gap: var(--space-3);
+    min-height: 56px;
+}
+
+.bulkActionButton {
+    background: #00ff87;
+    color: #37003c;
+    border: none;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-all);
+    margin-left: auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.bulkActionButton::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+}
+
+.bulkActionButton:hover {
+    background: #00cc6e;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.bulkActionButton:hover::after {
+    transform: translateX(0);
+}
+
+.loadingMessage, .emptyMessage {
+    padding: var(--space-8) var(--space-6);
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: var(--text-base);
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loadingMessage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.spinner {
+    animation: spin 1s linear infinite;
+    color: #37003c;
+    font-size: 28px;
+    filter: drop-shadow(0 2px 4px rgba(55, 0, 60, 0.2));
+}
+
+/* @keyframes fadeIn removed - using global.css */
+
+/* @keyframes spin removed - using global.css */
+
+/* Focus states for accessibility */
+.bulkActionButton:focus {
+    outline: none;
+    border: 2px solid #00ff87;
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+.controls button:focus,
+.controls select:focus,
+.controls input:focus {
+    outline: none;
+    border-color: #00ff87;
+    border-width: 2px;
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .container {
+        margin: 30px 20px 60px;
+    }
+
+    .header {
+        padding: var(--space-4) var(--space-5) var(--space-4);
+    }
+
+    .iconWrapper {
+        font-size: 20px;
+    }
+
+    .title {
+        font-size: 22px;
+    }
+
+    .controls {
+        padding: var(--space-3) var(--space-3);
+        align-items: flex-start;
+    }
+
+    .bulkActionButton {
+        margin-left: 0;
+        align-self: stretch;
+        margin-top: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        margin: 20px 10px 40px;
+        border-radius: var(--radius-lg);
+    }
+
+    .header {
+        padding: var(--space-4);
+    }
+
+    .iconWrapper {
+        font-size: 18px;
+        margin-right: 10px;
+    }
+
+    .title {
+        font-size: 20px;
+    }
+
+    .loadingMessage, .emptyMessage {
+        padding: var(--space-6) var(--space-4);
+        font-size: var(--text-sm);
+    }
+}
+
+/* Dark Theme Support */
+@media (prefers-color-scheme: dark) {
+    .container {
+        background-color: var(--gray-900);
+        border: 1px solid var(--gray-700);
+    }
+
+    .header {
+        background-color: var(--primary-color);
+    }
+
+    .title {
+        color: var(--white);
+    }
+
+    .controls {
+        background-color: var(--gray-800);
+        border-bottom: 1px solid var(--gray-700);
+    }
+
+    .bulkActionButton {
+        background-color: var(--primary-color);
+        color: var(--white);
+    }
+
+    .bulkActionButton:hover {
+        background-color: var(--primary-color-hover);
+    }
+
+    .loadingMessage, .emptyMessage {
+        color: var(--gray-300);
+    }
+
+    .spinner {
+        color: var(--primary-color);
+    }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .container {
+        animation: none;
+    }
+    
+    .spinner {
+        animation: spin 2s linear infinite;
+    }
+
+    .bulkActionButton:hover {
+        transform: none;
+    }
+}

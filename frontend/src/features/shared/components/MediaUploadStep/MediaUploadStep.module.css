@@ -1,0 +1,494 @@
+/* MediaUploadStep.module.css */
+
+/* Form container */
+.formContainer {
+    max-width: calc(var(--space-12) * 15);
+    margin: 0 auto;
+}
+
+.formTitle {
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 var(--space-2) 0;
+}
+
+.formDescription {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-8);
+    line-height: 1.6;
+}
+
+/* Tab container */
+.tabContainer {
+    display: flex;
+    border-bottom: 1px solid var(--border-primary);
+    margin-bottom: var(--space-6);
+}
+
+.tabButton {
+    padding: var(--space-3) var(--space-5);
+    border: none;
+    background: none;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+.tabButton:hover {
+    color: var(--primary-color);
+}
+
+.activeTab {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.activeTab::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: var(--space-0);
+    background-color: var(--primary-color);
+}
+
+/* Media content */
+.mediaContent {
+    margin-bottom: var(--space-8);
+    min-height: var(--space-10);
+}
+
+.loadingContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(var(--space-12) * 4.17);
+    background-color: var(--surface-secondary);
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--border-secondary);
+}
+
+.loadingText {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+}
+
+/* Media help text */
+.mediaHelpText {
+    margin-top: var(--space-6);
+    padding: var(--space-4);
+    background-color: var(--surface-tertiary);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    border-left: var(--space-1) solid var(--primary-color);
+}
+
+.mediaHelpText p {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+}
+
+.mediaHelpText strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Image upload area */
+.imageUploadArea {
+    border: var(--space-0) dashed var(--border-secondary);
+    border-radius: var(--radius-md);
+    padding: var(--space-8);
+    text-align: center;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    background-color: var(--surface-secondary);
+    cursor: pointer;
+}
+
+.imageUploadArea:hover {
+    border-color: var(--premier-green);
+    background-color: var(--surface-secondary);
+}
+
+.imageUploadArea.dragActive {
+    border-color: var(--premier-green);
+    background-color: var(--surface-info-lightest);
+}
+
+/* Thumbnail section */
+.thumbnailSection {
+    margin-top: var(--space-8);
+}
+
+.sectionTitle {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-3);
+}
+
+/* Image grid */
+.imageGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-12) * 2.5), 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+}
+
+.imagePreview {
+    aspect-ratio: 1;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.imagePreview:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-sm);
+}
+
+.previewImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.removeButton {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    background-color: var(--color-error);
+    color: var(--text-inverse);
+    border: none;
+    border-radius: var(--radius-full); /* Optimized from 9999px for performance */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    font-size: 0.75rem;
+}
+
+.imagePreview:hover .removeButton {
+    opacity: 1;
+}
+
+/* Video upload area */
+.videoUploadArea {
+    border: var(--space-0) dashed var(--border-secondary);
+    border-radius: var(--radius-md);
+    padding: var(--space-8);
+    text-align: center;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    background-color: var(--surface-secondary);
+}
+
+.videoUploadArea:hover {
+    border-color: var(--premier-green);
+    background-color: var(--surface-secondary);
+}
+
+.videoPreviewContainer {
+    margin-top: var(--space-6);
+}
+
+.videoWrapper {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.videoPreview {
+    width: 100%;
+    display: block;
+}
+
+/* Upload progress */
+.uploadProgress {
+    margin-top: var(--space-4);
+    padding: var(--space-4);
+    background-color: var(--surface-info-lightest);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-info-light);
+}
+
+.progressBar {
+    width: 100%;
+    height: 0.5rem;
+    background-color: var(--surface-tertiary);
+    border-radius: 0.25rem;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progressFill {
+    height: 100%;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.progressText {
+    font-size: var(--text-sm);
+    color: var(--color-primary-700);
+    text-align: center;
+}
+
+/* Error states */
+.uploadError {
+    margin-top: var(--space-4);
+    padding: 0.75rem;
+    background-color: var(--surface-error-light);
+    border: 1px solid var(--border-error-light);
+    border-radius: var(--radius-md);
+    color: var(--color-error-700);
+    font-size: var(--text-sm);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .formContainer {
+        margin: 0;
+        padding: 0 1rem;
+    }
+
+    
+    .formTitle {
+        font-size: 1.25rem;
+    }
+    
+    .imageGrid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 0.75rem;
+    }
+
+    
+    .tabContainer {
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    
+    .tabContainer::-webkit-scrollbar {
+        display: none;
+    }
+
+    
+    .tabButton {
+        flex-shrink: 0;
+        padding: 0.75rem 1rem;
+    }
+
+    
+    .imageUploadArea,
+    .videoUploadArea {
+        padding: 1.5rem 1rem;
+    }
+
+    
+    .mediaHelpText {
+        padding: 0.75rem;
+        font-size: 0.8125rem;
+    }
+
+}
+
+@media (max-width: 480px) {
+    .imageGrid {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+        gap: var(--space-2);
+    }
+
+    
+    .tabButton {
+        font-size: var(--text-sm);
+        padding: 0.75rem 0.875rem;
+    }
+
+}
+
+/* =================================================================
+   DARK THEME SUPPORT
+   ================================================================= */
+
+@media (prefers-color-scheme: dark) {
+    .formTitle {
+        color: var(--text-primary);
+    }
+
+    .formDescription {
+        color: var(--text-secondary);
+    }
+
+    .tabContainer {
+        border-bottom-color: var(--border-secondary);
+    }
+
+    .tabButton {
+        color: var(--text-secondary);
+    }
+
+    .tabButton:hover {
+        color: var(--primary-color);
+    }
+
+    .activeTab {
+        color: var(--primary-color);
+    }
+
+    .activeTab::after {
+        background-color: var(--primary-color);
+    }
+
+    .loadingContainer {
+        background-color: var(--surface-secondary);
+        border-color: var(--border-secondary);
+    }
+
+    .loadingText {
+        color: var(--text-secondary);
+    }
+
+    .mediaHelpText {
+        background-color: var(--surface-secondary);
+        color: var(--text-secondary);
+        border-left-color: var(--primary-color);
+    }
+
+    .mediaHelpText strong {
+        color: var(--text-primary);
+    }
+
+    .imageUploadArea {
+        background-color: var(--surface-secondary);
+        border-color: var(--border-secondary);
+    }
+
+    .imageUploadArea:hover {
+        border-color: #60a5fa;
+        background-color: var(--surface-tertiary);
+    }
+
+    .imageUploadArea.dragActive {
+        border-color: #60a5fa;
+        background-color: var(--primary-color-alpha-10);
+    }
+
+    .sectionTitle {
+        color: var(--text-primary);
+    }
+
+    .imagePreview:hover {
+        box-shadow: var(--shadow-md);
+    }
+
+    .removeButton {
+        background-color: var(--color-error);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .videoUploadArea {
+        background-color: var(--surface-secondary);
+        border-color: var(--border-secondary);
+    }
+
+    .videoUploadArea:hover {
+        border-color: #60a5fa;
+        background-color: var(--surface-tertiary);
+    }
+
+    .uploadProgress {
+        background-color: var(--primary-color-alpha-10);
+        border-color: var(--primary-color-alpha-30);
+    }
+
+    .progressBar {
+        background-color: var(--surface-tertiary);
+    }
+
+    .progressFill {
+        background-color: var(--primary-color);
+    }
+
+    .progressText {
+        color: var(--primary-color);
+    }
+
+    .uploadError {
+        background-color: var(--surface-error-alpha-10);
+        border-color: var(--border-error-alpha-30);
+        color: var(--color-error);
+    }
+
+}
+
+/* =================================================================
+   HIGH CONTRAST MODE SUPPORT
+   ================================================================= */
+
+@media (prefers-contrast: high) {
+    .imageUploadArea,
+    .videoUploadArea {
+        border-width: 3px;
+    }
+
+    .tabButton {
+        border: 2px solid transparent;
+    }
+
+    .activeTab {
+        border-color: var(--primary-color);
+    }
+
+    .removeButton {
+        border: 2px solid var(--color-white);
+    }
+
+    .uploadProgress {
+        border-width: 2px;
+    }
+
+    .uploadError {
+        border-width: 2px;
+    }
+
+}
+
+/* =================================================================
+   REDUCED MOTION SUPPORT
+   ================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .tabButton,
+    .imageUploadArea,
+    .videoUploadArea,
+    .imagePreview,
+    .removeButton {
+        transition: none;
+    }
+
+    .imagePreview:hover {
+        transform: none;
+    }
+
+    .progressFill {
+        transition: none;
+    }
+} 

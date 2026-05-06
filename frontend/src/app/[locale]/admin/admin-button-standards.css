@@ -1,0 +1,555 @@
+/* ===============================================================================
+   ADMIN BUTTON STANDARDS - REFERENCE TEMPLATE
+   Copy these button styles to your component's CSS module for consistency
+   =============================================================================== */
+
+/* ===== PRIMARY BUTTON - Main CTA (WCAG 2.1 Compliant) ===== */
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--admin-spacing-sm);
+  min-height: 2.75rem; /* Updated from 2.5rem for 44px minimum touch target */
+  padding: 0.625rem var(--admin-spacing-lg); /* Ensure 44px height */
+  background: var(--admin-primary);
+  color: var(--admin-text-inverse);
+  border: 1px solid var(--admin-primary);
+  border-radius: var(--admin-radius-md);
+  font-size: var(--admin-font-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+  white-space: nowrap;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.primaryButton:hover {
+  background: var(--admin-primary-hover);
+  border-color: var(--admin-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--admin-shadow-md);
+}
+
+.primaryButton:active {
+  background: var(--admin-primary-active);
+  transform: translateY(0);
+}
+
+.primaryButton:focus-visible {
+  outline: 3px solid var(--admin-primary);
+  outline-offset: 3px;
+  z-index: 1;
+}
+
+.primaryButton:disabled {
+  opacity: 0.6; /* Increased for better visibility */
+  cursor: not-allowed;
+  transform: none;
+  filter: grayscale(0.3);
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 255, 255, 0.1) 2px,
+    rgba(255, 255, 255, 0.1) 4px
+  );
+}
+
+/* ===== SECONDARY BUTTON (WCAG 2.1 Compliant) ===== */
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--admin-spacing-sm);
+  min-height: 2.75rem; /* Updated for 44px minimum touch target */
+  padding: 0.625rem var(--admin-spacing-lg);
+  background: var(--admin-bg-primary);
+  color: var(--admin-text-primary);
+  border: 1px solid var(--admin-border-primary);
+  border-radius: var(--admin-radius-md);
+  font-size: var(--admin-font-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.secondaryButton:hover {
+  background: var(--admin-bg-tertiary);
+  border-color: var(--admin-border-secondary);
+  transform: translateY(-1px);
+  box-shadow: var(--admin-shadow-sm);
+}
+
+.secondaryButton:active {
+  transform: translateY(0);
+}
+
+.secondaryButton:focus-visible {
+  outline: 3px solid var(--admin-primary);
+  outline-offset: 3px;
+  z-index: 1;
+}
+
+.secondaryButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  filter: grayscale(0.3);
+}
+
+/* ===== ACTION BUTTON - Table/List Actions (WCAG 2.1 Compliant) ===== */
+.actionButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--admin-spacing-xs);
+  min-height: 2.75rem; /* Updated from 2rem for accessibility */
+  padding: 0.625rem var(--admin-spacing-md);
+  background: transparent;
+  color: var(--admin-text-secondary);
+  border: 1px solid var(--admin-border-primary);
+  border-radius: var(--admin-radius-sm);
+  font-size: var(--admin-font-xs);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+  white-space: nowrap;
+}
+
+.actionButton:hover {
+  background: var(--admin-bg-tertiary);
+  color: var(--admin-text-primary);
+  border-color: var(--admin-border-secondary);
+}
+
+.actionButton:focus-visible {
+  outline: 3px solid var(--admin-primary);
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+/* ===== ICON BUTTON - Icon Only (WCAG 2.1 Compliant) ===== */
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem; /* Updated from 2.5rem for 44px minimum */
+  height: 2.75rem; /* Updated from 2.5rem for 44px minimum */
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  background: transparent;
+  color: var(--admin-text-secondary);
+  border: 1px solid transparent;
+  border-radius: var(--admin-radius-md);
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+}
+
+.iconButton:hover {
+  background: var(--admin-bg-tertiary);
+  color: var(--admin-text-primary);
+  border-color: var(--admin-border-primary);
+}
+
+.iconButton:active {
+  background: var(--admin-bg-secondary);
+}
+
+.iconButton:focus-visible {
+  outline: 3px solid var(--admin-primary);
+  outline-offset: 3px;
+  z-index: 1;
+}
+
+/* ===== DELETE BUTTON - Destructive Actions (WCAG 2.1 Compliant) ===== */
+.deleteButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--admin-spacing-sm);
+  min-height: 2.75rem; /* Updated for accessibility */
+  padding: 0.625rem var(--admin-spacing-lg);
+  background: var(--admin-danger);
+  color: var(--admin-text-inverse);
+  border: 1px solid var(--admin-danger);
+  border-radius: var(--admin-radius-md);
+  font-size: var(--admin-font-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+  white-space: nowrap;
+}
+
+.deleteButton:hover {
+  background: var(--admin-danger-hover);
+  border-color: var(--admin-danger-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--admin-shadow-md);
+}
+
+.deleteButton:active {
+  transform: translateY(0);
+}
+
+.deleteButton:focus-visible {
+  outline: 3px solid var(--admin-danger);
+  outline-offset: 3px;
+  z-index: 1;
+}
+
+/* ===== SAVE BUTTON - Save Actions (WCAG 2.1 Compliant) ===== */
+.saveButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--admin-spacing-sm);
+  min-height: 2.75rem; /* Updated for accessibility */
+  padding: 0.625rem var(--admin-spacing-lg);
+  background: var(--admin-success);
+  color: var(--admin-text-inverse);
+  border: 1px solid var(--admin-success);
+  border-radius: var(--admin-radius-md);
+  font-size: var(--admin-font-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+  white-space: nowrap;
+}
+
+.saveButton:hover {
+  background: var(--admin-success-hover);
+  border-color: var(--admin-success-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--admin-shadow-md);
+}
+
+.saveButton:focus-visible {
+  outline: 3px solid var(--admin-success);
+  outline-offset: 3px;
+  z-index: 1;
+}
+
+/* ===== CANCEL BUTTON ===== */
+.cancelButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--admin-spacing-sm);
+  height: 2.5rem;
+  padding: 0 var(--admin-spacing-lg);
+  background: var(--admin-bg-secondary);
+  color: var(--admin-text-secondary);
+  border: 1px solid var(--admin-border-primary);
+  border-radius: var(--admin-radius-md);
+  font-size: var(--admin-font-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+  white-space: nowrap;
+}
+
+.cancelButton:hover {
+  background: var(--admin-bg-tertiary);
+  color: var(--admin-text-primary);
+  border-color: var(--admin-border-secondary);
+}
+
+.cancelButton:focus-visible {
+  outline: 2px solid var(--admin-primary);
+  outline-offset: 2px;
+}
+
+/* ===== BACK BUTTON - Navigation ===== */
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--admin-spacing-sm);
+  padding: var(--admin-spacing-sm) var(--admin-spacing-md);
+  background: transparent;
+  color: var(--admin-text-secondary);
+  border: 1px solid transparent;
+  border-radius: var(--admin-radius-md);
+  font-size: var(--admin-font-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+  text-decoration: none;
+}
+
+.backButton:hover {
+  color: var(--admin-primary);
+  background: var(--admin-primary-light);
+  border-color: var(--admin-primary);
+  transform: translateX(-2px);
+}
+
+.backButton:focus-visible {
+  outline: 2px solid var(--admin-primary);
+  outline-offset: 2px;
+}
+
+/* ===== EDIT BUTTON (WCAG 2.1 Compliant) ===== */
+.editButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--admin-spacing-xs);
+  min-height: 2.75rem; /* Updated for accessibility */
+  padding: 0.625rem var(--admin-spacing-md);
+  background: var(--admin-info-light);
+  color: var(--admin-info);
+  border: 1px solid var(--admin-info);
+  border-radius: var(--admin-radius-sm);
+  font-size: var(--admin-font-xs);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+}
+
+.editButton:hover {
+  background: var(--admin-info);
+  color: var(--admin-text-inverse);
+  transform: translateY(-1px);
+}
+
+.editButton:focus-visible {
+  outline: 3px solid var(--admin-info);
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+/* ===== SUBMIT BUTTON - Form Submit ===== */
+.submitButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--admin-spacing-sm);
+  height: 2.5rem;
+  padding: 0 var(--admin-spacing-xl);
+  background: var(--admin-primary);
+  color: var(--admin-text-inverse);
+  border: 1px solid var(--admin-primary);
+  border-radius: var(--admin-radius-md);
+  font-size: var(--admin-font-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+  white-space: nowrap;
+  min-width: 120px;
+}
+
+.submitButton:hover {
+  background: var(--admin-primary-hover);
+  border-color: var(--admin-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--admin-shadow-md);
+}
+
+.submitButton:active {
+  background: var(--admin-primary-active);
+  transform: translateY(0);
+}
+
+.submitButton:focus-visible {
+  outline: 2px solid var(--admin-primary);
+  outline-offset: 2px;
+}
+
+.submitButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== REFRESH BUTTON ===== */
+.refreshButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--admin-spacing-sm);
+  height: 2.5rem;
+  padding: 0 var(--admin-spacing-lg);
+  background: var(--admin-bg-primary);
+  color: var(--admin-text-primary);
+  border: 1px solid var(--admin-border-primary);
+  border-radius: var(--admin-radius-md);
+  font-size: var(--admin-font-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+}
+
+.refreshButton:hover {
+  background: var(--admin-bg-tertiary);
+  border-color: var(--admin-primary);
+  color: var(--admin-primary);
+}
+
+.refreshButton:hover svg {
+  animation: spin 1s linear infinite;
+}
+
+/* ===== EXPORT BUTTON ===== */
+.exportButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--admin-spacing-sm);
+  height: 2.5rem;
+  padding: 0 var(--admin-spacing-lg);
+  background: var(--admin-bg-primary);
+  color: var(--admin-text-primary);
+  border: 1px solid var(--admin-border-primary);
+  border-radius: var(--admin-radius-md);
+  font-size: var(--admin-font-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+}
+
+.exportButton:hover {
+  background: var(--admin-success-light);
+  border-color: var(--admin-success);
+  color: var(--admin-success);
+  transform: translateY(-1px);
+}
+
+.exportButton:focus-visible {
+  outline: 2px solid var(--admin-success);
+  outline-offset: 2px;
+}
+
+/* ===== BUTTON GROUPS ===== */
+.buttonGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-spacing-sm);
+}
+
+.buttonGroup.vertical {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* ===== BUTTON SIZES (WCAG 2.1 Compliant) ===== */
+.buttonSmall {
+  min-height: 2.75rem; /* Minimum 44px even for small buttons */
+  padding: 0.5rem var(--admin-spacing-md);
+  font-size: var(--admin-font-xs);
+}
+
+.buttonLarge {
+  min-height: 3rem;
+  padding: 0.75rem var(--admin-spacing-xl);
+  font-size: var(--admin-font-base);
+}
+
+/* ===== BUTTON STATES ===== */
+.buttonLoading {
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+}
+
+.buttonLoading::after {
+  content: "";
+  position: absolute;
+  width: 1.125rem; /* Slightly larger for visibility */
+  height: 1.125rem;
+  top: 50%;
+  left: 50%;
+  margin-left: -0.5625rem;
+  margin-top: -0.5625rem;
+  border: 2px solid var(--admin-text-inverse);
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: spin 0.6s linear infinite;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ===== DARK MODE OVERRIDES ===== */
+@media (prefers-color-scheme: dark) {
+  .secondaryButton {
+    background: var(--admin-bg-primary);
+    border-color: var(--admin-border-primary);
+  }
+
+  .secondaryButton:hover {
+    background: var(--admin-bg-tertiary);
+    border-color: var(--admin-border-secondary);
+  }
+
+  .actionButton:hover {
+    background: var(--admin-bg-tertiary);
+  }
+
+  .iconButton:hover {
+    background: var(--admin-bg-tertiary);
+    border-color: var(--admin-border-primary);
+  }
+
+  .cancelButton {
+    background: var(--admin-bg-tertiary);
+  }
+
+  .refreshButton,
+  .exportButton {
+    background: var(--admin-bg-primary);
+  }
+}
+
+/* ===== HIGH CONTRAST MODE ===== */
+@media (prefers-contrast: high) {
+  .primaryButton,
+  .secondaryButton,
+  .deleteButton,
+  .saveButton,
+  .submitButton {
+    border-width: 2px;
+  }
+
+  .primaryButton:focus-visible,
+  .secondaryButton:focus-visible,
+  .deleteButton:focus-visible,
+  .saveButton:focus-visible,
+  .cancelButton:focus-visible,
+  .submitButton:focus-visible,
+  .iconButton:focus-visible,
+  .actionButton:focus-visible {
+    outline-width: 4px;
+    outline-offset: 4px;
+  }
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  .primaryButton,
+  .secondaryButton,
+  .actionButton,
+  .iconButton,
+  .deleteButton,
+  .saveButton,
+  .cancelButton,
+  .backButton,
+  .editButton,
+  .submitButton,
+  .refreshButton,
+  .exportButton {
+    transition: none;
+    transform: none !important;
+  }
+
+  .refreshButton:hover svg {
+    animation: none;
+  }
+}

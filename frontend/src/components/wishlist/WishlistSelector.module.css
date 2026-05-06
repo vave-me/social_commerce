@@ -1,0 +1,734 @@
+/* WishlistSelector.module.css - Clean Minimal Design */
+/* Aligned with Header and HorizontalFilters - compact and elegant */
+
+/* ===== CONTAINER ===== */
+.container {
+    position: relative;
+    width: calc(100 * 1%);
+}
+
+.noWishlists {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    /* Use class: p-3 */ padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+}
+
+.emptyIcon {
+    color: var(--text-tertiary);
+    flex-shrink: calc(0);
+}
+
+/* ===== COMPACT TRIGGER BUTTON ===== */
+.trigger {
+    width: calc(100 * 1%);
+    background: var(--white);
+    border: var(--space-px) solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2) calc(var(--space-3) + var(--space-px) * 2);
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--space-8);
+}
+
+.trigger:hover {
+    border-color: var(--border-secondary);
+    background-color: var(--surface-secondary);
+}
+
+.trigger.open {
+    border-color: var(--color-primary-500);
+    box-shadow: var(--shadow-md);
+}
+
+.triggerContent {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: calc(100 * 1%);
+    gap: var(--space-2);
+}
+
+.wishlistInfo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex: calc(1);
+    min-width: calc(0);
+}
+
+.heartIcon {
+    color: var(--text-secondary);
+    flex-shrink: calc(0);
+}
+
+.wishlistDetails {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-px);
+    min-width: calc(0);
+    flex: calc(1);
+}
+
+.wishlistName {
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+    line-height: calc(1 + 0.2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.wishlistDescription {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    line-height: calc(1 + 0.2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.triggerActions {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--space-1) + var(--space-px) * 2);
+}
+
+.itemCount {
+    background: #f3f4f6;
+    color: var(--text-secondary);
+    padding: calc(var(--space-px) * 2) var(--space-2);
+    border-radius: var(--radius-lg);
+    font-size: calc(var(--text-xs) - var(--space-px));
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.chevron {
+    color: var(--text-tertiary);
+    transition: transform var(--transition-fast) ease;
+    flex-shrink: calc(0);
+}
+
+.chevron.rotated {
+    transform: rotate(180deg);
+}
+
+/* ===== CLEAN DROPDOWN ===== */
+.dropdown {
+    position: absolute;
+    top: calc(100% + var(--space-1));
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border: var(--space-px) solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    z-index: 50;
+    overflow: hidden;
+    max-height: var(--space-80);
+    overflow-y: auto;
+}
+
+.dropdownHeader {
+    /* Use class: p-3 */ padding: var(--space-3);
+    background: var(--surface-secondary);
+}
+
+.dropdownTitle {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    margin: var(--space-0);
+}
+
+.wishlistCount {
+    font-size: var(--text-xs);
+    color: #8892a6;
+    font-weight: 400;
+}
+
+/* Dropdown Content */
+.dropdownContent {
+    max-height: var(--space-60);
+    overflow-y: auto;
+    padding: var(--space-1) var(--space-2);
+}
+
+/* Wishlist Item Styles */
+.wishlistItem {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-2) var(--space-3);
+    margin: calc(var(--space-px) * 2) var(--space-0);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    position: relative;
+}
+
+.wishlistItem:hover {
+    background: #f3f4f6;
+}
+
+.wishlistItem.active {
+    background: #e1e5e9;
+}
+
+.itemContent {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+.itemInfo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex: calc(1);
+    min-width: calc(0);
+}
+
+.itemIcon {
+    color: #8892a6;
+    flex-shrink: calc(0);
+}
+
+.itemIcon.activeIcon {
+    color: var(--premier-purple);
+}
+
+.itemDetails {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--space-px) * 2);
+    min-width: calc(0);
+    flex: calc(1);
+}
+
+.itemName {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: #1a1f2e;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.itemDescription {
+    font-size: var(--text-xs);
+    color: #8892a6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.activeIndicator {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(var(--space-px) * 3);
+    height: calc(60 * 1%);
+    background: var(--premier-purple);
+    border-radius: var(--space-0) calc(var(--space-px) * 2) calc(var(--space-px) * 2) var(--space-0);
+}
+
+.wishlistsList {
+    /* Use class: p-2 */ padding: var(--space-2);
+    align-items: center;
+    width: calc(100 * 1%);
+    padding: var(--space-2) var(--space-4);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: background-color var(--transition-fast) ease;
+    text-align: left;
+    gap: var(--space-2);
+}
+
+.wishlistOption:hover {
+    background-color: var(--surface-secondary);
+}
+
+.wishlistOption.active {
+    background-color: #eff6ff;
+    color: #2563eb;
+}
+
+.wishlistOption.active .heartIcon {
+    color: var(--color-primary-500);
+}
+
+.optionIcon {
+    color: var(--text-secondary);
+    flex-shrink: calc(0);
+}
+
+.wishlistOption.active .optionIcon {
+    color: var(--color-primary-500);
+}
+
+.optionDetails {
+    flex: calc(1);
+    min-width: calc(0);
+}
+
+.optionName {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: calc(1 + 0.2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: var(--space-0) var(--space-0) calc(var(--space-px) * 2) var(--space-0);
+}
+
+.wishlistOption.active .optionName {
+    color: #2563eb;
+}
+
+.optionCount {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    line-height: calc(1 + 0.2);
+    margin: var(--space-0);
+}
+
+.optionActions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.deleteButton {
+    padding: var(--space-1);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-base);
+    color: var(--text-tertiary);
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.deleteButton:hover {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.dropdownFooter {
+    /* Use class: p-2 */ padding: var(--space-2);
+    background: var(--surface-secondary);
+}
+
+/* Create New Option - Clean button in dropdown */
+.createNewOption {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: calc(100 * 1%);
+    padding: var(--space-2) var(--space-3);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-md);
+    color: #1a1f2e;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.createNewOption:hover {
+    background: #e1e5e9;
+}
+
+.createNewOption svg {
+    width: var(--space-4);
+    height: var(--space-4);
+}
+
+/* Inline Create Form */
+.createFormInline {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1);
+}
+
+.nameInputInline {
+    flex: calc(1);
+    /* Use class: p-2 */ padding: var(--space-2);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--white);
+    color: #1a1f2e;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.nameInputInline:focus {
+    outline: none;
+    border-color: var(--premier-purple);
+    box-shadow: var(--shadow-md);
+}
+
+.nameInputInline::placeholder {
+    color: #8892a6;
+}
+
+.createActionsInline {
+    display: flex;
+    gap: var(--space-1);
+}
+
+.cancelButtonIcon,
+.createButtonIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-8);
+    height: var(--space-8);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.cancelButtonIcon {
+    background: transparent;
+    color: #8892a6;
+}
+
+.cancelButtonIcon:hover {
+    background: #f3f4f6;
+    color: var(--text-secondary);
+}
+
+.createButtonIcon {
+    background: var(--premier-purple);
+    color: var(--white);
+}
+
+.createButtonIcon:hover:not(:disabled) {
+    background: #00b3a7;
+}
+
+.createButtonIcon:disabled {
+    background: #e1e5e9;
+    color: #8892a6;
+    cursor: not-allowed;
+}
+
+.createButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--space-1) + var(--space-px) * 2);
+    /* Use class: p-2 */ padding: var(--space-2);
+    border: none;
+    border-radius: var(--radius-lg);
+    color: var(--white);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.createButton:hover {
+    background: #0f1319;
+}
+
+.createIcon {
+    flex-shrink: calc(0);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .dropdown {
+        max-height: var(--space-70);
+    }
+
+    .trigger {
+        /* Use class: p-2 */ padding: var(--space-2);
+    }
+
+    .wishlistName {
+        font-size: var(--text-sm);
+    }
+
+    .wishlistDescription {
+        font-size: calc(var(--text-xs) - var(--space-px));
+    }
+
+    .optionName {
+        font-size: var(--text-sm);
+    }
+
+    .optionCount {
+        font-size: calc(var(--text-xs) - var(--space-px));
+    }
+}
+
+@media (max-width: 480px) {
+    .trigger {
+        /* Use class: p-2 */ padding: var(--space-2);
+    }
+
+    .wishlistName {
+        font-size: var(--text-xs);
+    }
+
+    .wishlistDescription {
+        display: none;
+    }
+
+    .itemCount {
+        font-size: calc(var(--text-xs) - calc(var(--space-px) * 2));
+        padding: var(--space-px) calc(var(--space-1) + var(--space-px) * 2);
+    }
+
+    .dropdown {
+        max-height: var(--space-60);
+    }
+
+    .wishlistOption {
+        /* Use class: p-2 */ padding: var(--space-2);
+    }
+
+    .trigger.open .chevronIcon {
+        transform: none;
+    }
+}
+
+@media (prefers-contrast: high) {
+    .trigger,
+    .dropdown {
+        border: calc(var(--space-px) * 2) solid var(--black);
+    }
+
+    .trigger.open {
+        border-color: var(--black);
+        box-shadow: none;
+    }
+
+    .wishlistOption.active {
+        background-color: var(--black);
+        color: var(--white);
+    }
+}
+
+/* ===== FOCUS STATES ===== */
+.trigger:focus-visible,
+.wishlistOption:focus-visible,
+.createButton:focus-visible,
+
+/* ===== DARK THEME SUPPORT ===== */
+@media (prefers-color-scheme: dark) {
+    .container {
+        color: #f3f4f6;
+    }
+
+    .noWishlists {
+        background-color: #1f2937;
+        color: var(--text-tertiary);
+    }
+
+    .emptyIcon {
+        color: var(--text-secondary);
+    }
+
+    .trigger {
+        background: #1f2937;
+        border-color: #374151;
+        color: #f3f4f6;
+    }
+
+    .trigger:hover {
+        border-color: #4b5563;
+        background-color: var(--text-primary);
+    }
+
+    .trigger.open {
+        border-color: var(--color-primary-500);
+        box-shadow: var(--shadow-md);
+    }
+
+    .heartIcon,
+    .optionIcon {
+        color: var(--text-tertiary);
+    }
+
+    .wishlistName,
+    .optionName {
+        color: #f3f4f6;
+    }
+
+    .wishlistDescription,
+    .optionCount {
+        color: var(--text-tertiary);
+    }
+
+    .itemCount {
+        background: #374151;
+        color: var(--text-tertiary);
+    }
+
+    .chevron {
+        color: var(--text-secondary);
+    }
+
+    .dropdown {
+        background: #1f2937;
+        border-color: #374151;
+        box-shadow: var(--shadow-md);
+    }
+
+    .dropdownHeader,
+    .dropdownFooter {
+        background: var(--text-primary);
+        border-color: #374151;
+    }
+
+    .dropdownTitle {
+        color: #f3f4f6;
+    }
+    
+    .wishlistCount {
+        color: #8892a6;
+    }
+    
+    .dropdownContent {
+        background: #1a1f2e;
+    }
+    
+    .wishlistItem:hover {
+        background: #2a3142;
+    }
+    
+    .wishlistItem.active {
+        background: #2a3142;
+    }
+    
+    .itemIcon {
+        color: #8892a6;
+    }
+    
+    .itemIcon.activeIcon {
+        color: var(--premier-purple);
+    }
+    
+    .itemName {
+        color: #f3f4f6;
+    }
+    
+    .itemDescription {
+        color: #8892a6;
+    }
+    
+    .activeIndicator {
+        background: var(--premier-purple);
+    }
+
+    .wishlistOption:hover {
+        background-color: var(--text-primary);
+    }
+
+    .wishlistOption.active {
+        background-color: rgba(59, 130, 246, 0.1);
+        color: #60a5fa;
+    }
+
+    .wishlistOption.active .heartIcon,
+    .wishlistOption.active .optionIcon {
+        color: #60a5fa;
+    }
+
+    .wishlistOption.active .optionName {
+        color: #60a5fa;
+    }
+
+    .deleteButton {
+        color: var(--text-secondary);
+    }
+
+    .deleteButton:hover {
+        background: rgba(220, 38, 38, 0.1);
+        color: #f87171;
+    }
+
+    .createButton {
+        background: var(--premier-purple);
+        color: #0f1319;
+    }
+
+    .createButton:hover {
+        background: #00b3a7;
+    }
+    
+    .dropdownFooter {
+        background: #0f1319;
+        border-color: #2a3142;
+    }
+    
+    .createNewOption {
+        color: #f3f4f6;
+    }
+    
+    .createNewOption:hover {
+        background: #1a1f2e;
+    }
+    
+    .nameInputInline {
+        background: #1a1f2e;
+        border-color: #2a3142;
+        color: #f3f4f6;
+    }
+    
+    .nameInputInline:focus {
+        border-color: var(--premier-purple);
+        box-shadow: var(--shadow-md);
+    }
+    
+    .nameInputInline::placeholder {
+        color: #8892a6;
+    }
+    
+    .cancelButtonIcon {
+        color: #8892a6;
+    }
+    
+    .cancelButtonIcon:hover {
+        background: #2a3142;
+        color: #f3f4f6;
+    }
+    
+    .createButtonIcon {
+        background: var(--premier-purple);
+        color: #0f1319;
+    }
+    
+    .createButtonIcon:hover:not(:disabled) {
+        background: #00b3a7;
+    }
+    
+    .createButtonIcon:disabled {
+        background: #2a3142;
+        color: #4b5563;
+    }
+} 

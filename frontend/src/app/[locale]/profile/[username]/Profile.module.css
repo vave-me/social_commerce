@@ -1,0 +1,360 @@
+/* ===== PUBLIC PROFILE PAGE - CLEAN MINIMAL DESIGN ===== */
+/* Aligned with Header and HorizontalFilters - professional and compact */
+
+/* ===== MAIN CONTAINER ===== */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    /* Use class: p-4 */ padding: var(--space-4);
+    background: #f8fafc;
+}
+
+/* ===== LOADING STATE ===== */
+.loadingContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 60vh;
+    padding: 9px 18px;
+}
+
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid #e5e7eb;
+    border-top: 4px solid #3b82f6;
+    border-radius: var(--radius-full);
+    animation: spin 1s linear infinite;
+    margin-bottom: 24px;
+}
+
+/* @keyframes spin removed - using global.css */
+
+.loadingContainer h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0 0 8px 0;
+}
+
+.loadingContainer p {
+    font-size: 14px;
+    color: #6b7280;
+    margin: 0;
+    max-width: 400px;
+}
+
+/* ===== ERROR STATE ===== */
+.errorContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 60vh;
+    padding: 9px 18px;
+    background: var(--white);
+    border-radius: 16px;
+    margin: 40px auto;
+    max-width: 600px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid #e5e7eb;
+}
+
+.errorIcon {
+    font-size: 64px;
+    margin-bottom: 24px;
+    opacity: 0.6;
+}
+
+.errorTitle {
+    font-size: 24px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0 0 12px 0;
+}
+
+.errorMessage {
+    font-size: 16px;
+    color: #6b7280;
+    margin: 0 0 32px 0;
+    line-height: 1.5;
+    max-width: 400px;
+}
+
+.errorActions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.backButton,
+.retryButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: var(--radius-lg);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border: none;
+    min-width: 100px;
+}
+
+.backButton {
+    background: #f3f4f6;
+    color: #374151;
+    border: 1px solid #d1d5db;
+}
+
+.backButton:hover {
+    background: #e5e7eb;
+    transform: translateY(-1px);
+}
+
+.retryButton {
+    background: #3b82f6;
+    color: var(--white);
+}
+
+.retryButton:hover {
+    background: #2563eb;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ===== EMPTY STATE ===== */
+.emptyContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 60vh;
+    padding: 9px 18px;
+    background: var(--white);
+    border-radius: 16px;
+    margin: 40px auto;
+    max-width: 600px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid #e5e7eb;
+}
+
+.emptyIcon {
+    font-size: 64px;
+    margin-bottom: 24px;
+    opacity: 0.6;
+}
+
+.emptyTitle {
+    font-size: 24px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0 0 12px 0;
+}
+
+.emptyMessage {
+    font-size: 16px;
+    color: #6b7280;
+    margin: 0 0 32px 0;
+    line-height: 1.5;
+    max-width: 400px;
+}
+
+.homeButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* Use class: p-3 */ padding: var(--space-3);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border: none;
+    background: #3b82f6;
+    color: var(--white);
+}
+
+.homeButton:hover {
+    background: #2563eb;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ===== CONTENT SECTIONS ===== */
+.content {
+    margin-top: 24px;
+}
+
+.section {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid #e5e7eb;
+}
+
+.sectionTitle {
+    font-size: 18px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0 0 16px 0;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1024px) {
+    .container {
+        /* Use class: p-4 */ padding: var(--space-4);
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        /* Use class: p-3 */ padding: var(--space-3);
+        padding: 9px 18px;
+    }
+
+    .errorTitle,
+    .emptyTitle {
+        font-size: 20px;
+    }
+
+    .errorMessage,
+    .emptyMessage {
+        font-size: 15px;
+    }
+
+    .errorActions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .backButton,
+    .retryButton,
+    .homeButton {
+        width: 100%;
+        min-width: auto;
+    }
+
+    .section {
+        /* Use class: p-4 */ padding: var(--space-4);
+    }
+
+    .sectionTitle {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        /* Use class: p-2 */ padding: var(--space-2);
+        padding: 32px 16px;
+    }
+
+    .spinner {
+        width: 40px;
+        height: 40px;
+        border-width: 3px;
+    }
+
+    .errorIcon,
+    .emptyIcon {
+        font-size: 48px;
+        margin-bottom: 20px;
+    }
+
+    .errorTitle,
+    .emptyTitle {
+        font-size: 18px;
+    }
+
+    .errorMessage,
+    .emptyMessage {
+        font-size: 14px;
+        margin-bottom: 24px;
+    }
+
+    .section {
+        /* Use class: p-3 */ padding: var(--space-3);
+    }
+
+    .backButton:hover,
+    .retryButton:hover,
+    .homeButton:hover {
+        transform: none;
+    }
+}
+
+@media (prefers-contrast: high) {
+    .errorContainer,
+    .emptyContainer,
+    .section {
+        border: 2px solid var(--black);
+    }
+
+    .backButton,
+    .retryButton,
+    .homeButton {
+        border: 2px solid var(--black);
+    }
+}
+
+/* ===== FOCUS STATES ===== */
+.backButton:focus-visible,
+.retryButton:focus-visible,
+
+/* ===== DARK THEME SUPPORT ===== */
+@media (prefers-color-scheme: dark) {
+    .container {
+        background: #111827;
+    }
+
+    .loadingContainer h2,
+    .errorTitle,
+    .emptyTitle,
+    .sectionTitle {
+        color: #f3f4f6;
+    }
+
+    .loadingContainer p,
+    .errorMessage,
+    .emptyMessage {
+        color: #9ca3af;
+    }
+
+    .spinner {
+        border-color: #374151;
+        border-top-color: #3b82f6;
+    }
+
+    .errorContainer,
+    .emptyContainer,
+    .section {
+        background: #1f2937;
+        border-color: #374151;
+        box-shadow: var(--shadow-md);
+    }
+
+    .backButton {
+        background: #374151;
+        color: #d1d5db;
+        border-color: #4b5563;
+    }
+
+    .backButton:hover {
+        background: #4b5563;
+        color: #f3f4f6;
+    }
+
+    .retryButton:hover,
+    .homeButton:hover {
+        background: #2563eb;
+    }
+}

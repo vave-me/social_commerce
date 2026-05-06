@@ -1,0 +1,625 @@
+/* SignOutMenu - Premium Professional Design with WCAG 2.1 Compliance */
+
+/* Accessibility Helper */
+.visuallyHidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ===============================================
+   MOBILE STYLES - Bottom Sheet Design
+   =============================================== */
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: var(--z-overlay);
+    animation: fadeIn 0.2s ease-out;
+}
+
+.overlayClosing {
+    animation: fadeOut 0.2s ease-out forwards;
+}
+
+/* Mobile Menu Container */
+.mobileMenu {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--surface-primary, #ffffff);
+    border-radius: 16px 16px 0 0;
+    z-index: var(--z-modal);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    animation: slideUp 0.3s ease-out;
+    box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.1);
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+.mobileMenuClosing {
+    animation: slideDown 0.25s ease-out forwards;
+}
+
+/* Drag Handle */
+.dragHandle {
+    width: 40px;
+    height: 5px;
+    background: var(--border-primary, #e5e7eb);
+    border-radius: 100px;
+    margin: 12px auto 8px;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+}
+
+.dragHandle:hover {
+    opacity: 1;
+}
+
+/* Close Button */
+.closeButton {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--surface-secondary, #f3f4f6);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 1;
+}
+
+.closeButton:hover {
+    background: var(--surface-tertiary, #e5e7eb);
+}
+
+.closeButton:focus-visible {
+    outline: none;
+    border: 2px solid #00ff87;
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+/* User Section */
+.userSection,
+.desktopUserSection {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 24px 20px;
+    border-bottom: 1px solid var(--border-primary, #e5e7eb);
+}
+
+/* Avatar Wrapper */
+.avatarWrapper {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--surface-secondary, #f3f4f6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    border: 2px solid var(--border-primary, #e5e7eb);
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.userIcon {
+    color: var(--text-secondary, #6b7280);
+    width: 24px;
+    height: 24px;
+}
+
+/* User Info */
+.userInfo {
+    flex: 1;
+    min-width: 0;
+}
+
+.userName {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary, #1f2937);
+    margin: 0 0 4px 0;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.userEmail {
+    font-size: 14px;
+    color: var(--text-secondary, #6b7280);
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Menu Content */
+.menuContent,
+.desktopMenuContent {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Menu Sections */
+.menuSection,
+.desktopMenuSection {
+    padding: 16px 0;
+}
+
+.menuSection:not(:last-of-type),
+.desktopMenuSection:not(:last-of-type) {
+    border-bottom: 1px solid var(--border-primary, #e5e7eb);
+}
+
+.sectionTitle,
+.desktopSectionTitle {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-tertiary, #9ca3af);
+    padding: 0 24px 12px;
+    margin: 0;
+}
+
+/* Menu Items */
+.menuItem,
+.desktopMenuItem {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 24px;
+    border: none;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+    min-height: 48px; /* WCAG touch target */
+}
+
+.menuItem:hover,
+.desktopMenuItem:hover {
+    background: rgba(0, 255, 135, 0.05);
+    border-left: 3px solid #00ff87;
+    padding-left: 21px;
+}
+
+.menuItem:focus-visible,
+.desktopMenuItem:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px #00ff87;
+    background: rgba(0, 255, 135, 0.05);
+}
+
+/* Menu Icons */
+.menuIcon,
+.desktopMenuIcon {
+    color: var(--text-secondary, #6b7280);
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    transition: color 0.15s ease;
+}
+
+.menuItem:hover .menuIcon,
+.desktopMenuItem:hover .desktopMenuIcon {
+    color: #37003c;
+}
+
+/* Menu Labels */
+.menuLabel {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary, #1f2937);
+    flex: 1;
+    line-height: 1.2;
+}
+
+/* Sign Out Section */
+.signOutSection,
+.desktopSignOutSection {
+    padding: 16px 0;
+    border-top: 1px solid var(--border-primary, #e5e7eb);
+    margin-top: auto;
+}
+
+.signOutButton,
+.desktopSignOutButton {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 24px;
+    border: none;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+    min-height: 48px;
+}
+
+.signOutButton:hover,
+.desktopSignOutButton:hover {
+    background: rgba(239, 68, 68, 0.05);
+}
+
+.signOutButton:focus-visible,
+.desktopSignOutButton:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px #00ff87;
+    background: rgba(0, 255, 135, 0.05);
+}
+
+.signOutIcon {
+    color: #ef4444;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+}
+
+.signOutButton span,
+.desktopSignOutButton span {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ef4444;
+}
+
+/* ===============================================
+   DESKTOP STYLES - Dropdown Design
+   =============================================== */
+
+.desktopOverlay {
+    position: fixed;
+    inset: 0;
+    background: transparent;
+    z-index: var(--z-overlay);
+}
+
+.desktopMenu {
+    position: fixed;
+    top: var(--menu-top, 70px);
+    right: var(--menu-right, 16px);
+    left: var(--menu-left, auto);
+    width: 320px;
+    background: var(--surface-primary, #ffffff);
+    border: 1px solid var(--border-primary, #e5e7eb);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    z-index: var(--z-modal);
+    animation: fadeScaleIn 0.2s ease-out;
+    overflow: hidden;
+    max-height: calc(100vh - 100px);
+    display: flex;
+    flex-direction: column;
+}
+
+.desktopMenuClosing {
+    animation: fadeScaleOut 0.15s ease-out forwards;
+}
+
+/* Desktop specific adjustments */
+.desktopUserSection {
+    padding: 20px;
+}
+
+.desktopUserSection .avatarWrapper {
+    width: 48px;
+    height: 48px;
+}
+
+.desktopUserSection .userName {
+    font-size: 16px;
+}
+
+.desktopUserSection .userEmail {
+    font-size: 13px;
+}
+
+.desktopSectionTitle {
+    padding: 0 20px 8px;
+    font-size: 11px;
+}
+
+.desktopMenuItem {
+    padding: 12px 20px;
+    min-height: 44px;
+}
+
+.desktopMenuItem span {
+    font-size: 14px;
+}
+
+.desktopMenuIcon {
+    width: 18px;
+    height: 18px;
+}
+
+.desktopSignOutButton {
+    padding: 12px 20px;
+    min-height: 44px;
+}
+
+.desktopSignOutButton span {
+    font-size: 14px;
+}
+
+/* ===============================================
+   ANIMATIONS
+   =============================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(100%);
+    }
+}
+
+@keyframes fadeScaleIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeScaleOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+}
+
+/* Stream Highlight Styles */
+.menuItemHighlight {
+    background: rgba(0, 255, 135, 0.08);
+    border-left: 3px solid #00ff87;
+    position: relative;
+}
+
+.menuItemHighlight:hover {
+    background: rgba(0, 255, 135, 0.12);
+}
+
+.desktopMenuItemHighlight {
+    background: rgba(0, 255, 135, 0.08);
+    border-left: 3px solid #00ff87;
+    padding-left: 17px; /* Adjust for border */
+}
+
+.desktopMenuItemHighlight:hover {
+    background: rgba(0, 255, 135, 0.12);
+}
+
+.menuIconHighlight,
+.desktopMenuIconHighlight {
+    color: var(--error);
+}
+
+.liveIndicator {
+    margin-left: auto;
+    padding: 2px 8px;
+    background: var(--error);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(0.95);
+    }
+}
+
+/* ===============================================
+   DARK MODE SUPPORT
+   =============================================== */
+
+@media (prefers-color-scheme: dark) {
+    .overlay {
+        background: rgba(0, 0, 0, 0.8);
+    }
+    
+    .mobileMenu,
+    .desktopMenu {
+        background: var(--surface-primary-dark, #1f2937);
+        box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.2);
+    }
+    
+    .desktopMenu {
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .dragHandle {
+        background: rgba(255, 255, 255, 0.2);
+    }
+    
+    .closeButton {
+        background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .closeButton:hover {
+        background: rgba(255, 255, 255, 0.15);
+    }
+    
+    .userSection,
+    .desktopUserSection {
+        border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .userName {
+        color: var(--text-primary-dark, #f3f4f6);
+    }
+    
+    .userEmail {
+        color: var(--text-secondary-dark, #9ca3af);
+    }
+    
+    .menuSection:not(:last-of-type),
+    .desktopMenuSection:not(:last-of-type) {
+        border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .sectionTitle,
+    .desktopSectionTitle {
+        color: var(--text-tertiary-dark, #6b7280);
+    }
+    
+    .menuItem:hover,
+    .desktopMenuItem:hover {
+        background: rgba(255, 255, 255, 0.05);
+    }
+    
+    .menuIcon,
+    .desktopMenuIcon {
+        color: var(--text-secondary-dark, #9ca3af);
+    }
+    
+    .menuItem:hover .menuIcon,
+    .desktopMenuItem:hover .desktopMenuIcon {
+        color: #00ff87;
+    }
+    
+    .menuLabel,
+    .desktopMenuItem span {
+        color: var(--text-primary-dark, #f3f4f6);
+    }
+    
+    .signOutSection,
+    .desktopSignOutSection {
+        border-top-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .signOutButton:hover,
+    .desktopSignOutButton:hover {
+        background: rgba(239, 68, 68, 0.1);
+    }
+}
+
+/* ===============================================
+   RESPONSIVE ADJUSTMENTS
+   =============================================== */
+
+@media (max-width: 375px) {
+    .userName {
+        font-size: 16px;
+    }
+    
+    .userEmail {
+        font-size: 13px;
+    }
+    
+    .menuItem,
+    .desktopMenuItem {
+        padding: 12px 20px;
+    }
+    
+    .menuLabel {
+        font-size: 14px;
+    }
+}
+
+/* ===============================================
+   FOCUS MANAGEMENT FOR ACCESSIBILITY
+   =============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .overlay,
+    .mobileMenu,
+    .desktopMenu,
+    .menuItem::before,
+    .desktopMenuItem::before,
+    .closeButton,
+    .menuIcon,
+    .desktopMenuIcon {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .menuItem:hover,
+    .desktopMenuItem:hover {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+    }
+    
+    .signOutButton:hover,
+    .desktopSignOutButton:hover {
+        outline: 2px solid #ef4444;
+        outline-offset: -2px;
+    }
+}

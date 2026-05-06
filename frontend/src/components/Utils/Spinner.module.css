@@ -1,0 +1,196 @@
+/* File: src/components/Spinner.module.css */
+
+/* Keyframes to mimic the old bounce animation */
+/* Animation bounce removed - using global.css */
+
+.spinnerContainer {
+    composes: relative from global;
+    width: var(--space-10);
+    height: var(--space-10);
+    margin: 0 auto;
+}
+
+/* Shared bounce styles for each circle */
+.bounce {
+    composes: w-full h-full rounded-full absolute from global;
+    background-color: var(--premier-purple);
+    opacity: 0.6;
+    top: 0;
+    left: 0;
+    animation: bounce var(--transition-slow) infinite ease;
+}
+
+/* Extra class for the second circle with negative delay */
+.bounce2 {
+    animation-delay: -1.0s;
+}
+
+/* ============================================================================
+   DARK THEME SUPPORT
+   ============================================================================ */
+
+@media (prefers-color-scheme: dark) {
+    .bounce {
+        background-color: var(--teal-400, #2dd4bf);
+        opacity: 0.8;
+    }
+}
+
+/* ============================================================================
+   ENHANCED SPINNER VARIANTS
+   ============================================================================ */
+
+.spinnerContainer.small {
+    width: var(--space-6);
+    height: var(--space-6);
+}
+
+.spinnerContainer.medium {
+    width: var(--space-10);
+    height: var(--space-10);
+}
+
+.spinnerContainer.large {
+    width: var(--space-16);
+    height: var(--space-16);
+}
+
+.spinnerContainer.primary .bounce {
+    background-color: var(--teal-500, #14b8a6);
+}
+
+.spinnerContainer.secondary .bounce {
+    background-color: var(--blue-500, #3b82f6);
+}
+
+.spinnerContainer.success .bounce {
+    background-color: var(--emerald-500, var(--premier-green));
+}
+
+.spinnerContainer.warning .bounce {
+    background-color: var(--amber-500, #f59e0b);
+}
+
+.spinnerContainer.error .bounce {
+    background-color: var(--red-500, #ef4444);
+}
+
+@media (prefers-color-scheme: dark) {
+    .spinnerContainer.primary .bounce {
+        background-color: var(--teal-400, #2dd4bf);
+    }
+
+    .spinnerContainer.secondary .bounce {
+        background-color: var(--blue-400, #60a5fa);
+    }
+
+    .spinnerContainer.success .bounce {
+        background-color: var(--emerald-400, #34d399);
+    }
+
+    .spinnerContainer.warning .bounce {
+        background-color: var(--amber-400, #fbbf24);
+    }
+
+    .spinnerContainer.error .bounce {
+        background-color: var(--red-400, #f87171);
+    }
+}
+
+/* ============================================================================
+   ACCESSIBILITY & MOTION
+   ============================================================================ */
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .bounce {
+        animation: none;
+        opacity: 0.8;
+        transform: scale(0.8);
+    }
+
+    .bounce2 {
+        animation-delay: 0s;
+        opacity: 0.6;
+        transform: scale(0.6);
+    }
+}
+
+/* High Contrast */
+@media (prefers-contrast: high) {
+    .bounce {
+        opacity: 1;
+        border: 2px solid;
+        border-color: currentColor;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .bounce {
+            background-color: var(--teal-300, #5eead4);
+            border-color: var(--teal-200, #99f6e4);
+        }
+
+        .spinnerContainer.primary .bounce {
+            background-color: var(--teal-300, #5eead4);
+            border-color: var(--teal-200, #99f6e4);
+        }
+
+        .spinnerContainer.secondary .bounce {
+            background-color: var(--blue-300, #93c5fd);
+            border-color: var(--blue-200, #bfdbfe);
+        }
+
+        .spinnerContainer.success .bounce {
+            background-color: var(--emerald-300, #6ee7b7);
+            border-color: var(--emerald-200, #a7f3d0);
+        }
+
+        .spinnerContainer.warning .bounce {
+            background-color: var(--amber-300, #fcd34d);
+            border-color: var(--amber-200, #fde68a);
+        }
+
+        .spinnerContainer.error .bounce {
+            background-color: var(--red-300, #fca5a5);
+            border-color: var(--red-200, #fecaca);
+        }
+    }
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================ */
+
+@media (max-width: 768px) {
+    .spinnerContainer {
+        width: var(--space-8);
+        height: var(--space-8);
+    }
+
+    .spinnerContainer.small {
+        width: var(--space-5);
+        height: var(--space-5);
+    }
+
+    .spinnerContainer.large {
+        width: var(--space-14);
+        height: var(--space-14);
+    }
+}
+
+@media (max-width: 480px) {
+    .spinnerContainer {
+        width: var(--space-7);
+        height: var(--space-7);
+    }
+
+    .spinnerContainer.small {
+        width: var(--space-5);
+        height: var(--space-5);
+    }
+
+    .spinnerContainer.large {
+        width: var(--space-12);
+        height: var(--space-12);
+    }
+}

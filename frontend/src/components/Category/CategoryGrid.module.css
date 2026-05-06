@@ -1,0 +1,198 @@
+/*
+  CategoryGrid.module.css
+  Responsive grid layout for displaying category cards
+*/
+
+.gridWrapper {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(var(--space-56), 1fr));
+    /* Use class: p-4 */ padding: var(--space-4);
+}
+
+.categoryCard {
+    background-color: var(--surface, var(--white));
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: var(--radius-lg);
+    /* Use class: p-4 */ padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    overflow: hidden;
+}
+
+.categoryCard:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(calc(var(--space-0) * -1));
+    border-color: var(--border-color, #d1d5db);
+}
+
+.imageWrapper {
+    width: 100%;
+    height: var(--space-36);
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-2);
+    background-color: var(--surface-tertiary, #f3f4f6);
+}
+
+.imageWrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-base);
+}
+
+.categoryCard:hover .imageWrapper img {
+    /* transform: scale(1.05); - Replaced with opacity for performance */
+    opacity: 0.9;
+}
+
+.categoryTitle {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--text, #374151);
+    text-decoration: none;
+    margin-bottom: var(--space-1);
+    display: inline-block;
+    transition: color var(--transition-fast);
+}
+
+.categoryTitle:hover {
+    color: var(--primary-color, var(--premier-green));
+}
+
+.categoryDesc {
+    font-size: var(--text-sm);
+    color: var(--text-secondary, #6b7280);
+    margin-bottom: var(--space-2);
+    line-height: 1.4;
+}
+
+.tagsWrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin-top: auto;
+}
+
+.tagItem {
+    font-size: var(--text-xs);
+    background-color: var(--primary-light, #e0e7ff);
+    color: var(--primary-color, var(--premier-green));
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-full);
+    font-weight: 500;
+    transition: background-color var(--transition-fast);
+}
+
+.tagItem:hover {
+    background-color: rgba(79, 70, 229, 0.2);
+}
+
+.googleCat {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary, #9ca3af);
+    margin-top: var(--space-2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .gridWrapper {
+        grid-template-columns: repeat(auto-fill, minmax(var(--space-48), 1fr));
+        gap: var(--space-3);
+    }
+
+    .categoryCard {
+        /* Use class: p-3 */ padding: var(--space-3);
+    }
+}
+
+@media (max-width: 480px) {
+    .gridWrapper {
+        grid-template-columns: repeat(auto-fill, minmax(var(--space-36), 1fr));
+        gap: var(--space-2);
+    }
+
+    .categoryCard {
+        padding: var(--space-2);
+    }
+
+    .imageWrapper {
+        height: var(--space-24);
+    }
+
+    .categoryTitle {
+        font-size: var(--text-sm);
+    }
+
+    .categoryDesc {
+        font-size: var(--text-xs);
+    }
+}
+
+/* Focus states for accessibility */
+
+/* High contrast mode support */
+@media (forced-colors: active) {
+    .categoryCard {
+        border: 2px solid ButtonText;
+    }
+
+    .tagItem {
+        border: 1px solid ButtonText;
+    }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .categoryCard,
+    .categoryCard:hover,
+    .imageWrapper img,
+    .categoryCard:hover .imageWrapper img {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .categoryCard {
+        background-color: var(--gray-800);
+        border-color: var(--gray-700);
+    }
+
+    .categoryCard:hover {
+        box-shadow: var(--shadow-md);
+        border-color: var(--gray-600);
+    }
+
+    .imageWrapper {
+        background-color: var(--gray-700);
+    }
+
+    .categoryTitle {
+        color: var(--gray-50);
+    }
+
+    .categoryTitle:hover {
+        color: var(--primary-color);
+    }
+
+    .categoryDesc {
+        color: var(--gray-300);
+    }
+
+    .tagItem {
+        background-color: rgba(41, 128, 185, 0.2);
+        color: var(--primary-color);
+    }
+
+    .tagItem:hover {
+        background-color: rgba(41, 128, 185, 0.3);
+    }
+
+    .googleCat {
+        color: var(--gray-400);
+    }
+}

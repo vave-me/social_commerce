@@ -1,0 +1,193 @@
+.emptyContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(var(--space-8) + var(--space-1));
+  padding: var(--space-2) calc(var(--space-4) + var(--space-0));
+  background-color: var(--background-secondary, #f9fafb);
+  border-radius: var(--radius-lg);
+  margin: var(--space-4) 0;
+}
+
+.emptyContent {
+  text-align: center;
+  max-width: calc(var(--space-12) * 8.75);
+}
+
+.iconWrapper {
+  margin-bottom: var(--space-6);
+  display: flex;
+  justify-content: center;
+}
+
+.emptyIcon {
+  color: var(--text-tertiary, #d1d5db);
+  opacity: 0.5;
+}
+
+.emptyTitle {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  color: var(--text-primary, #111827);
+  margin: 0 0 var(--space-3) 0;
+  line-height: calc(1 + 0.3);
+}
+
+.emptyMessage {
+  font-size: var(--text-base);
+  color: var(--text-secondary, #6b7280);
+  margin: 0 0 var(--space-6) 0;
+  line-height: calc(1 + 0.5);
+}
+
+.actionButtons {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-6);
+}
+
+.clearButton,
+.refreshButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-5);
+  border: var(--space-px) solid var(--border-color, #e5e7eb);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition-fast) ease, color var(--transition-fast) ease, border-color var(--transition-fast) ease, transform var(--transition-fast) ease, box-shadow var(--transition-fast) ease;
+  background-color: white;
+  color: var(--text-primary, #111827);
+}
+
+.clearButton:hover,
+.refreshButton:hover {
+  background-color: var(--background-secondary, #f9fafb);
+  border-color: var(--primary-color, #3b82f6);
+  color: var(--primary-color, #3b82f6);
+  transform: translateY(calc(var(--space-px) * -1));
+  box-shadow: var(--shadow-md);
+}
+
+.clearButton:active,
+.refreshButton:active {
+  transform: translateY(0);
+}
+
+.clearButton svg,
+.refreshButton svg {
+  transition: transform var(--transition-base) ease;
+}
+
+.refreshButton:hover svg {
+  transform: rotate(180deg);
+}
+
+.suggestions {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: var(--space-px) solid var(--border-color, #e5e7eb);
+}
+
+.suggestions p {
+  font-size: var(--text-sm);
+  color: var(--text-secondary, #6b7280);
+  margin: 0 0 var(--space-3) 0;
+}
+
+.suggestions ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  display: inline-block;
+}
+
+.suggestions li {
+  font-size: var(--text-sm);
+  color: var(--text-secondary, #6b7280);
+  margin: var(--space-1) 0;
+  position: relative;
+  padding-left: var(--space-5);
+}
+
+.suggestions li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--primary-color, #3b82f6);
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .emptyContainer {
+    background-color: var(--gray-800, #1f2937);
+  }
+  
+  .emptyTitle {
+    color: var(--gray-50, #f9fafb);
+  }
+  
+  .emptyMessage {
+    color: var(--gray-300, #d1d5db);
+  }
+  
+  .clearButton,
+  .refreshButton {
+    background-color: var(--gray-700, #374151);
+    color: var(--gray-200, #e5e7eb);
+    border-color: var(--gray-600, #4b5563);
+  }
+  
+  .clearButton:hover,
+  .refreshButton:hover {
+    background-color: var(--gray-600, #4b5563);
+    border-color: var(--primary-color, #3b82f6);
+    color: var(--primary-color, #3b82f6);
+  }
+  
+  .suggestions p,
+  .suggestions li {
+    color: var(--gray-400, #9ca3af);
+  }
+  
+  .suggestions {
+    border-top-color: var(--gray-700, #374151);
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 640px) {
+  .emptyContainer {
+    padding: var(--space-8) var(--space-4);
+    min-height: calc(var(--space-8) + var(--space-1));
+  }
+  
+  .emptyIcon {
+    width: var(--space-12);
+    height: var(--space-12);
+  }
+  
+  .emptyTitle {
+    font-size: var(--text-xl);
+  }
+  
+  .emptyMessage {
+    font-size: var(--text-sm);
+  }
+  
+  .actionButtons {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .clearButton,
+  .refreshButton {
+    width: 100%;
+    justify-content: center;
+  }
+}

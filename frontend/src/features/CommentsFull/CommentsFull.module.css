@@ -1,0 +1,180 @@
+.overlay {
+    /* modal-overlay styles should be applied directly */
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: var(--z-modal);
+}
+
+.modal {
+    /* modal styles should be applied directly */
+    position: relative;
+    background: var(--surface-primary);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: calc(var(--space-12) * 29.17);
+    height: 90vh;
+    max-height: calc(var(--space-12) * 16.67);
+    display: flex;
+    flex-direction: column;
+}
+
+.commentsContainer {
+    z-index: var(--z-modal);
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: calc(var(--space-12) * 29.17);
+    height: 100%;
+    background-color: var(--color-neutral-0);
+    /* Use class: p-4 */ padding: var(--space-4);
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.filterBar {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+}
+
+/* We'll conditionally apply .filterButtonSelected in JSX if isSelected */
+.filterButton {
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-sm);
+    background-color: var(--surface-secondary); /* default */
+    color: var(--text-primary); /* default */
+    border: none;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.filterButton:hover {
+    background-color: var(--surface-tertiary); /* default hover */
+}
+
+.filterButton:focus {
+    outline: var(--space-px) solid var(--color-pl-green);
+    outline-offset: var(--space-0);
+}
+
+/* This gets applied if isSelected is true */
+.filterButtonSelected {
+    background-color: var(--primary-color);
+    color: var(--text-inverse);
+}
+
+.filterButtonSelected:hover {
+    background-color: var(--primary-color-hover);
+}
+
+.commentsContent {
+    flex: 1;
+    overflow-y: auto;
+    margin-top: var(--space-2);
+    background-color: var(--surface-secondary);
+    border-radius: var(--radius-md);
+    padding: var(--space-2);
+}
+
+.loadingMessage,
+.errorMessage {
+    text-align: center;
+    font-size: var(--text-sm);
+}
+
+.errorMessage {
+    color: var(--color-error);
+}
+
+/* Login prompt styles */
+.loginPrompt {
+    padding: var(--space-5);
+    background: var(--surface-secondary);
+    border-top: 1px solid var(--border-primary);
+    text-align: center;
+    margin-top: auto;
+}
+
+.loginMessage {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+}
+
+.loginLink {
+    color: var(--color-primary-600);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.loginLink:hover {
+    color: var(--color-primary-700);
+    text-decoration: underline;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .overlay {
+        padding: var(--space-2);
+    }
+    
+    .modal {
+        height: 95vh;
+        border-radius: var(--radius-lg);
+    }
+    
+    .filterBar {
+        gap: var(--space-1);
+        margin-bottom: var(--space-1);
+    }
+    
+    .filterButton {
+        padding: var(--space-1) var(--space-2);
+        font-size: var(--text-xs);
+    }
+    
+    .commentsContent {
+        /* Use class: p-2 */ padding: var(--space-2);
+    }
+}
+
+@media (max-width: 480px) {
+    .overlay {
+        padding: var(--space-1);
+    }
+    
+    .modal {
+        height: 98vh;
+        border-radius: var(--radius-base);
+    }
+    
+    .filterBar {
+        gap: var(--space-1);
+        flex-wrap: wrap;
+    }
+    
+    .filterButton {
+        padding: var(--space-px) var(--space-1);
+        font-size: var(--text-xs);
+        border-radius: var(--radius-lg);
+    }
+    
+    .commentsContent {
+        padding: var(--space-1);
+    }
+    
+    .loginPrompt {
+        /* Use class: p-3 */ padding: var(--space-3);
+    }
+}
+
+/* Dark mode handled by CSS variables */

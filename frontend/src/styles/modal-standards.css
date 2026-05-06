@@ -1,0 +1,441 @@
+/* ===============================================================================
+   MODAL SYSTEM STANDARDS - PREMIUM & ACCESSIBLE
+   Unified modal styling for consistent UX across the application
+   WCAG 2.1 compliant with proper focus management and keyboard navigation
+   =============================================================================== */
+
+/* ===== MODAL OVERLAY ===== */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-backdrop);
+  z-index: var(--z-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  animation: fadeIn 0.2s ease-out;
+  will-change: opacity;
+  isolation: isolate;
+}
+
+/* Dark overlay for higher contrast */
+.modalOverlay.dark {
+  background: var(--overlay-backdrop-dark);
+}
+
+/* Blur effect (use sparingly for performance) */
+.modalOverlay.blur {
+  background: var(--overlay-backdrop-blur);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Closing animation */
+.modalOverlay.closing {
+  animation: fadeOut 0.2s ease-out forwards;
+}
+
+/* ===== MODAL CONTAINER ===== */
+.modal {
+  position: relative;
+  background: var(--modal-bg-white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--modal-shadow);
+  border: 1px solid var(--modal-border);
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: var(--z-modal);
+  animation: modalSlideIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform, opacity;
+}
+
+/* Modal sizes */
+.modal.small {
+  width: 100%;
+  max-width: 400px;
+}
+
+.modal.medium {
+  width: 100%;
+  max-width: 600px;
+}
+
+.modal.large {
+  width: 100%;
+  max-width: 800px;
+}
+
+.modal.fullscreen {
+  width: 100vw;
+  height: 100vh;
+  max-width: 100vw;
+  max-height: 100vh;
+  border-radius: 0;
+}
+
+/* Closing animation */
+.modal.closing {
+  animation: modalSlideOut 0.2s ease-out forwards;
+}
+
+/* ===== MODAL HEADER ===== */
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5);
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.modalTitle {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.modalCloseButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.modalCloseButton:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.modalCloseButton:focus-visible {
+  outline: 2px solid var(--premier-purple);
+  outline-offset: 2px;
+}
+
+.modalCloseButton:active {
+  transform: scale(0.95);
+}
+
+/* ===== MODAL BODY ===== */
+.modalBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-5);
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Custom scrollbar styling */
+.modalBody::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modalBody::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-full);
+}
+
+.modalBody::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--bg-secondary);
+}
+
+.modalBody::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* ===== MODAL FOOTER ===== */
+.modalFooter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+
+.modalFooter.spaceBetween {
+  justify-content: space-between;
+}
+
+.modalFooter.center {
+  justify-content: center;
+}
+
+/* ===== MODAL BUTTONS ===== */
+.modalButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 2.5rem;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.modalButton.primary {
+  background: var(--premier-purple);
+  color: white;
+  border-color: var(--premier-purple);
+}
+
+.modalButton.primary:hover {
+  background: var(--premier-purple-dark);
+  border-color: var(--premier-purple-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.modalButton.secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+.modalButton.secondary:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-hover);
+}
+
+.modalButton.danger {
+  background: var(--enterprise-danger);
+  color: white;
+  border-color: var(--enterprise-danger);
+}
+
+.modalButton.danger:hover {
+  background: var(--enterprise-danger-dark);
+  border-color: var(--enterprise-danger-dark);
+}
+
+.modalButton:focus-visible {
+  outline: 2px solid var(--premier-purple);
+  outline-offset: 2px;
+}
+
+.modalButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes modalSlideOut {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+}
+
+/* ===== MOBILE STYLES ===== */
+@media (max-width: 768px) {
+  .modalOverlay {
+    padding: 0;
+  }
+
+  .modal {
+    width: 100%;
+    height: 100%;
+    max-width: 100vw;
+    max-height: 100vh;
+    border-radius: 0;
+    animation: mobileSlideUp 0.3s ease-out;
+  }
+
+  .modal.closing {
+    animation: mobileSlideDown 0.2s ease-out forwards;
+  }
+
+  .modalHeader {
+    padding: var(--space-4);
+  }
+
+  .modalBody {
+    padding: var(--space-4);
+  }
+
+  .modalFooter {
+    padding: var(--space-4);
+    flex-direction: column-reverse;
+    gap: var(--space-2);
+  }
+
+  .modalButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  @keyframes mobileSlideUp {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes mobileSlideDown {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(100%);
+    }
+  }
+}
+
+/* ===== DARK MODE ===== */
+@media (prefers-color-scheme: dark) {
+  .modal {
+    background: var(--modal-bg-white);
+    border-color: var(--modal-border);
+  }
+
+  .modalHeader {
+    background: var(--bg-primary);
+    border-color: var(--border-color);
+  }
+
+  .modalFooter {
+    background: var(--bg-primary);
+    border-color: var(--border-color);
+  }
+
+  .modalBody::-webkit-scrollbar-track {
+    background: var(--bg-tertiary);
+  }
+
+  .modalBody::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-color: var(--bg-tertiary);
+  }
+}
+
+/* ===== ACCESSIBILITY ===== */
+/* Focus trap indicator */
+.modal:focus-visible {
+  outline: 3px solid var(--premier-purple);
+  outline-offset: -3px;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .modal {
+    border-width: 2px;
+  }
+
+  .modalHeader {
+    border-bottom-width: 2px;
+  }
+
+  .modalFooter {
+    border-top-width: 2px;
+  }
+
+  .modalButton {
+    border-width: 2px;
+  }
+
+  .modalCloseButton:focus-visible,
+  .modalButton:focus-visible {
+    outline-width: 3px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .modalOverlay,
+  .modal {
+    animation: none;
+  }
+
+  .modalButton {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  .modalOverlay {
+    position: static;
+    background: none;
+  }
+
+  .modal {
+    position: static;
+    box-shadow: none;
+    border: 1px solid #000;
+    max-width: 100%;
+    max-height: none;
+  }
+
+  .modalCloseButton {
+    display: none;
+  }
+
+  .modalFooter {
+    display: none;
+  }
+}

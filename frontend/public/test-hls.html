@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HLS Stream Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        video {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            background: black;
+            border-radius: 4px;
+        }
+        .controls {
+            margin-top: 20px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        .error {
+            color: #dc3545;
+        }
+        .success {
+            color: #28a745;
+        }
+        h1 {
+            color: #333;
+        }
+        .quality-selector {
+            margin-top: 10px;
+        }
+        select {
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎥 HLS Streaming Test</h1>
+        <video id="video" controls></video>
+        
+        <div class="controls">
+            <button onclick="loadStream('test-stream-123')">Load Test Stream</button>
+            <button onclick="playStream()">Play</button>
+            <button onclick="pauseStream()">Pause</button>
+            
+            <div class="quality-selector">
+                <label>Quality: </label>
+                <select id="qualitySelect" onchange="changeQuality()">
+                    <option value="-1">Auto</option>
+                    <option value="720">720p</option>
+                    <option value="480">480p</option>
+                    <option value="360">360p</option>
+                </select>
+            </div>
+        </div>
+        
+        <div id="status" class="status">
+            <div>Status: <span id="streamStatus">Not loaded</span></div>
+            <div>Stream URL: <span id="streamUrl">-</span></div>
+            <div>Quality: <span id="currentQuality">-</span></div>
+            <div>Buffer: <span id="bufferLength">-</span></div>
+            <div>Bandwidth: <span id="bandwidth">-</span></div>
+        </div>
+        
+        <div style="margin-top: 20px; padding: 15px; background: #e7f3ff; border-radius: 4px;">
+            <h3>📝 Test Instructions:</h3>
+            <ol>
+                <li>Click "Load Test Stream" to load the HLS stream</li>
+                <li>The video should start playing automatically</li>
+                <li>Use quality selector to change video quality</li>
+                <li>Monitor the status panel for stream metrics</li>
+            </ol>
+            <p><strong>Direct URLs for testing:</strong></p>
+            <ul>
+                <li>720p: <a href="http://localhost:8080/api/streams/hls/test-stream-123/720p/playlist.m3u8" target="_blank">http://localhost:8080/api/streams/hls/test-stream-123/720p/playlist.m3u8</a></li>
+                <li>480p: <a href="http://localhost:8080/api/streams/hls/test-stream-123/480p/playlist.m3u8" target="_blank">http://localhost:8080/api/streams/hls/test-stream-123/480p/playlist.m3u8</a></li>
+                <li>360p: <a href="http://localhost:8080/api/streams/hls/test-stream-123/360p/playlist.m3u8" target="_blank">http://localhost:8080/api/streams/hls/test-stream-123/360p/playlist.m3u8</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        let hls;
+        const video = document.getElementById('video');
+        
+        function loadStream(streamId) {
+            const streamUrl = `http://localhost:8080/api/streams/hls/${streamId}/720p/playlist.m3u8`;
+            
+            document.getElementById('streamUrl').textContent = streamUrl;
+            document.getElementById('streamStatus').textContent = 'Loading...';
+            
+            if (Hls.isSupported()) {
+                if (hls) {
+                    hls.destroy();
+                }
+                
+                hls = new Hls({
+                    debug: true,
+                    enableWorker: true,
+                    lowLatencyMode: true,
+                    backBufferLength: 90
+                });
+                
+                hls.loadSource(streamUrl);
+                hls.attachMedia(video);
+                
+                hls.on(Hls.Events.MANIFEST_PARSED, function() {
+                    document.getElementById('streamStatus').textContent = 'Stream loaded';
+                    document.getElementById('streamStatus').className = 'success';
+                    video.play();
+                    updateStats();
+                });
+                
+                hls.on(Hls.Events.ERROR, function (event, data) {
+                    if (data.fatal) {
+                        document.getElementById('streamStatus').textContent = 'Error: ' + data.type;
+                        document.getElementById('streamStatus').className = 'error';
+                        
+                        switch(data.type) {
+                            case Hls.ErrorTypes.NETWORK_ERROR:
+                                console.log('Network error, trying to recover');
+                                hls.startLoad();
+                                break;
+                            case Hls.ErrorTypes.MEDIA_ERROR:
+                                console.log('Media error, trying to recover');
+                                hls.recoverMediaError();
+                                break;
+                            default:
+                                console.error('Fatal error, cannot recover');
+                                hls.destroy();
+                                break;
+                        }
+                    }
+                });
+                
+                // Update stats periodically
+                setInterval(updateStats, 1000);
+                
+            } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                // Native HLS support (Safari)
+                video.src = streamUrl;
+                video.addEventListener('loadedmetadata', function() {
+                    document.getElementById('streamStatus').textContent = 'Stream loaded (native)';
+                    video.play();
+                });
+            } else {
+                document.getElementById('streamStatus').textContent = 'HLS not supported';
+                document.getElementById('streamStatus').className = 'error';
+            }
+        }
+        
+        function updateStats() {
+            if (hls && video) {
+                const buffered = video.buffered;
+                const bufferLength = buffered.length > 0 
+                    ? (buffered.end(buffered.length - 1) - video.currentTime).toFixed(1)
+                    : 0;
+                    
+                document.getElementById('bufferLength').textContent = bufferLength + 's';
+                document.getElementById('bandwidth').textContent = 
+                    hls.bandwidthEstimate ? (hls.bandwidthEstimate / 1000000).toFixed(2) + ' Mbps' : '-';
+                document.getElementById('currentQuality').textContent = 
+                    hls.currentLevel >= 0 ? hls.levels[hls.currentLevel].height + 'p' : 'Auto';
+            }
+        }
+        
+        function playStream() {
+            video.play();
+        }
+        
+        function pauseStream() {
+            video.pause();
+        }
+        
+        function changeQuality() {
+            const select = document.getElementById('qualitySelect');
+            const quality = select.value;
+            
+            if (quality === '-1') {
+                // Auto quality
+                const streamUrl = `http://localhost:8080/api/streams/hls/test-stream-123/720p/playlist.m3u8`;
+                loadStream('test-stream-123');
+            } else {
+                // Specific quality
+                const streamUrl = `http://localhost:8080/api/streams/hls/test-stream-123/${quality}p/playlist.m3u8`;
+                
+                if (hls) {
+                    hls.destroy();
+                }
+                
+                hls = new Hls();
+                hls.loadSource(streamUrl);
+                hls.attachMedia(video);
+                document.getElementById('streamUrl').textContent = streamUrl;
+            }
+        }
+        
+        // Auto-load stream on page load
+        window.addEventListener('load', function() {
+            console.log('Page loaded, ready to stream');
+        });
+    </script>
+</body>
+</html>

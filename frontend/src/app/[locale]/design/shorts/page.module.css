@@ -1,0 +1,743 @@
+/* compact-video.module.css */
+.shortContainer{
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: var(--shadow-md);
+}
+.videoCard {
+    max-width: 400px;
+    background-color: #000;
+}
+.videoCard {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 400px;
+    height: 700px;
+    box-shadow: var(--shadow-md);
+    background-color: #000;
+}
+
+/* Video Container */
+.videoWrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.videoElement {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Play/Pause Overlay */
+.playPauseOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+.videoWrapper:active .playPauseOverlay {
+    opacity: 1;
+}
+
+.playPauseIcon {
+    width: 64px;
+    height: 64px;
+    color: rgba(255, 255, 255, 0.9);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Mute Button */
+.muteButton {
+    position: absolute;
+    bottom: 100px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    color: white;
+    cursor: pointer;
+    z-index: 5;
+    /* backdrop-filter removed for performance */
+    transition: background-color 0.2s ease;
+}
+
+.muteButton:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* Creator Bar */
+.creatorBar {
+    position: absolute;
+    top: 16px;
+    left: 0;
+    width: 100%;
+    padding: 0 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 3;
+}
+
+.creatorInfo {
+    display: flex;
+    align-items: center;
+}
+
+.avatarContainer {
+    position: relative;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    object-fit: cover;
+}
+
+.verifiedBadge {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 16px;
+    height: 16px;
+    background-color: #3b82f6;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+    box-shadow: var(--shadow-md);
+}
+
+.verifiedIcon {
+    color: white;
+}
+
+.nameContainer {
+    display: flex;
+    flex-direction: column;
+}
+
+.creatorName {
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    /*  - Removed for performance */
+}
+
+.creatorUsername {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 13px;
+    /*  - Removed for performance */
+}
+
+.followButton {
+    background-color: transparent;
+    color: white;
+    border: 1.5px solid white;
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.followButton:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.followButton.following {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Sound Attribution */
+.soundAttribution {
+    position: absolute;
+    bottom: 220px;
+    left: 16px;
+    display: flex;
+    align-items: center;
+    z-index: 3;
+    max-width: 80%;
+}
+
+.musicIcon {
+    color: white;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.soundContainer {
+    display: flex;
+    align-items: center;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.soundName {
+    color: white;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    
+}
+
+/* Caption Overlay */
+.captionOverlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: var(--space-4); /* Removed for performance */
+    background: rgba(0, 0, 0, 0.6); /* Simplified background for performance */
+    z-index: 3;
+}
+
+.captionContainer {
+    max-height: 80px;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    margin-bottom: 24px;
+}
+
+.captionContainer.expanded {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.caption {
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+    
+}
+
+.description {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+    margin: 0 0 8px 0;
+    
+}
+
+.hashtagsContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.hashtag {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.hashtag:hover {
+    color: #3b82f6;
+}
+
+/* Engagement Bar */
+
+.engagementButton {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.iconContainer {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: var(--radius-full);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    /* Performance: backdrop-filter: blur(4px); - Removed for performance */
+}
+
+.engagementButton:hover .iconContainer {
+    background-color: rgba(0, 0, 0, 0.7);
+    transform: scale(1.05);
+}
+
+.engagementIcon {
+    color: white;
+}
+
+
+
+
+.engagementCount {
+    font-size: 12px;
+    font-weight: 500;
+    color: white;
+    
+}
+
+/* Comments Drawer */
+.commentsDrawer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 400px;
+    background-color: white;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    box-shadow: var(--shadow-md);
+    animation: slideUp 0.3s ease;
+}
+
+/* @keyframes slideUp removed - using global.css */
+
+.commentsHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* Use class: p-4 */ padding: var(--space-4);
+}
+
+.commentsTitle {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0f172a;
+    margin: 0;
+}
+
+.closeButton {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    border-radius: var(--radius-full);
+    color: #64748b;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.closeButton:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.commentsList {
+    flex: 1;
+    overflow-y: auto;
+    /* Use class: p-4 */ padding: var(--space-4);
+    margin-bottom: 20px;
+}
+
+.commentAvatar {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    margin-right: 12px;
+    object-fit: cover;
+}
+
+.commentContent {
+    flex: 1;
+}
+
+.commentHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.commentUserName {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.commentTime {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.commentText {
+    font-size: 14px;
+    line-height: 1.4;
+    color: #334155;
+    margin: 0 0 8px 0;
+}
+
+.commentActions {
+    display: flex;
+    gap: 16px;
+}
+
+.commentLikeButton,
+.commentReplyButton {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    color: #64748b;
+    font-size: 12px;
+    padding: 0;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.commentLikeButton:hover,
+.commentReplyButton:hover {
+    color: #0f172a;
+}
+
+.commentActionIcon {
+    color: inherit;
+}
+
+.commentInput {
+    display: flex;
+    align-items: center;
+    /* Use class: p-3 */ padding: var(--space-3);
+    background-color: white;
+}
+
+.commentInputField {
+    flex: 1;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    padding: 10px 16px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.commentInputField:focus {
+    border-color: #3b82f6;
+    box-shadow: var(--shadow-md);
+}
+
+.commentPostButton {
+    background: none;
+    border: none;
+    color: #3b82f6;
+    font-weight: 600;
+    font-size: 14px;
+    margin-left: 12px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.commentPostButton:hover {
+    color: #1d4ed8;
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+    .videoCard {
+        height: 600px;
+    }
+
+    .soundAttribution {
+        bottom: 180px;
+    }
+
+
+
+    .captionContainer {
+        max-height: 60px;
+    }
+
+    .captionContainer.expanded {
+        max-height: 120px;
+    }
+
+    .commentsDrawer {
+        height: 350px;
+    }
+}
+
+@media (max-width: 320px) {
+    .videoCard {
+        height: 500px;
+    }
+
+    .soundAttribution {
+        bottom: 160px;
+    }
+
+
+    .iconContainer {
+        width: 40px;
+        height: 40px;
+    }
+
+    .engagementIcon {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+/* =================================================================
+   DARK THEME SUPPORT
+   ================================================================= */
+
+@media (prefers-color-scheme: dark) {
+    .shortContainer {
+        box-shadow: var(--shadow-md);
+    }
+
+    .videoCard {
+        box-shadow: var(--shadow-md);
+    }
+
+    /* Creator Bar */
+    .creatorName {
+        color: #f3f4f6;
+    }
+
+    .creatorUsername {
+        color: rgba(243, 244, 246, 0.8);
+    }
+
+    .followButton {
+        color: #f3f4f6;
+        border-color: #f3f4f6;
+    }
+
+    .followButton:hover {
+        background-color: rgba(243, 244, 246, 0.2);
+    }
+
+    .followButton.following {
+        background-color: rgba(243, 244, 246, 0.2);
+    }
+
+    /* Sound Attribution */
+    .musicIcon {
+        color: #f3f4f6;
+    }
+
+    .soundName {
+        color: #f3f4f6;
+    }
+
+    /* Caption Overlay */
+    .captionOverlay {
+        background: var(--bg-primary));
+    }
+
+    .caption {
+        color: #f3f4f6;
+    }
+
+    .description {
+        color: #f3f4f6;
+    }
+
+    .hashtag {
+        color: #60a5fa;
+    }
+
+    .hashtag:hover {
+        color: #93c5fd;
+    }
+
+    /* Engagement Sidebar */
+    .engagementButton {
+        color: #f3f4f6;
+    }
+
+    .engagementButton:hover .iconContainer {
+        background-color: rgba(243, 244, 246, 0.2);
+    }
+
+    .engagementCount {
+        color: #f3f4f6;
+    }
+
+    /* Comments Drawer */
+    .commentsDrawer {
+        background-color: #1f2937;
+    }
+
+    .commentsHeader {
+        border-bottom-color: #374151;
+    }
+
+    .commentsTitle {
+        color: #f3f4f6;
+    }
+
+    .closeButton {
+        color: #9ca3af;
+    }
+
+    .closeButton:hover {
+        background-color: #374151;
+        color: #f3f4f6;
+    }
+
+    .commentUserName {
+        color: #f3f4f6;
+    }
+
+    .commentTime {
+        color: #9ca3af;
+    }
+
+    .commentText {
+        color: #d1d5db;
+    }
+
+    .commentLikeButton,
+    .commentReplyButton {
+        color: #9ca3af;
+    }
+
+    .commentLikeButton:hover,
+    .commentReplyButton:hover {
+        color: #f3f4f6;
+    }
+
+    .commentInput {
+        border-top-color: #374151;
+        background-color: #1f2937;
+    }
+
+    .commentInputField {
+        background-color: #374151;
+        border-color: #4b5563;
+        color: #f3f4f6;
+    }
+
+    .commentInputField:focus {
+        border-color: #60a5fa;
+        box-shadow: var(--shadow-md);
+    }
+
+    .commentInputField::placeholder {
+        color: #6b7280;
+    }
+
+    .commentPostButton {
+        color: #60a5fa;
+    }
+
+    .commentPostButton:hover {
+        color: #3b82f6;
+    }
+
+    /* Mute Button */
+    .muteButton {
+        background-color: rgba(31, 41, 55, 0.5);
+    }
+
+    .muteButton:hover {
+        background-color: rgba(31, 41, 55, 0.7);
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) and (prefers-color-scheme: dark) {
+    .videoCard {
+        border: 2px solid #60a5fa;
+    }
+
+    .followButton {
+        border-width: 2px;
+        border-color: #60a5fa;
+        color: #93c5fd;
+    }
+
+    .commentsDrawer {
+        border-top: 2px solid #60a5fa;
+    }
+
+    .commentsHeader {
+        border-bottom-color: #60a5fa;
+    }
+
+    .commentInput {
+        border-top-color: #60a5fa;
+    }
+
+    .commentInputField {
+        border-color: #60a5fa;
+        border-width: 2px;
+    }
+
+    .hashtag {
+        color: #93c5fd;
+    }
+
+    .engagementButton {
+        color: #93c5fd;
+    }
+
+    .commentPostButton {
+        color: #93c5fd;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .playPauseOverlay,
+    .muteButton,
+    .followButton,
+    .engagementButton,
+    .closeButton,
+    .commentLikeButton,
+    .commentReplyButton,
+    .commentInputField,
+    .commentPostButton {
+        transition: none;
+    }
+
+    .commentsDrawer {
+        animation: none;
+    }
+
+    /* @keyframes slideUp removed - using global.css */
+}

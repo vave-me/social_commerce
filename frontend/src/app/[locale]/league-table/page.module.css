@@ -1,0 +1,245 @@
+/* League Table Page - Premier League Design */
+
+.container {
+    composes: container from global;
+    max-width: 1200px; /* Narrower than global container */
+    padding: 24px;
+    min-height: calc(100vh - 200px);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.title {
+    composes: title-xl from global;
+    color: var(--premier-purple);
+    margin: 0 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 1.125rem;
+    color: #666;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tableWrapper {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border: 2px solid var(--gray-200);
+    overflow: hidden;
+    margin-bottom: 32px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table thead {
+    background: var(--premier-purple);
+    color: var(--white);
+}
+
+.table th {
+    /* Use class: p-4 */ padding: var(--space-4);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 13px;
+}
+
+.positionHeader {
+    width: 60px;
+    text-align: center;
+}
+
+.teamHeader {
+    min-width: 200px;
+}
+
+.numberHeader {
+    width: 50px;
+    text-align: center;
+}
+
+.pointsHeader {
+    width: 60px;
+    text-align: center;
+    color: var(--premier-green);
+}
+
+.row {
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.row:hover {
+    background: #f9f9f9;
+}
+
+.row:last-child {
+    border-bottom: none;
+}
+
+.position {
+    text-align: center;
+    /* Use class: p-3 */ padding: var(--space-3);
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: 14px;
+    background: #f0f0f0;
+    color: var(--premier-purple);
+}
+
+.positionBadge.championsLeague {
+    background: var(--premier-green);
+    color: var(--premier-purple);
+}
+
+.positionBadge.europaLeague {
+    background: #ffa500;
+    color: var(--premier-purple);
+}
+
+.positionBadge.relegation {
+    background: #ff0000;
+    color: var(--white);
+}
+
+.team {
+    /* Use class: p-3 */ padding: var(--space-3);
+    color: var(--premier-purple);
+    font-size: 15px;
+}
+
+.number {
+    text-align: center;
+    /* Use class: p-3 */ padding: var(--space-3);
+    font-size: 14px;
+}
+
+.positive {
+    color: #00c853;
+    font-weight: 600;
+}
+
+.negative {
+    color: #d32f2f;
+    font-weight: 600;
+}
+
+.points {
+    text-align: center;
+    /* Use class: p-3 */ padding: var(--space-3);
+    font-size: 16px;
+    color: var(--premier-purple);
+}
+
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    padding: 24px;
+    background: #f8f9fa;
+    border-radius: var(--radius-lg);
+}
+
+.legendItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #666;
+}
+
+.legendBadge {
+    width: 20px;
+    height: 20px;
+    border-radius: var(--radius-full);
+    background: #f0f0f0;
+}
+
+.legendBadge.championsLeague {
+    background: var(--premier-green);
+}
+
+.legendBadge.europaLeague {
+    background: #ffa500;
+}
+
+.legendBadge.relegation {
+    background: #ff0000;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .container {
+        /* Use class: p-4 */ padding: var(--space-4);
+        letter-spacing: 1px;
+    }
+    
+    .tableWrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .table {
+        min-width: 600px;
+    }
+    
+    .legend {
+        flex-direction: column;
+        gap: 12px;
+        /* Use class: p-4 */ padding: var(--space-4);
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+}
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {.container,
+  .wrapper,
+  .card,
+  .panel {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+  }
+  
+  .input,
+  .textarea,
+  .select {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+  }
+  
+  .btn,
+  .button {
+    background: var(--premier-green);
+    color: var(--gray-950);
+    border-color: var(--premier-green);
+  }
+
+.button:focus-visible {
+  outline: 2px solid var(--premier-purple);
+  outline-offset: 2px;
+}
+  
+  .btn:hover,
+  .button:hover {
+    background: var(--premier-green-hover);
+    border-color: var(--premier-green-hover);
+  }
+}

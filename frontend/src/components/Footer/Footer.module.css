@@ -1,0 +1,199 @@
+/* Premium Footer - Professional Design with Theme Support */
+
+.footer {
+    background: var(--premier-purple);
+    border-top: calc(var(--space-px) * 2) solid var(--premier-green);
+    padding: var(--space-8) var(--space-0);
+    margin-top: auto;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Dark mode handled by CSS variables */
+
+/* Glow effect removed - no heavy effects */
+
+.container {
+    max-width: 1400px; /* Constrained to application max-width */
+    margin: var(--space-0) auto;
+    padding: var(--space-0) var(--space-4);
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    text-align: center;
+}
+
+/* Footer Links */
+.footerLinks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+}
+
+.footerLink {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: var(--font-medium);
+    padding: var(--space-2) var(--space-4);
+    transition: var(--transition-all);
+    border-radius: var(--radius-md);
+    position: relative;
+    letter-spacing: calc(var(--space-px) * 0.02);
+}
+
+/* Underline effect removed - keep it simple */
+
+.footerLink:hover {
+    color: var(--premier-green);
+    background: rgba(0, 255, 135, 0.1);
+}
+
+.separator {
+    color: rgba(255, 255, 255, 0.3);
+    font-size: var(--text-xs);
+    user-select: none;
+    opacity: calc(0.6);
+}
+
+/* Copyright */
+.copyright {
+    font-size: var(--text-sm);
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: calc(var(--space-px) * 0.01);
+    font-weight: var(--font-regular);
+}
+
+/* Powered By */
+.poweredBy {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.poweredByText {
+    font-weight: var(--font-regular);
+    opacity: calc(0.8);
+}
+
+.vaveLink {
+    color: var(--premier-green);
+    text-decoration: none;
+    font-weight: var(--font-semibold);
+    transition: var(--transition-all);
+    position: relative;
+    padding: var(--space-0) var(--space-1);
+    border-radius: var(--radius-base);
+}
+
+.vaveLink::before {
+    content: '';
+    position: absolute;
+    inset: var(--space-0);
+    border-radius: var(--radius-base);
+    background: var(--footer-border);
+    opacity: calc(0);
+    transform: scale(calc(0.8));
+    transition: var(--transition-all);
+    z-index: calc(-1);
+}
+
+.vaveLink:hover {
+    color: var(--footer-bg);
+    transform: translateY(calc(var(--space-px) * -1));
+}
+
+.vaveLink:hover::before {
+    opacity: calc(1);
+    transform: scale(calc(1));
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .footer::before {
+        animation: none;
+    }
+    
+    .footerLink,
+    .vaveLink {
+        transition: none;
+    }
+    
+    .footerLink:hover,
+    .vaveLink:hover {
+        transform: none;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .footer {
+        border-top-width: calc(var(--space-px) * 3);
+    }
+    
+    .footerLink {
+        border: var(--space-px) solid transparent;
+    }
+    
+    .footerLink:hover {
+        border-color: var(--footer-link-hover);
+    }
+    
+    .vaveLink {
+        text-decoration: underline;
+    }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .footer {
+        padding: var(--space-8) var(--space-0);
+    }
+    
+    .content {
+        gap: var(--space-4);
+    }
+    
+    .footerLinks {
+        font-size: var(--text-sm);
+    }
+    
+    .separator {
+        margin: var(--space-0) var(--space-1);
+    }
+    
+    .copyright {
+        font-size: var(--text-sm);
+    }
+    
+    .poweredBy {
+        font-size: var(--text-xs);
+    }
+}
+
+@media (max-width: 480px) {
+    .footer {
+        padding: var(--space-6) var(--space-0);
+    }
+    
+    .footerLinks {
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+    
+    .separator {
+        display: none;
+    }
+    
+    .footerLink {
+        padding: var(--space-2) var(--space-4);
+    }
+}

@@ -1,0 +1,162 @@
+/* Games Page - Premier League Design */
+
+.pageContainer {
+    width: 100%;
+    min-height: 100vh;
+    background: #f8f9fa;
+}
+
+/* Container - extends global container with page-specific padding */
+.container {
+    composes: container from global;
+    padding: 24px; /* Override default padding */
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 40px 0;
+    background: var(--premier-purple);
+    color: white;
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: 900;
+    margin: 0 0 12px 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--white);
+}
+
+.subtitle {
+    font-size: 1.125rem;
+    opacity: 0.9;
+    margin: 0;
+    color: var(--premier-green);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.filters {
+    background: var(--white);
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-md);
+    border: 2px solid var(--gray-200);
+}
+
+.matchesGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.error {
+    background: #fee2e2;
+    color: #dc2626;
+    /* Use class: p-4 */ padding: var(--space-4);
+    margin-bottom: 24px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.empty {
+    text-align: center;
+    padding: 9px 18px;
+    color: #666;
+    font-size: 18px;
+}
+
+.loadMore {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.loadMoreButton {
+    padding: 8px 16px;
+    background: var(--premier-green);
+    color: var(--premier-purple);
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.loadMoreButton:hover {
+    background: #00e07a;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .container {
+        /* Use class: p-4 */ padding: var(--space-4);
+    }
+    
+    .title {
+        font-size: 2rem;
+        letter-spacing: 1px;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .matchesGrid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 1.5rem;
+    }
+    
+    .loadMoreButton {
+        width: 100%;
+    }
+}
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {.container,
+  .wrapper,
+  .card,
+  .panel {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+  }
+  
+  .input,
+  .textarea,
+  .select {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+  }
+  
+  .btn,
+  .button {
+    background: var(--premier-green);
+    color: var(--gray-950);
+    border-color: var(--premier-green);
+  }
+
+.button:focus-visible {
+  outline: 2px solid var(--premier-purple);
+  outline-offset: 2px;
+}
+  
+  .btn:hover,
+  .button:hover {
+    background: var(--premier-green-hover);
+    border-color: var(--premier-green-hover);
+  }
+}

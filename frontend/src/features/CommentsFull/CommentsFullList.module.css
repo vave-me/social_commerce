@@ -1,0 +1,92 @@
+/* CommentsFullList.module.css */
+
+.container {
+    display: flex;
+    flex-direction: column;
+}
+
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* Use class: p-4 */ padding: var(--space-4);
+    font-size: 14px;
+}
+
+.emptyIcon {
+    color: var(--primary-color);
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.emptyText {
+    margin: 0;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ===== DARK THEME SUPPORT ===== */
+@media (prefers-color-scheme: dark) {
+    .container {
+        background-color: var(--surface-primary);
+        color: var(--text-primary);
+    }
+
+    .emptyState {
+        color: var(--text-tertiary);
+    }
+
+    .emptyIcon {
+        color: var(--primary-color);
+    }
+
+    .emptyText {
+        color: var(--text-tertiary);
+    }
+
+    /* Enhanced Dark Theme Features */
+    .container.loading {
+        background-color: var(--color-neutral-700);
+    }
+
+    .container.error {
+        background-color: var(--color-error-alpha-10);
+        border: 1px solid var(--color-error-700);
+        border-radius: var(--radius-lg);
+    }
+
+    .emptyState.interactive {
+        background-color: var(--color-neutral-700);
+        border-radius: 12px;
+        padding: 32px;
+        margin: 16px;
+        border: 2px dashed var(--color-neutral-600);
+        transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    }
+
+    .emptyState.interactive:hover {
+        background-color: var(--color-neutral-600);
+        border-color: var(--primary-color);
+        transform: translateY(-1px);
+    }
+
+    .emptyIcon.animated {
+        animation: bounce 2s ease-in-out infinite;
+    }
+
+    /* Animation bounce removed - using global.css */
+
+    .container.hasComments {
+        background: var(--color-neutral-800);
+    }
+
+    .emptyState.premium {
+        background: var(--color-neutral-800);
+        border-color: var(--color-warning-600);
+    }
+
+    .emptyIcon.premium {
+        color: var(--color-warning);
+    }
+}

@@ -1,0 +1,257 @@
+/* CommentsFullInput.module.css */
+
+.inputSection {
+    display: flex;
+    align-items: center;
+    /* Use class: p-2 */ padding: var(--space-2);
+    border-top: 1px solid var(--border-primary);
+    position: relative;
+}
+
+.inputField {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid var(--border-secondary);
+    border-radius: 16px;
+    font-size: 14px;
+    color: var(--text-primary);
+    background-color: var(--surface-primary);
+    margin: 0 8px;
+}
+
+.inputField::placeholder {
+    color: var(--text-tertiary);
+}
+
+.inputField:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.inputField:disabled {
+    background-color: var(--surface-secondary);
+    cursor: not-allowed;
+}
+
+.submitButton {
+    background-color: var(--primary-color);
+    border: none;
+    color: var(--text-inverse);
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+}
+
+.submitButton:hover {
+    background-color: var(--primary-color-hover);
+}
+
+.submitButton:disabled {
+    background-color: var(--surface-disabled);
+    cursor: not-allowed;
+}
+
+.submitButton:focus {
+    outline: 3px solid var(--color-pl-green);
+    outline-offset: 2px;
+}
+
+.submitButton svg {
+    width: 16px;
+    height: 16px;
+}
+
+.emojiButton {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 14px;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.emojiButton:hover {
+    color: var(--primary-color);
+}
+
+.emojiButton:focus {
+    outline: 3px solid var(--color-pl-green);
+    outline-offset: 2px;
+}
+
+.emojiButton:disabled {
+    color: var(--text-disabled);
+    cursor: not-allowed;
+}
+
+.emojiPickerWrapper {
+    position: absolute;
+    bottom: 60px;
+    left: 10px;
+    z-index: 1000;
+    background: var(--surface-primary);
+    border: 1px solid var(--border-secondary);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.attachmentLabel {
+    background: none;
+    border: none;
+    color: var(--color-primary-600);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.attachmentLabel:hover {
+    color: var(--color-primary-700);
+}
+
+.attachmentLabel:focus {
+    outline: 3px solid var(--color-pl-green);
+    outline-offset: 2px;
+}
+
+.hiddenFileInput {
+    display: none;
+}
+
+.fileNameDisplay {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-right: 8px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 100px;
+}
+
+/* ===== DARK THEME SUPPORT ===== */
+@media (prefers-color-scheme: dark) {
+    .inputSection {
+        background-color: var(--color-neutral-800);
+        border-top-color: var(--border-secondary);
+    }
+
+    .inputField {
+        background-color: var(--surface-secondary);
+        border-color: var(--border-secondary);
+        color: var(--text-primary);
+    }
+
+    .inputField::placeholder {
+        color: var(--text-tertiary);
+    }
+
+    .inputField:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 2px var(--primary-color-alpha-10);
+    }
+
+    .inputField:disabled {
+        background-color: var(--surface-tertiary);
+        color: var(--text-disabled);
+    }
+
+    .submitButton {
+        background-color: var(--primary-color);
+    }
+
+    .submitButton:hover {
+        background-color: var(--primary-color-hover);
+    }
+
+    .submitButton:disabled {
+        background-color: var(--surface-disabled);
+    }
+
+    .submitButton:focus {
+        outline-color: var(--primary-color);
+    }
+
+    .emojiButton {
+        color: var(--text-tertiary);
+    }
+
+    .emojiButton:hover {
+        color: var(--primary-color);
+    }
+
+    .emojiButton:focus {
+        outline-color: var(--primary-color);
+    }
+
+    .emojiButton:disabled {
+        color: var(--text-disabled);
+    }
+
+    .emojiPickerWrapper {
+        background: var(--surface-primary);
+        border-color: var(--border-secondary);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .attachmentLabel {
+        color: var(--primary-color);
+    }
+
+    .attachmentLabel:hover {
+        color: var(--primary-color-hover);
+    }
+
+    .attachmentLabel:focus {
+        outline-color: var(--primary-color);
+    }
+
+    .fileNameDisplay {
+        color: var(--text-secondary);
+        background-color: var(--surface-secondary);
+        padding: 4px 8px;
+        border-radius: var(--radius-base);
+    }
+
+    /* Enhanced Dark Theme Features */
+    .inputSection.focused {
+        background-color: var(--color-neutral-700);
+        border-top: 2px solid var(--primary-color);
+    }
+
+    .inputField.error {
+        border-color: var(--color-error);
+        box-shadow: 0 0 0 2px var(--color-error-alpha-10);
+    }
+
+    .inputField.success {
+        border-color: var(--color-success);
+        box-shadow: 0 0 0 2px var(--color-success-alpha-10);
+    }
+
+    .submitButton.loading {
+        background-color: var(--surface-disabled);
+        animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    /* Animation pulse removed - using global.css */
+
+    .emojiButton.active {
+        color: var(--color-warning);
+        background-color: var(--surface-warning-alpha-10);
+        border-radius: var(--radius-base);
+    }
+
+    .attachmentLabel.hasFile {
+        color: var(--color-success);
+    }
+
+    .fileNameDisplay.uploading {
+        background: var(--surface-secondary);
+        background-size: 200% 100%;
+        animation: loading 1.5s infinite;
+    }
+
+    /* Animation loading removed - using global.css */
+}

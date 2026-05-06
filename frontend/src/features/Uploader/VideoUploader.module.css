@@ -1,0 +1,206 @@
+.container {
+    margin-bottom: var(--space-4);
+    border: 1px dashed var(--border-secondary);
+    border-radius: var(--radius-lg);
+    /* Use class: p-4 */ padding: var(--space-4);
+}
+
+.title {
+    margin-top: 0;
+    font-size: var(--text-lg);
+    color: var(--text-primary);
+}
+
+.convertingNotice {
+    text-align: center;
+    color: var(--color-warning);
+    font-weight: 600;
+    margin-bottom: var(--space-3);
+}
+
+.progressRow {
+    margin-top: var(--space-3);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.progressBar {
+    flex: 1;
+    appearance: none;
+    height: var(--space-3);
+    border-radius: var(--radius-md);
+}
+
+.progressBar::-webkit-progress-bar {
+    background-color: var(--surface-tertiary);
+    border-radius: var(--radius-md);
+}
+
+.progressBar::-webkit-progress-value {
+    background-color: var(--primary-color);
+    border-radius: var(--radius-md);
+}
+
+.progressBar::-moz-progress-bar {
+    background-color: var(--primary-color);
+    border-radius: var(--radius-md);
+}
+
+.progressText {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    width: var(--space-12);
+    text-align: right;
+}
+
+.successNotice {
+    margin-top: var(--space-2);
+    background-color: var(--surface-success-lightest);
+    color: var(--color-success-700);
+    /* Use class: p-2 */ padding: var(--space-2);
+    font-size: var(--text-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.errorNotice {
+    margin-top: var(--space-2);
+    background-color: var(--surface-error-light);
+    color: var(--color-error-700);
+    /* Use class: p-2 */ padding: var(--space-2);
+    font-size: var(--text-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.uploadButton {
+    margin-top: var(--space-3);
+    background-color: var(--primary-color);
+    color: var(--text-inverse);
+    border: none;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-xl);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+}
+
+.uploadButton:hover:not(:disabled) {
+    background-color: var(--primary-color-dark);
+}
+
+.uploadButton:disabled {
+    background-color: var(--surface-disabled);
+    cursor: not-allowed;
+}
+
+/* Dark Theme Support */
+@media (prefers-color-scheme: dark) {
+    .container {
+        background-color: var(--surface-primary);
+        border: 1px dashed var(--border-secondary);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .title {
+        color: var(--text-primary);
+    }
+
+    .convertingNotice {
+        color: var(--color-warning);
+        background-color: var(--surface-warning-light);
+        /* Use class: p-2 */ padding: var(--space-2);
+        border: 1px solid var(--border-warning-light);
+    }
+
+    .progressBar::-webkit-progress-bar {
+        background-color: var(--surface-secondary);
+        border: 1px solid var(--border-secondary);
+    }
+
+    .progressBar::-webkit-progress-value {
+        background-color: var(--primary-color);
+    }
+
+    .progressBar::-moz-progress-bar {
+        background-color: var(--primary-color);
+    }
+
+    .progressText {
+        color: var(--text-secondary);
+    }
+
+    .successNotice {
+        background-color: var(--surface-success-alpha-10);
+        color: var(--color-success);
+        border: 1px solid var(--border-success-alpha-30);
+    }
+
+    .errorNotice {
+        background-color: var(--surface-error-alpha-10);
+        color: var(--color-error);
+        border: 1px solid var(--border-error-alpha-30);
+    }
+
+    .uploadButton {
+        background-color: var(--primary-color);
+        color: var(--text-inverse);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .uploadButton:hover:not(:disabled) {
+        background-color: var(--primary-color-dark);
+    }
+
+    .uploadButton:disabled {
+        background-color: var(--surface-tertiary);
+        color: var(--text-disabled);
+    }
+}
+
+
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    .container {
+        border-width: 2px;
+    }
+
+    .uploadButton {
+        border: 2px solid transparent;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .container {
+            border-color: var(--primary-color);
+        }
+
+        .uploadButton {
+            border-color: var(--primary-color);
+        }
+
+        .successNotice {
+            border-width: 2px;
+        }
+
+        .errorNotice {
+            border-width: 2px;
+        }
+
+        .convertingNotice {
+            border-width: 2px;
+        }
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .uploadButton {
+        transition: none;
+    }
+}

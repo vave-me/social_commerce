@@ -1,0 +1,245 @@
+/* ===============================================================================
+   MERCHANT SETTINGS - PREMIUM STANDALONE STYLES
+   Professional, elegant admin interface with WCAG 2.1 compliance
+   =============================================================================== */
+
+/* ===== PAGE LAYOUT ===== */
+.container {
+  min-height: 100vh;
+  background: var(--admin-bg-secondary);
+  padding: var(--admin-spacing-xl);
+}
+
+.content {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: var(--admin-bg-primary);
+  border: 1px solid var(--admin-border-primary);
+  border-radius: var(--admin-radius-lg);
+  padding: var(--admin-spacing-xl);
+  margin-bottom: var(--admin-spacing-xl);
+  box-shadow: var(--admin-shadow-sm);
+}
+
+.headerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-spacing-lg);
+}
+
+.title {
+  font-size: var(--admin-font-3xl);
+  font-weight: 700;
+  color: var(--admin-text-primary);
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  display: flex;
+  align-items: center;
+  gap: var(--admin-spacing-md);
+}
+
+.subtitle {
+  font-size: var(--admin-font-base);
+  color: var(--admin-text-secondary);
+  margin: var(--admin-spacing-sm) 0 0 0;
+  line-height: 1.5;
+}
+
+/* ===== BUTTONS ===== */
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--admin-spacing-sm);
+  padding: var(--admin-spacing-sm) var(--admin-spacing-md);
+  background: transparent;
+  color: var(--admin-text-secondary);
+  border: 1px solid transparent;
+  border-radius: var(--admin-radius-md);
+  font-size: var(--admin-font-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--admin-transition-base);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.backButton:hover {
+  color: var(--admin-primary);
+  background: var(--admin-primary-light);
+  border-color: var(--admin-primary);
+  transform: translateX(-2px);
+}
+
+.backButton:active {
+  transform: translateX(-1px);
+}
+
+.backButton:focus-visible {
+  outline: 2px solid var(--admin-primary);
+  outline-offset: 2px;
+}
+
+/* ===== CONTENT CARD ===== */
+.contentCard {
+  background: var(--admin-bg-primary);
+  border: 1px solid var(--admin-border-primary);
+  border-radius: var(--admin-radius-lg);
+  padding: var(--admin-spacing-2xl);
+  box-shadow: var(--admin-shadow-sm);
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== EMPTY STATE ===== */
+.emptyState {
+  text-align: center;
+  padding: var(--admin-spacing-2xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--admin-spacing-lg);
+  color: var(--admin-text-tertiary);
+}
+
+.emptyState svg {
+  color: var(--admin-gray-400);
+  opacity: 0.5;
+}
+
+.emptyState h3 {
+  font-size: var(--admin-font-xl);
+  font-weight: 600;
+  color: var(--admin-text-secondary);
+  margin: 0;
+}
+
+.emptyState p {
+  font-size: var(--admin-font-base);
+  color: var(--admin-text-tertiary);
+  margin: 0;
+  max-width: 400px;
+  line-height: 1.5;
+}
+
+/* ===== ERROR STATE ===== */
+.errorState {
+  background: var(--admin-danger-light);
+  border: 1px solid var(--admin-danger);
+  border-radius: var(--admin-radius-lg);
+  padding: var(--admin-spacing-xl);
+  text-align: center;
+  max-width: 600px;
+  margin: var(--admin-spacing-2xl) auto;
+}
+
+.errorState h2 {
+  color: var(--admin-danger);
+  font-size: var(--admin-font-xl);
+  font-weight: 600;
+  margin: 0 0 var(--admin-spacing-md) 0;
+}
+
+.errorState p {
+  color: var(--admin-text-secondary);
+  font-size: var(--admin-font-base);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .container {
+    padding: var(--admin-spacing-md);
+  }
+
+  .header {
+    padding: var(--admin-spacing-lg);
+  }
+
+  .title {
+    font-size: var(--admin-font-2xl);
+    flex-wrap: wrap;
+  }
+
+  .contentCard {
+    padding: var(--admin-spacing-lg);
+  }
+
+  .backButton {
+    padding: var(--admin-spacing-xs) var(--admin-spacing-sm);
+    font-size: var(--admin-font-xs);
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: var(--admin-font-xl);
+  }
+
+  .subtitle {
+    font-size: var(--admin-font-sm);
+  }
+
+  .emptyState {
+    padding: var(--admin-spacing-lg);
+  }
+}
+
+/* ===== DARK MODE ===== */
+@media (prefers-color-scheme: dark) {
+  .header,
+  .contentCard {
+    background: var(--admin-bg-primary);
+    border-color: var(--admin-border-primary);
+  }
+
+  .backButton:hover {
+    background: rgba(59, 130, 246, 0.1);
+  }
+
+  .errorState {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.3);
+  }
+}
+
+/* ===== PRINT ===== */
+@media print {
+  .backButton {
+    display: none;
+  }
+
+  .container {
+    padding: 0;
+    background: none;
+  }
+
+  .header,
+  .contentCard {
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+}
+
+/* ===== HIGH CONTRAST ===== */
+@media (prefers-contrast: high) {
+  .header,
+  .contentCard {
+    border-width: 2px;
+  }
+
+  .backButton:focus-visible {
+    outline-width: 3px;
+  }
+
+  .errorState {
+    border-width: 2px;
+  }
+}

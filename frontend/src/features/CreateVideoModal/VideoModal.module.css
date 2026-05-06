@@ -1,0 +1,1204 @@
+/* ProductModal.module.css
+   A refined, professional marketplace style (no universal selectors).
+*/
+
+/* ----------------------------------------
+   FADE-DOWN ANIMATION
+---------------------------------------- */
+@keyframes fadeDown {
+    0% {
+        opacity: calc(0);
+        transform: translateY(calc(var(--space-px) * -1));
+    }
+    100% {
+        opacity: calc(1);
+        transform: translateY(calc(0));
+    }
+}
+
+/* ----------------------------------------
+   MODAL OVERLAY
+---------------------------------------- */
+.overlay {
+    position: fixed;
+    top: var(--space-0);
+    left: var(--space-0);
+    z-index: var(--z-modal);
+    width: calc(100 * 1%);
+    height: calc(100 * 1%);
+    background-color: var(--overlay-backdrop);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-5);
+}
+
+/* ----------------------------------------
+   MODAL WRAPPER
+---------------------------------------- */
+.modalWrapper {
+    width: calc(100 * 1%);
+    max-width: calc(var(--space-12) * 17.92);
+    background-color: var(--surface-primary);
+    border-radius: var(--radius-md);
+    max-height: calc(90vh);
+    overflow-y: auto;
+    box-shadow: var(--shadow-2xl);
+    display: flex;
+    flex-direction: column;
+    animation: fadeDown var(--transition-base) ease-out;
+}
+
+/* ----------------------------------------
+   MODAL HEADER
+---------------------------------------- */
+.modalHeader {
+    /* Use class: p-4 */ padding: var(--space-4);
+    background-color: var(--surface-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.modalTitle {
+    font-size: var(--text-xl);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    margin: calc(0);
+}
+
+/* Close button (X icon) */
+.closeButton {
+    background: transparent;
+    border: none;
+    padding: var(--space-1);
+    cursor: pointer;
+    border-radius: var(--radius-base);
+    transition: transform var(--transition-fast);
+}
+.closeButton:hover {
+    transform: rotate(90deg);
+}
+.closeButton img {
+    width: var(--space-5);
+    height: var(--space-5);
+}
+
+/* ----------------------------------------
+   STEPS CONTAINER
+---------------------------------------- */
+.stepsContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: var(--space-3);
+    gap: var(--space-6);
+}
+
+/* Step circle - default */
+.singleStep,
+.singleStepActive {
+    position: relative;
+    width: var(--space-10);
+    height: var(--space-10);
+    border-radius: var(--radius-full);
+    background-color: var(--text-tertiary);
+    color: var(--text-inverse);
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Active circle is colored */
+.singleStepActive {
+    background-color: var(--primary-color);
+}
+
+/* Connecting line between step circles */
+.stepLine {
+    flex: calc(1);
+    height: calc(0);
+    background-color: var(--border-primary);
+}
+
+/* Label under the circle */
+.stepCircleLabel {
+    position: absolute;
+    top: var(--space-11);
+    left: calc(50 * 1%);
+    transform: translateX(calc(-50 * 1%));
+    color: var(--text-primary);
+    font-size: var(--text-xs);
+    white-space: nowrap;
+    margin-top: calc(0);
+}
+
+/* ----------------------------------------
+   CONTENT AREA
+---------------------------------------- */
+.contentArea {
+    padding: var(--space-6);
+    flex: calc(1);
+}
+
+/* ----------------------------------------
+   ERROR BOX
+---------------------------------------- */
+.errorBox {
+    background-color: var(--surface-error-lighter);
+    color: var(--color-error);
+    /* Use class: p-3 */ padding: var(--space-3);
+    border-radius: var(--radius-md);
+    font-weight: var(--font-medium);
+    border: var(--space-px) solid var(--color-error-200);
+}
+
+/* ----------------------------------------
+   STEP BOX
+---------------------------------------- */
+.stepBox {
+    background: var(--surface-primary);
+    padding: var(--space-6);
+    border-radius: var(--radius-md);
+    border: var(--space-px) solid var(--border-primary);
+    margin-bottom: var(--space-6);
+}
+
+.stepHeading {
+    font-size: var(--text-xl);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.instruction {
+    margin-bottom: var(--space-4);
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    line-height: calc(1 + calc(var(--space-px) * 0.4));
+}
+
+/* ----------------------------------------
+   FORM & INPUTS
+---------------------------------------- */
+.styledForm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.formRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.formGroup {
+    flex: calc(1);
+    min-width: calc(var(--space-12) * 4.58);
+    display: flex;
+    flex-direction: column;
+}
+.formGroup span {
+    color: var(--color-error);
+    margin-left: var(--space-1);
+}
+
+/* Label styling */
+.label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-1);
+}
+
+/* Basic inputs */
+.textInput,
+.numberInput,
+.selectBox {
+    padding: var(--space-2) var(--space-3);
+    border: var(--space-px) solid var(--border-secondary);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    transition: border-color var(--transition-fast);
+}
+
+.textInput:focus,
+.numberInput:focus,
+.selectBox:focus,
+.descriptionArea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: calc(0) calc(0) calc(0) calc(var(--space-px) * 3) var(--primary-color-alpha-25);
+}
+
+/* Textarea styling */
+.descriptionArea {
+    padding: var(--space-2) var(--space-3);
+    border: var(--space-px) solid var(--border-secondary);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    min-height: var(--space-32);
+    resize: vertical;
+}
+
+/* Button container */
+.buttonContainer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--space-5);
+}
+
+.buttonContainer:focus-visible {
+  outline: calc(var(--space-px) * 2) solid var(--premier-purple);
+  outline-offset: calc(var(--space-px) * 2);
+}
+
+/* Main action button */
+.actionButton {
+    background: var(--primary-color);
+    color: var(--text-inverse);
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+    border: none;
+    padding: var(--space-2) var(--space-5);
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+    transition: background var(--transition-base);
+}
+.actionButton:hover {
+    background: var(--primary-color-hover);
+}
+.actionButton:disabled {
+    background: var(--text-tertiary);
+    cursor: not-allowed;
+}
+
+/* ----------------------------------------
+   TABS (Images / Videos)
+---------------------------------------- */
+.toggleTabs {
+    display: flex;
+    margin-bottom: var(--space-4);
+    border-bottom: calc(var(--space-px) * 2) solid var(--border-primary);
+    gap: var(--space-0);
+}
+.tabButton {
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+    border: none;
+    padding: var(--space-2) var(--space-5);
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    cursor: pointer;
+    transition: background var(--transition-fast), color var(--transition-fast);
+    border-top-left-radius: var(--radius-md);
+    border-top-right-radius: var(--radius-md);
+}
+.tabButton:hover {
+    background: var(--surface-tertiary);
+}
+.tabButtonActive {
+    background: var(--surface-primary) !important;
+    color: var(--primary-color) !important;
+    border-bottom: calc(var(--space-px) * 3) solid var(--primary-color);
+}
+
+/* ----------------------------------------
+   IMAGE/VIDEO GRID / PREVIEW
+---------------------------------------- */
+.imageGrid {
+    margin-top: var(--space-4);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--space-24),1fr));
+    gap: var(--space-3);
+}
+.imagePreview {
+    border: var(--space-px) solid var(--border-primary);
+    border-radius: var(--radius-md);
+    width: calc(100 * 1%);
+    height: var(--space-24);
+    overflow: hidden;
+}
+.imagePreview img {
+    width: calc(100 * 1%);
+    height: calc(100 * 1%);
+    object-fit: cover;
+}
+
+/* Video preview */
+.videoPreview {
+    margin-top: var(--space-4);
+    width: calc(var(--space-12) * 6.67);
+    border: var(--space-px) solid var(--border-primary);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+.videoPreview video {
+    width: calc(100 * 1%);
+    height: auto;
+    display: block;
+}
+
+/* ----------------------------------------
+   PLACEHOLDER (Optional Step)
+---------------------------------------- */
+.placeholder {
+    /* Use class: p-4 */ padding: var(--space-4);
+    border: calc(var(--space-px) * 2) dashed var(--border-secondary);
+    border-radius: var(--radius-md);
+    text-align: center;
+    color: var(--text-tertiary);
+}
+
+/* ----------------------------------------
+   CATEGORY SELECTOR
+---------------------------------------- */
+.categoryInlineWrapper {
+    margin-top: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+/* "Select Category" button */
+.selectorButton {
+    background: var(--surface-primary);
+    border: var(--space-px) solid var(--border-secondary);
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+    /* Use class: p-2 */ padding: var(--space-2);
+    cursor: pointer;
+    transition: border-color var(--transition-fast);
+    width: fit-content;
+}
+.selectorButton:hover {
+    border-color: var(--text-tertiary);
+}
+
+/* Category tree panel (scrollable) */
+.categoryTreePanel {
+    position: relative;
+    margin-top: var(--space-1);
+    border: var(--space-px) solid var(--border-primary);
+    background-color: var(--surface-primary);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    /* Use class: p-3 */ padding: var(--space-3);
+    overflow-y: auto;
+}
+
+/* The top row: "Choose Category" + close btn */
+.treeHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-3);
+}
+.treeHeaderTitle {
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+}
+.closeTreeButton {
+    background: transparent;
+    border: none;
+    font-size: var(--text-sm);
+    color: var(--text-tertiary);
+    cursor: pointer;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-base);
+}
+.closeTreeButton:hover {
+    background-color: var(--surface-tertiary);
+    color: var(--text-secondary);
+}
+
+/* The entire category list container */
+.treeContainer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+/* top row with search & expand/collapse */
+.treeActions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+}
+.treeSearch {
+    flex: calc(1);
+    /* Use class: p-2 */ padding: var(--space-2);
+    border-radius: var(--radius-base);
+    border: var(--space-px) solid var(--border-secondary);
+}
+.treeSearch:focus {
+    border-color: var(--primary-color);
+    box-shadow: calc(0) calc(0) calc(0) calc(var(--space-px) * 3) var(--primary-color-alpha-25);
+}
+.expandAllButton {
+    background: var(--surface-secondary);
+    border: var(--space-px) solid var(--border-secondary);
+    border-radius: var(--radius-base);
+    font-size: var(--text-sm);
+    padding: var(--space-1) var(--space-2);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+.expandAllButton:hover {
+    background-color: var(--surface-tertiary);
+}
+
+/* Single node in tree */
+.nodeWrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Each category row (arrow + name) */
+.nodeRow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-base);
+    transition: background-color var(--transition-fast);
+}
+.nodeRow:hover {
+    background-color: var(--primary-color-light);
+}
+
+/* highlight selected row */
+.selectedRow {
+    background-color: var(--primary-color-light);
+    border-left: var(--space-1) solid var(--primary-color);
+}
+
+/* Arrow icon (► / ▼) */
+.expandIcon {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+.emptyIcon {
+    width: calc(1em);
+    height: calc(1em);
+    display: inline-block;
+}
+
+/* category name text */
+.nodeName {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    font-weight: var(--font-medium);
+    flex: calc(1);
+}
+
+/* indentation + dotted line for sub-nodes */
+.subTree {
+    display: flex;
+    flex-direction: column;
+    margin-left: var(--space-4);
+    border-left: var(--space-px) dashed var(--border-secondary);
+    padding-left: var(--space-2);
+    gap: var(--space-1);
+}
+
+/* Info / error messages in tree */
+.infoMsg {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    margin: var(--space-1) 0 var(--space-1) var(--space-1);
+}
+.errorMsg {
+    font-size: var(--text-sm);
+    color: var(--color-error-700);
+    margin: var(--space-1) 0 var(--space-1) var(--space-1);
+}
+
+/* === DARK THEME === */
+@media (prefers-color-scheme: dark) {
+    /* ----------------------------------------
+       MODAL OVERLAY
+    ---------------------------------------- */
+    .overlay {
+        background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    /* ----------------------------------------
+       MODAL WRAPPER
+    ---------------------------------------- */
+    .modalWrapper {
+        background-color: var(--gray-800, #1f2937);
+        border: var(--space-px) solid var(--gray-700, #374151);
+        box-shadow: var(--shadow-md);
+    }
+
+    /* ----------------------------------------
+       MODAL HEADER
+    ---------------------------------------- */
+    .modalHeader {
+        background-color: var(--gray-900, #111827);
+        border-bottom: 1px solid var(--gray-700, #374151);
+    }
+
+    .modalTitle {
+        color: var(--gray-100, #f3f4f6);
+    }
+
+    .closeButton {
+        background: rgba(55, 65, 81, 0.8);
+        border: var(--space-px) solid var(--gray-600, #4b5563);
+        color: var(--gray-300, #d1d5db);
+        border-radius: var(--radius-md);
+    }
+
+    .closeButton:hover {
+        background: var(--gray-600, #4b5563);
+        color: var(--gray-100, #f3f4f6);
+        transform: rotate(90deg);
+    }
+
+    .closeButton img {
+        filter: invert(1);
+    }
+
+    /* ----------------------------------------
+       STEPS CONTAINER
+    ---------------------------------------- */
+    .stepsContainer {
+        background-color: var(--gray-750, #2d3748);
+        /* Use class: p-4 */ padding: var(--space-4);
+        margin: var(--space-4) var(--space-6);
+        border: var(--space-px) solid var(--gray-700, #374151);
+    }
+
+    .singleStep {
+        background-color: var(--gray-600, #4b5563);
+        color: var(--gray-300, #d1d5db);
+        border: calc(var(--space-px) * 2) solid var(--gray-500, #6b7280);
+    }
+
+    .singleStepActive {
+        background-color: var(--purple-600, #9333ea);
+        color: white;
+        border: calc(var(--space-px) * 2) solid var(--purple-500, #a855f7);
+        box-shadow: var(--shadow-md);
+    }
+
+    .stepLine {
+        background-color: var(--gray-600, #4b5563);
+    }
+
+    .stepCircleLabel {
+        color: var(--gray-300, #d1d5db);
+    }
+
+    /* ----------------------------------------
+       CONTENT AREA
+    ---------------------------------------- */
+    .contentArea {
+        background-color: var(--gray-800, #1f2937);
+    }
+
+    /* ----------------------------------------
+       ERROR BOX
+    ---------------------------------------- */
+    .errorBox {
+        background-color: rgba(239, 68, 68, 0.1);
+        color: var(--red-400, #f87171);
+        border: var(--space-px) solid rgba(239, 68, 68, 0.3);
+    }
+
+    /* ----------------------------------------
+       STEP BOX
+    ---------------------------------------- */
+    .stepBox {
+        background: var(--gray-750, #2d3748);
+        border: var(--space-px) solid var(--gray-700, #374151);
+    }
+
+    .stepHeading {
+        color: var(--gray-100, #f3f4f6);
+    }
+
+    .instruction {
+        color: var(--gray-300, #d1d5db);
+    }
+
+    /* ----------------------------------------
+       FORM & INPUTS
+    ---------------------------------------- */
+    .formGroup span {
+        color: var(--red-400, #f87171);
+    }
+
+    .label {
+        color: var(--gray-200, #e5e7eb);
+    }
+
+    .textInput,
+    .numberInput,
+    .selectBox {
+        background-color: var(--gray-700, #374151);
+        border: var(--space-px) solid var(--gray-600, #4b5563);
+        color: var(--gray-100, #f3f4f6);
+    }
+
+    .textInput::placeholder,
+    .numberInput::placeholder {
+        color: var(--gray-400, #9ca3af);
+    }
+
+    .textInput:focus,
+    .numberInput:focus,
+    .selectBox:focus,
+    .descriptionArea:focus {
+        border-color: var(--purple-500, #a855f7);
+        box-shadow: var(--shadow-md);
+        background-color: var(--gray-700, #374151);
+    }
+
+    .descriptionArea {
+        background-color: var(--gray-700, #374151);
+        border: var(--space-px) solid var(--gray-600, #4b5563);
+        color: var(--gray-100, #f3f4f6);
+    }
+
+    .descriptionArea::placeholder {
+        color: var(--gray-400, #9ca3af);
+    }
+
+    /* ----------------------------------------
+       BUTTONS
+    ---------------------------------------- */
+    .actionButton {
+        background: var(--purple-600, #9333ea);
+        color: white;
+        border: var(--space-px) solid var(--purple-500, #a855f7);
+    }
+
+    .actionButton:hover {
+        background: var(--purple-700, #7c3aed);
+        box-shadow: var(--shadow-md);
+    }
+
+    .actionButton:disabled {
+        background: var(--gray-600, #4b5563);
+        color: var(--gray-400, #9ca3af);
+        border-color: var(--gray-600, #4b5563);
+    }
+
+    /* ----------------------------------------
+       TABS (Images / Videos)
+    ---------------------------------------- */
+    .toggleTabs {
+        border-bottom: 2px solid var(--gray-700, #374151);
+        background-color: var(--gray-750, #2d3748);
+        /* Use class: p-2 */ padding: var(--space-2);
+    }
+
+    .tabButton {
+        background: var(--gray-700, #374151);
+        color: var(--gray-300, #d1d5db);
+        border: var(--space-px) solid var(--gray-600, #4b5563);
+    }
+
+    .tabButton:hover {
+        background: var(--gray-600, #4b5563);
+        color: var(--gray-100, #f3f4f6);
+    }
+
+    .tabButtonActive {
+        background: var(--gray-800, #1f2937) !important;
+        color: var(--purple-400, #c084fc) !important;
+        border-bottom: 3px solid var(--purple-500, #a855f7) !important;
+        border-color: var(--purple-500, #a855f7);
+    }
+
+    /* ----------------------------------------
+       IMAGE/VIDEO GRID / PREVIEW
+    ---------------------------------------- */
+    .imageGrid {
+        background-color: var(--gray-750, #2d3748);
+        /* Use class: p-4 */ padding: var(--space-4);
+        border: var(--space-px) solid var(--gray-700, #374151);
+    }
+
+    .imagePreview {
+        border: calc(var(--space-px) * 2) solid var(--gray-600, #4b5563);
+        background-color: var(--gray-700, #374151);
+    }
+
+    .imagePreview:hover {
+        border-color: var(--gray-500, #6b7280);
+        box-shadow: var(--shadow-md);
+    }
+
+    .videoPreview {
+        border: calc(var(--space-px) * 2) solid var(--gray-600, #4b5563);
+        background-color: var(--gray-700, #374151);
+    }
+
+    .videoPreview:hover {
+        border-color: var(--purple-500, #a855f7);
+        box-shadow: var(--shadow-md);
+    }
+
+    /* ----------------------------------------
+       PLACEHOLDER (Optional Step)
+    ---------------------------------------- */
+    .placeholder {
+        background-color: var(--gray-700, #374151);
+        border: 2px dashed var(--gray-500, #6b7280);
+        color: var(--gray-400, #9ca3af);
+    }
+
+    /* ----------------------------------------
+       CATEGORY SELECTOR
+    ---------------------------------------- */
+    .categoryInlineWrapper {
+        background-color: var(--gray-750, #2d3748);
+        /* Use class: p-4 */ padding: var(--space-4);
+        border: var(--space-px) solid var(--gray-700, #374151);
+    }
+
+    .selectorButton {
+        background: var(--gray-700, #374151);
+        border: var(--space-px) solid var(--gray-600, #4b5563);
+        color: var(--gray-200, #e5e7eb);
+    }
+
+    .selectorButton:hover {
+        border-color: var(--gray-500, #6b7280);
+        background: var(--gray-600, #4b5563);
+        color: var(--gray-100, #f3f4f6);
+    }
+
+    .categoryTreePanel {
+        background-color: var(--gray-800, #1f2937);
+        border: var(--space-px) solid var(--gray-600, #4b5563);
+        box-shadow: var(--shadow-md);
+    }
+
+    .treeHeader {
+        border-bottom: 1px solid var(--gray-700, #374151);
+        padding-bottom: var(--space-2);
+    }
+
+    .treeHeaderTitle {
+        color: var(--gray-100, #f3f4f6);
+    }
+
+    .closeTreeButton {
+        background: transparent;
+        color: var(--gray-400, #9ca3af);
+        border: var(--space-px) solid var(--gray-600, #4b5563);
+        border-radius: var(--radius-md);
+    }
+
+    .closeTreeButton:hover {
+        background-color: var(--gray-700, #374151);
+        color: var(--gray-200, #e5e7eb);
+    }
+
+    .treeContainer {
+        background-color: var(--gray-750, #2d3748);
+        border-radius: var(--radius-md);
+        /* Use class: p-2 */ padding: var(--space-2);
+        /* Use class: p-2 */ padding: var(--space-2);
+        border: var(--space-px) solid var(--gray-600, #4b5563);
+    }
+
+    .treeSearch {
+        background-color: var(--gray-600, #4b5563);
+        border: var(--space-px) solid var(--gray-500, #6b7280);
+        color: var(--gray-100, #f3f4f6);
+    }
+
+    .treeSearch::placeholder {
+        color: var(--gray-400, #9ca3af);
+    }
+
+    .treeSearch:focus {
+        border-color: var(--purple-500, #a855f7);
+        box-shadow: var(--shadow-md);
+        background-color: var(--gray-600, #4b5563);
+    }
+
+    .expandAllButton {
+        background: var(--gray-600, #4b5563);
+        border: var(--space-px) solid var(--gray-500, #6b7280);
+        color: var(--gray-200, #e5e7eb);
+    }
+
+    .expandAllButton:hover {
+        background-color: var(--gray-500, #6b7280);
+        color: var(--gray-100, #f3f4f6);
+    }
+
+    .nodeRow {
+        background-color: transparent;
+        border: var(--space-px) solid transparent;
+    }
+
+    .nodeRow:hover {
+        background-color: var(--gray-700, #374151);
+        border-color: var(--gray-600, #4b5563);
+    }
+
+    .selectedRow {
+        background-color: rgba(168, 85, 247, 0.1);
+        border-left: 4px solid var(--purple-500, #a855f7);
+        border-color: var(--purple-500, #a855f7);
+    }
+
+    .expandIcon {
+        color: var(--gray-400, #9ca3af);
+    }
+
+    .nodeName {
+        color: var(--gray-200, #e5e7eb);
+    }
+
+    .selectedRow .nodeName {
+        color: var(--purple-300, #d8b4fe);
+        font-weight: var(--font-semibold);
+    }
+
+    .subTree {
+        border-left: 1px dashed var(--gray-600, #4b5563);
+        background-color: var(--gray-750, #2d3748);
+        margin-left: var(--space-3);
+        /* Use class: p-2 */ padding: var(--space-2);
+    }
+
+    .infoMsg {
+        color: var(--gray-400, #9ca3af);
+    }
+
+    .errorMsg {
+        color: var(--red-400, #f87171);
+    }
+
+    /* ----------------------------------------
+       VIDEO-SPECIFIC ENHANCEMENTS
+    ---------------------------------------- */
+    .videoUploadArea {
+        background-color: var(--gray-700, #374151);
+        border: 2px dashed var(--purple-500, #a855f7);
+        border-radius: var(--radius-lg);
+        padding: var(--space-6);
+        text-align: center;
+        transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    }
+
+    .videoUploadArea:hover {
+        background-color: var(--gray-600, #4b5563);
+        border-color: var(--purple-400, #c084fc);
+        box-shadow: var(--shadow-md);
+    }
+
+    .videoUploadIcon {
+        color: var(--purple-400, #c084fc);
+        font-size: calc(var(--text-3xl) + var(--space-px));
+        margin-bottom: var(--space-4);
+    }
+
+    .videoUploadText {
+        color: var(--gray-200, #e5e7eb);
+        font-size: var(--text-base);
+        font-weight: var(--font-medium);
+        margin-bottom: var(--space-2);
+    }
+
+    .videoUploadHint {
+        color: var(--gray-400, #9ca3af);
+        font-size: var(--text-sm);
+    }
+
+    .videoMetadata {
+        background-color: var(--gray-750, #2d3748);
+        border: var(--space-px) solid var(--gray-700, #374151);
+        border-radius: var(--radius-lg);
+        /* Use class: p-4 */ padding: var(--space-4);
+    }
+
+    .videoMetadataTitle {
+        color: var(--gray-100, #f3f4f6);
+        font-size: var(--text-base);
+        font-weight: var(--font-semibold);
+        margin-bottom: var(--space-3);
+        border-bottom: 1px solid var(--gray-700, #374151);
+        padding-bottom: var(--space-2);
+    }
+
+    .videoMetadataRow {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        /* Use class: p-2 */ padding: var(--space-2);
+    }
+
+    .videoMetadataRow:last-child {
+        border-bottom: none;
+    }
+
+    .videoMetadataLabel {
+        color: var(--gray-300, #d1d5db);
+        font-weight: var(--font-medium);
+    }
+
+    .videoMetadataValue {
+        color: var(--purple-400, #c084fc);
+        font-weight: var(--font-semibold);
+    }
+
+    .videoThumbnailGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-28) + var(--space-2)), 1fr));
+        gap: var(--space-3);
+        margin-top: var(--space-4);
+        /* Use class: p-4 */ padding: var(--space-4);
+        border-radius: var(--radius-lg);
+        border: var(--space-px) solid var(--gray-700, #374151);
+    }
+
+    .videoThumbnailItem {
+        position: relative;
+        border: calc(var(--space-px) * 2) solid var(--gray-600, #4b5563);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        cursor: pointer;
+        transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    }
+
+    .videoThumbnailItem:hover {
+        border-color: var(--purple-500, #a855f7);
+        box-shadow: var(--shadow-md);
+        transform: translateY(calc(var(--space-px) * -1));
+    }
+
+    .videoThumbnailItem.selected {
+        border-color: var(--purple-400, #c084fc);
+        box-shadow: var(--shadow-md);
+    }
+
+    .videoThumbnailOverlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--bg-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: calc(0);
+        transition: opacity 0.3s ease;
+    }
+
+    .videoThumbnailItem:hover .videoThumbnailOverlay {
+        opacity: calc(1);
+    }
+
+    .videoThumbnailIcon {
+        color: white;
+        font-size: 24px;
+    }
+
+    .videoProgressBar {
+        background-color: var(--gray-700, #374151);
+        border-radius: var(--radius-base);
+        height: 8px;
+        overflow: hidden;
+        margin-top: 12px;
+    }
+
+    .videoProgressFill {
+        background: var(--purple-600, #9333ea);
+        height: calc(100 * 1%);
+        transition: width 0.3s ease;
+        border-radius: var(--radius-base);
+    }
+
+    .videoQualitySelector {
+        display: flex;
+        gap: var(--space-2);
+        margin-top: var(--space-4);
+        /* Use class: p-3 */ padding: var(--space-3);
+        border-radius: var(--radius-lg);
+        border: var(--space-px) solid var(--gray-700, #374151);
+    }
+
+    .videoQualityOption {
+        background-color: var(--gray-700, #374151);
+        border: var(--space-px) solid var(--gray-600, #4b5563);
+        color: var(--gray-200, #e5e7eb);
+        /* Use class: p-2 */ padding: var(--space-2);
+        cursor: pointer;
+        transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+        font-size: var(--text-sm);
+        font-weight: var(--font-medium);
+    }
+
+    .videoQualityOption:hover {
+        background-color: var(--gray-600, #4b5563);
+        border-color: var(--gray-500, #6b7280);
+        color: var(--gray-100, #f3f4f6);
+    }
+
+    .videoQualityOption.selected {
+        background-color: var(--purple-600, #9333ea);
+        border-color: var(--purple-500, #a855f7);
+        color: white;
+        box-shadow: var(--shadow-md);
+    }
+
+    .videoTagsContainer {
+        background-color: var(--gray-750, #2d3748);
+        border: var(--space-px) solid var(--gray-700, #374151);
+        border-radius: var(--radius-lg);
+        /* Use class: p-4 */ padding: var(--space-4);
+    }
+
+    .videoTagsTitle {
+        color: var(--gray-100, #f3f4f6);
+        font-size: var(--text-base);
+        font-weight: var(--font-semibold);
+        margin-bottom: var(--space-3);
+    }
+
+    .videoTagsInput {
+        background-color: var(--gray-700, #374151);
+        border: var(--space-px) solid var(--gray-600, #4b5563);
+        color: var(--gray-100, #f3f4f6);
+        padding: var(--space-2) var(--space-3);
+        border-radius: var(--radius-md);
+        width: calc(100 * 1%);
+        font-size: var(--text-sm);
+    }
+
+    .videoTagsInput::placeholder {
+        color: var(--gray-400, #9ca3af);
+    }
+
+    .videoTagsInput:focus {
+        border-color: var(--purple-500, #a855f7);
+        box-shadow: var(--shadow-md);
+    }
+
+    .videoTagsList {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        margin-top: 12px;
+    }
+
+    .videoTag {
+        background-color: var(--purple-600, #9333ea);
+        color: white;
+        padding: 6px 12px;
+        border-radius: 16px;
+        font-size: var(--text-xs);
+        font-weight: var(--font-medium);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        border: var(--space-px) solid var(--purple-500, #a855f7);
+    }
+
+    .videoTagRemove {
+        background: none;
+        border: none;
+        color: white;
+        cursor: pointer;
+        font-size: var(--text-base);
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px;
+        height: 16px;
+        border-radius: var(--radius-full);
+        transition: background-color 0.2s ease;
+    }
+
+    .videoTagRemove:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+    }
+}
+
+/* === HIGH CONTRAST MODE === */
+@media (prefers-contrast: high) and (prefers-color-scheme: dark) {
+    .modalWrapper {
+        border: calc(var(--space-px) * 2) solid var(--gray-400, #9ca3af);
+    }
+
+    .textInput,
+    .numberInput,
+    .selectBox,
+    .descriptionArea {
+        border: calc(var(--space-px) * 2) solid var(--gray-400, #9ca3af);
+    }
+
+    .textInput:focus,
+    .numberInput:focus,
+    .selectBox:focus,
+    .descriptionArea:focus {
+        border-color: var(--purple-300, #d8b4fe);
+        box-shadow: var(--shadow-md);
+    }
+
+    .actionButton {
+        border: calc(var(--space-px) * 2) solid currentColor;
+        font-weight: 700;
+    }
+
+    .singleStepActive {
+        border: calc(var(--space-px) * 2) solid var(--purple-300, #d8b4fe);
+    }
+
+    .selectedRow {
+        border-left: var(--space-1) solid var(--purple-300, #d8b4fe);
+    }
+
+    .videoThumbnailItem.selected {
+        border: calc(var(--space-px) * 3) solid var(--purple-300, #d8b4fe);
+        box-shadow: var(--shadow-md);
+    }
+}
+
+/* === REDUCED MOTION === */
+@media (prefers-reduced-motion: reduce) {
+    .fadeDown {
+        animation: none;
+    }
+
+    .closeButton:hover {
+        transform: none;
+    }
+
+    .videoThumbnailItem:hover {
+        transform: none;
+    }
+
+    .videoThumbnailOverlay {
+        transition: none;
+    }
+
+    .videoProgressFill {
+        transition: none;
+    }
+
+    .videoQualityOption {
+        transition: none;
+    }}

@@ -1,0 +1,2271 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "ticketspb/common.proto",
+    "version": "version not set"
+  },
+  "tags": [
+    {
+      "name": "TicketsService"
+    }
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/api/tickets/match/{matchId}": {
+      "get": {
+        "summary": "Get match details",
+        "operationId": "getMatch",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbGetMatchResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "matchId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Matches"
+        ]
+      },
+      "put": {
+        "summary": "Update match information",
+        "operationId": "updateMatch",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbUpdateMatchResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "matchId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/TicketsServiceUpdateMatchBody"
+            }
+          }
+        ],
+        "tags": [
+          "Matches"
+        ]
+      }
+    },
+    "/api/tickets/match/{matchId}/cancel": {
+      "post": {
+        "summary": "Cancel a match",
+        "operationId": "cancelMatch",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbCancelMatchResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "matchId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/TicketsServiceCancelMatchBody"
+            }
+          }
+        ],
+        "tags": [
+          "Matches"
+        ]
+      }
+    },
+    "/api/tickets/match/{matchId}/close-sales": {
+      "post": {
+        "summary": "Close ticket sales for a match",
+        "operationId": "closeMatchSales",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbCloseMatchSalesResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "matchId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Matches"
+        ]
+      }
+    },
+    "/api/tickets/match/{matchId}/open-sales": {
+      "post": {
+        "summary": "Open ticket sales for a match",
+        "operationId": "openMatchSales",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbOpenMatchSalesResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "matchId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "salesStartAt",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "salesEndAt",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          }
+        ],
+        "tags": [
+          "Matches"
+        ]
+      }
+    },
+    "/api/tickets/match/{matchId}/postpone": {
+      "post": {
+        "summary": "Postpone a match to a new date",
+        "operationId": "postponeMatch",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbPostponeMatchResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "matchId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/TicketsServicePostponeMatchBody"
+            }
+          }
+        ],
+        "tags": [
+          "Matches"
+        ]
+      }
+    },
+    "/api/tickets/match/{matchId}/sector/{sectorId}/availability": {
+      "get": {
+        "summary": "Get available seats in a sector",
+        "operationId": "getSectorAvailability",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbGetSectorAvailabilityResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "matchId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "sectorId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Stadiums"
+        ]
+      }
+    },
+    "/api/tickets/match/{matchId}/sector/{sectorId}/pricing": {
+      "put": {
+        "summary": "Update sector pricing",
+        "operationId": "updateSectorPricing",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbUpdateSectorPricingResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "matchId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "sectorId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/TicketsServiceUpdateSectorPricingBody"
+            }
+          }
+        ],
+        "tags": [
+          "Stadiums"
+        ]
+      }
+    },
+    "/api/tickets/matches": {
+      "post": {
+        "summary": "Create a new football match",
+        "operationId": "createMatch",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbCreateMatchResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ticketspbCreateMatchRequest"
+            }
+          }
+        ],
+        "tags": [
+          "Matches"
+        ]
+      }
+    },
+    "/api/tickets/matches/search": {
+      "get": {
+        "summary": "Search for matches",
+        "operationId": "searchMatches",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbSearchMatchesResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "filters.teamIds",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "filters.stadiumIds",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "filters.competitionType",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "COMPETITION_TYPE_UNSPECIFIED",
+              "COMPETITION_TYPE_LEAGUE",
+              "COMPETITION_TYPE_CUP",
+              "COMPETITION_TYPE_FRIENDLY",
+              "COMPETITION_TYPE_CHAMPIONS_LEAGUE",
+              "COMPETITION_TYPE_EUROPA_LEAGUE",
+              "COMPETITION_TYPE_INTERNATIONAL"
+            ],
+            "default": "COMPETITION_TYPE_UNSPECIFIED"
+          },
+          {
+            "name": "filters.dateFrom",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "filters.dateTo",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "filters.onlyAvailable",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "filters.maxPrice",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "int64"
+          },
+          {
+            "name": "filters.sortBy",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "filters.sortOrder",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Matches"
+        ]
+      }
+    },
+    "/api/tickets/matches/upcoming": {
+      "get": {
+        "summary": "Get upcoming matches",
+        "operationId": "getUpcomingMatches",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbGetUpcomingMatchesResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "teamId",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "stadiumId",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "competitionType",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "COMPETITION_TYPE_UNSPECIFIED",
+              "COMPETITION_TYPE_LEAGUE",
+              "COMPETITION_TYPE_CUP",
+              "COMPETITION_TYPE_FRIENDLY",
+              "COMPETITION_TYPE_CHAMPIONS_LEAGUE",
+              "COMPETITION_TYPE_EUROPA_LEAGUE",
+              "COMPETITION_TYPE_INTERNATIONAL"
+            ],
+            "default": "COMPETITION_TYPE_UNSPECIFIED"
+          },
+          {
+            "name": "daysAhead",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "tags": [
+          "Matches"
+        ]
+      }
+    },
+    "/api/tickets/purchase": {
+      "post": {
+        "summary": "Purchase match tickets",
+        "operationId": "purchaseTickets",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbPurchaseTicketsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ticketspbPurchaseTicketsRequest"
+            }
+          }
+        ],
+        "tags": [
+          "Tickets"
+        ]
+      }
+    },
+    "/api/tickets/reserve": {
+      "post": {
+        "summary": "Reserve tickets temporarily",
+        "operationId": "reserveTickets",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbReserveTicketsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ticketspbReserveTicketsRequest"
+            }
+          }
+        ],
+        "tags": [
+          "Tickets"
+        ]
+      }
+    },
+    "/api/tickets/season-ticket/{seasonTicketId}/renew": {
+      "post": {
+        "summary": "Renew a season ticket",
+        "operationId": "renewSeasonTicket",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbRenewSeasonTicketResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "seasonTicketId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/TicketsServiceRenewSeasonTicketBody"
+            }
+          }
+        ],
+        "tags": [
+          "Season Tickets"
+        ]
+      }
+    },
+    "/api/tickets/season-tickets": {
+      "post": {
+        "summary": "Create a season ticket",
+        "operationId": "createSeasonTicket",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbCreateSeasonTicketResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ticketspbCreateSeasonTicketRequest"
+            }
+          }
+        ],
+        "tags": [
+          "Season Tickets"
+        ]
+      }
+    },
+    "/api/tickets/stadium/{stadiumId}": {
+      "get": {
+        "summary": "Get stadium details",
+        "operationId": "getStadium",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbGetStadiumResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "stadiumId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Stadiums"
+        ]
+      }
+    },
+    "/api/tickets/stadiums": {
+      "post": {
+        "summary": "Create a new stadium",
+        "operationId": "createStadium",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbCreateStadiumResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ticketspbCreateStadiumRequest"
+            }
+          }
+        ],
+        "tags": [
+          "Stadiums"
+        ]
+      }
+    },
+    "/api/tickets/ticket/{ticketId}": {
+      "get": {
+        "summary": "Get ticket details",
+        "operationId": "getTicket",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbGetTicketResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "includeQrCode",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "tags": [
+          "Tickets"
+        ]
+      }
+    },
+    "/api/tickets/ticket/{ticketId}/cancel": {
+      "post": {
+        "summary": "Cancel a ticket",
+        "operationId": "cancelTicket",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbCancelTicketResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/TicketsServiceCancelTicketBody"
+            }
+          }
+        ],
+        "tags": [
+          "Tickets"
+        ]
+      }
+    },
+    "/api/tickets/ticket/{ticketId}/refund": {
+      "post": {
+        "summary": "Refund a ticket",
+        "operationId": "refundTicket",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbRefundTicketResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/TicketsServiceRefundTicketBody"
+            }
+          }
+        ],
+        "tags": [
+          "Tickets"
+        ]
+      }
+    },
+    "/api/tickets/ticket/{ticketId}/transfer": {
+      "post": {
+        "summary": "Transfer ticket to another user",
+        "operationId": "transferTicket",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbTransferTicketResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/TicketsServiceTransferTicketBody"
+            }
+          }
+        ],
+        "tags": [
+          "Tickets"
+        ]
+      }
+    },
+    "/api/tickets/user/{userId}/matches": {
+      "get": {
+        "summary": "Get user's upcoming matches",
+        "operationId": "getUserUpcomingMatches",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbGetUserUpcomingMatchesResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Matches"
+        ]
+      }
+    },
+    "/api/tickets/user/{userId}/tickets": {
+      "get": {
+        "summary": "Get user's tickets",
+        "operationId": "getUserTickets",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbGetUserTicketsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "includePast",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "tags": [
+          "Tickets"
+        ]
+      }
+    },
+    "/api/tickets/validate": {
+      "post": {
+        "summary": "Validate ticket at stadium entry",
+        "operationId": "validateTicket",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ticketspbValidateTicketResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ticketspbValidateTicketRequest"
+            }
+          }
+        ],
+        "tags": [
+          "Tickets"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "TicketsServiceCancelMatchBody": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string"
+        },
+        "issueRefunds": {
+          "type": "boolean"
+        }
+      }
+    },
+    "TicketsServiceCancelTicketBody": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "TicketsServicePostponeMatchBody": {
+      "type": "object",
+      "properties": {
+        "newDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "TicketsServiceRefundTicketBody": {
+      "type": "object",
+      "properties": {
+        "refundAmount": {
+          "type": "string",
+          "format": "int64"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "TicketsServiceRenewSeasonTicketBody": {
+      "type": "object",
+      "properties": {
+        "newSeason": {
+          "type": "string"
+        },
+        "paymentMethod": {
+          "$ref": "#/definitions/ticketspbPaymentMethod"
+        }
+      }
+    },
+    "TicketsServiceTransferTicketBody": {
+      "type": "object",
+      "properties": {
+        "fromUserId": {
+          "type": "string"
+        },
+        "toUserId": {
+          "type": "string"
+        },
+        "toEmail": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "TicketsServiceUpdateMatchBody": {
+      "type": "object",
+      "properties": {
+        "matchDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "referee": {
+          "type": "string"
+        },
+        "officials": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "TicketsServiceUpdateSectorPricingBody": {
+      "type": "object",
+      "properties": {
+        "newPrice": {
+          "type": "string",
+          "format": "int64"
+        },
+        "enableDynamicPricing": {
+          "type": "boolean"
+        }
+      },
+      "title": "Sector Management Messages"
+    },
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {}
+    },
+    "rpcStatus": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    },
+    "ticketspbAvailableSeat": {
+      "type": "object",
+      "properties": {
+        "rowNumber": {
+          "type": "string"
+        },
+        "seatNumber": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "price": {
+          "type": "string",
+          "format": "int64"
+        },
+        "hasRestrictedView": {
+          "type": "boolean"
+        },
+        "isWheelchairAccessible": {
+          "type": "boolean"
+        }
+      }
+    },
+    "ticketspbCancelMatchResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "ticketsAffected": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "ticketspbCancelTicketResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        }
+      }
+    },
+    "ticketspbCloseMatchSalesResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "ticketsSold": {
+          "type": "string",
+          "format": "int64"
+        },
+        "ticketsRemaining": {
+          "type": "string",
+          "format": "int64"
+        }
+      }
+    },
+    "ticketspbCompetitionType": {
+      "type": "string",
+      "enum": [
+        "COMPETITION_TYPE_UNSPECIFIED",
+        "COMPETITION_TYPE_LEAGUE",
+        "COMPETITION_TYPE_CUP",
+        "COMPETITION_TYPE_FRIENDLY",
+        "COMPETITION_TYPE_CHAMPIONS_LEAGUE",
+        "COMPETITION_TYPE_EUROPA_LEAGUE",
+        "COMPETITION_TYPE_INTERNATIONAL"
+      ],
+      "default": "COMPETITION_TYPE_UNSPECIFIED"
+    },
+    "ticketspbCreateMatchRequest": {
+      "type": "object",
+      "properties": {
+        "homeTeamId": {
+          "type": "string"
+        },
+        "awayTeamId": {
+          "type": "string"
+        },
+        "stadiumId": {
+          "type": "string"
+        },
+        "matchDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "competitionType": {
+          "$ref": "#/definitions/ticketspbCompetitionType"
+        },
+        "competitionName": {
+          "type": "string"
+        },
+        "round": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "season": {
+          "type": "string"
+        },
+        "sectorPricing": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ticketspbSectorPricing"
+          }
+        }
+      },
+      "title": "Match Management Messages"
+    },
+    "ticketspbCreateMatchResponse": {
+      "type": "object",
+      "properties": {
+        "matchId": {
+          "type": "string"
+        }
+      }
+    },
+    "ticketspbCreateSeasonTicketRequest": {
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "teamId": {
+          "type": "string"
+        },
+        "sectorId": {
+          "type": "string"
+        },
+        "rowNumber": {
+          "type": "string"
+        },
+        "seatNumber": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "season": {
+          "type": "string"
+        },
+        "includedCompetitions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "price": {
+          "type": "string",
+          "format": "int64"
+        }
+      },
+      "title": "Season Ticket Messages"
+    },
+    "ticketspbCreateSeasonTicketResponse": {
+      "type": "object",
+      "properties": {
+        "seasonTicketId": {
+          "type": "string"
+        }
+      }
+    },
+    "ticketspbCreateStadiumRequest": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "capacity": {
+          "type": "string",
+          "format": "int64"
+        },
+        "location": {
+          "$ref": "#/definitions/ticketspbLocation"
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ticketspbStadiumSectionInput"
+          }
+        },
+        "imageUrl": {
+          "type": "string"
+        },
+        "facilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "title": "Stadium Management Messages"
+    },
+    "ticketspbCreateStadiumResponse": {
+      "type": "object",
+      "properties": {
+        "stadiumId": {
+          "type": "string"
+        }
+      }
+    },
+    "ticketspbGetMatchResponse": {
+      "type": "object",
+      "properties": {
+        "match": {
+          "$ref": "#/definitions/ticketspbMatch"
+        }
+      }
+    },
+    "ticketspbGetSectorAvailabilityResponse": {
+      "type": "object",
+      "properties": {
+        "sectorId": {
+          "type": "string"
+        },
+        "totalSeats": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "availableSeats": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "availableSeatDetails": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ticketspbAvailableSeat"
+          }
+        }
+      }
+    },
+    "ticketspbGetStadiumResponse": {
+      "type": "object",
+      "properties": {
+        "stadium": {
+          "$ref": "#/definitions/ticketspbStadium"
+        }
+      }
+    },
+    "ticketspbGetTicketResponse": {
+      "type": "object",
+      "properties": {
+        "ticket": {
+          "$ref": "#/definitions/ticketspbTicket"
+        },
+        "matchInfo": {
+          "$ref": "#/definitions/ticketspbMatch"
+        }
+      }
+    },
+    "ticketspbGetUpcomingMatchesResponse": {
+      "type": "object",
+      "properties": {
+        "matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ticketspbMatch"
+          }
+        },
+        "totalCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "page": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "pageSize": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "ticketspbGetUserTicketsResponse": {
+      "type": "object",
+      "properties": {
+        "tickets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ticketspbTicketSummary"
+          }
+        },
+        "totalCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "page": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "pageSize": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "ticketspbGetUserUpcomingMatchesResponse": {
+      "type": "object",
+      "properties": {
+        "matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ticketspbMatch"
+          }
+        }
+      }
+    },
+    "ticketspbLocation": {
+      "type": "object",
+      "properties": {
+        "latitude": {
+          "type": "number",
+          "format": "double"
+        },
+        "longitude": {
+          "type": "number",
+          "format": "double"
+        },
+        "address": {
+          "type": "string"
+        },
+        "postalCode": {
+          "type": "string"
+        }
+      }
+    },
+    "ticketspbMatch": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "homeTeam": {
+          "$ref": "#/definitions/ticketspbTeam"
+        },
+        "awayTeam": {
+          "$ref": "#/definitions/ticketspbTeam"
+        },
+        "stadium": {
+          "$ref": "#/definitions/ticketspbStadium"
+        },
+        "matchDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "$ref": "#/definitions/ticketspbMatchStatus"
+        },
+        "competitionType": {
+          "$ref": "#/definitions/ticketspbCompetitionType"
+        },
+        "competitionName": {
+          "type": "string"
+        },
+        "round": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "season": {
+          "type": "string"
+        },
+        "totalCapacity": {
+          "type": "string",
+          "format": "int64",
+          "title": "Ticketing information"
+        },
+        "ticketsSold": {
+          "type": "string",
+          "format": "int64"
+        },
+        "ticketsAvailable": {
+          "type": "string",
+          "format": "int64"
+        },
+        "sectors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ticketspbSectorInfo"
+          }
+        },
+        "referee": {
+          "type": "string",
+          "title": "Match details"
+        },
+        "officials": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "isHighDemand": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Timestamps"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "salesStartAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "salesEndAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "title": "Main Messages"
+    },
+    "ticketspbMatchFilters": {
+      "type": "object",
+      "properties": {
+        "teamIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stadiumIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "competitionType": {
+          "$ref": "#/definitions/ticketspbCompetitionType"
+        },
+        "dateFrom": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "dateTo": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "onlyAvailable": {
+          "type": "boolean"
+        },
+        "maxPrice": {
+          "type": "string",
+          "format": "int64"
+        },
+        "sortBy": {
+          "type": "string"
+        },
+        "sortOrder": {
+          "type": "string"
+        }
+      }
+    },
+    "ticketspbMatchStatus": {
+      "type": "string",
+      "enum": [
+        "MATCH_STATUS_UNSPECIFIED",
+        "MATCH_STATUS_DRAFT",
+        "MATCH_STATUS_SCHEDULED",
+        "MATCH_STATUS_PUBLISHED",
+        "MATCH_STATUS_ON_SALE",
+        "MATCH_STATUS_SOLD_OUT",
+        "MATCH_STATUS_IN_PROGRESS",
+        "MATCH_STATUS_COMPLETED",
+        "MATCH_STATUS_CANCELLED",
+        "MATCH_STATUS_POSTPONED"
+      ],
+      "default": "MATCH_STATUS_UNSPECIFIED",
+      "title": "Enums"
+    },
+    "ticketspbOpenMatchSalesResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "totalTickets": {
+          "type": "string",
+          "format": "int64"
+        }
+      }
+    },
+    "ticketspbPaymentMethod": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "title": "card, bank_transfer, digital_wallet"
+        },
+        "token": {
+          "type": "string"
+        }
+      }
+    },
+    "ticketspbPostponeMatchResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        }
+      }
+    },
+    "ticketspbPurchaseTicketsRequest": {
+      "type": "object",
+      "properties": {
+        "matchId": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "seats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ticketspbSeatSelection"
+          }
+        },
+        "paymentMethod": {
+          "$ref": "#/definitions/ticketspbPaymentMethod"
+        },
+        "promoCode": {
+          "type": "string"
+        }
+      },
+      "title": "Ticket Operations Messages"
+    },
+    "ticketspbPurchaseTicketsResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "ticketIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "totalAmount": {
+          "type": "string",
+          "format": "int64"
+        },
+        "paymentId": {
+          "type": "string"
+        }
+      }
+    },
+    "ticketspbRefundTicketResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "refundAmount": {
+          "type": "string",
+          "format": "int64"
+        },
+        "refundId": {
+          "type": "string"
+        }
+      }
+    },
+    "ticketspbRenewSeasonTicketResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "renewalPrice": {
+          "type": "string",
+          "format": "int64"
+        },
+        "validUntil": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "ticketspbReserveTicketsRequest": {
+      "type": "object",
+      "properties": {
+        "matchId": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "seats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ticketspbSeatSelection"
+          }
+        },
+        "reservationDurationMinutes": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "ticketspbReserveTicketsResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "ticketIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "ticketspbRow": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "seatCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "seats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ticketspbSeat"
+          }
+        }
+      }
+    },
+    "ticketspbRowInput": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "string"
+        },
+        "seatCount": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "ticketspbSearchMatchesResponse": {
+      "type": "object",
+      "properties": {
+        "matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ticketspbMatch"
+          }
+        },
+        "totalCount": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "ticketspbSeat": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "isAvailable": {
+          "type": "boolean"
+        },
+        "hasRestrictedView": {
+          "type": "boolean"
+        },
+        "isWheelchairAccessible": {
+          "type": "boolean"
+        }
+      }
+    },
+    "ticketspbSeatSelection": {
+      "type": "object",
+      "properties": {
+        "sectorId": {
+          "type": "string"
+        },
+        "rowNumber": {
+          "type": "string"
+        },
+        "seatNumber": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "ticketspbSectorInfo": {
+      "type": "object",
+      "properties": {
+        "sectorId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/definitions/ticketspbSectorType"
+        },
+        "basePrice": {
+          "type": "string",
+          "format": "int64"
+        },
+        "currentPrice": {
+          "type": "string",
+          "format": "int64"
+        },
+        "totalSeats": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "availableSeats": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "dynamicPricing": {
+          "type": "boolean"
+        }
+      }
+    },
+    "ticketspbSectorPricing": {
+      "type": "object",
+      "properties": {
+        "sectorId": {
+          "type": "string"
+        },
+        "basePrice": {
+          "type": "string",
+          "format": "int64"
+        },
+        "dynamicPricing": {
+          "type": "boolean"
+        }
+      }
+    },
+    "ticketspbSectorType": {
+      "type": "string",
+      "enum": [
+        "SECTOR_TYPE_UNSPECIFIED",
+        "SECTOR_TYPE_VIP",
+        "SECTOR_TYPE_PREMIUM",
+        "SECTOR_TYPE_STANDARD",
+        "SECTOR_TYPE_FAMILY",
+        "SECTOR_TYPE_AWAY",
+        "SECTOR_TYPE_HOME",
+        "SECTOR_TYPE_NEUTRAL"
+      ],
+      "default": "SECTOR_TYPE_UNSPECIFIED"
+    },
+    "ticketspbStadium": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "capacity": {
+          "type": "string",
+          "format": "int64"
+        },
+        "location": {
+          "$ref": "#/definitions/ticketspbLocation"
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ticketspbStadiumSection"
+          }
+        },
+        "imageUrl": {
+          "type": "string"
+        },
+        "facilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ticketspbStadiumSection": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/definitions/ticketspbSectorType"
+        },
+        "capacity": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ticketspbRow"
+          }
+        }
+      }
+    },
+    "ticketspbStadiumSectionInput": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/definitions/ticketspbSectorType"
+        },
+        "capacity": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ticketspbRowInput"
+          }
+        }
+      }
+    },
+    "ticketspbTeam": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "logoUrl": {
+          "type": "string"
+        },
+        "stadiumId": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        }
+      }
+    },
+    "ticketspbTicket": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "matchId": {
+          "type": "string"
+        },
+        "sectorId": {
+          "type": "string"
+        },
+        "rowNumber": {
+          "type": "string"
+        },
+        "seatNumber": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "status": {
+          "$ref": "#/definitions/ticketspbTicketStatus"
+        },
+        "ownerId": {
+          "type": "string",
+          "title": "Owner information"
+        },
+        "ownerName": {
+          "type": "string"
+        },
+        "ownerEmail": {
+          "type": "string"
+        },
+        "originalPrice": {
+          "type": "string",
+          "format": "int64",
+          "title": "Pricing"
+        },
+        "paidPrice": {
+          "type": "string",
+          "format": "int64"
+        },
+        "resalePrice": {
+          "type": "string",
+          "format": "int64"
+        },
+        "qrCode": {
+          "type": "string",
+          "title": "Security"
+        },
+        "barcode": {
+          "type": "string"
+        },
+        "securityCode": {
+          "type": "string"
+        },
+        "transfers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ticketspbTransfer"
+          },
+          "title": "Transfer history"
+        },
+        "isTransferable": {
+          "type": "boolean"
+        },
+        "isResellable": {
+          "type": "boolean"
+        },
+        "validatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Validation"
+        },
+        "validatedBy": {
+          "type": "string"
+        },
+        "gateNumber": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Timestamps"
+        },
+        "purchasedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "ticketspbTicketStatus": {
+      "type": "string",
+      "enum": [
+        "TICKET_STATUS_UNSPECIFIED",
+        "TICKET_STATUS_AVAILABLE",
+        "TICKET_STATUS_RESERVED",
+        "TICKET_STATUS_SOLD",
+        "TICKET_STATUS_TRANSFERRED",
+        "TICKET_STATUS_USED",
+        "TICKET_STATUS_CANCELLED",
+        "TICKET_STATUS_REFUNDED"
+      ],
+      "default": "TICKET_STATUS_UNSPECIFIED"
+    },
+    "ticketspbTicketSummary": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "matchId": {
+          "type": "string"
+        },
+        "sectionName": {
+          "type": "string"
+        },
+        "row": {
+          "type": "string"
+        },
+        "seat": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "price": {
+          "type": "string",
+          "format": "int64"
+        },
+        "status": {
+          "$ref": "#/definitions/ticketspbTicketStatus"
+        },
+        "matchDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "homeTeam": {
+          "type": "string"
+        },
+        "awayTeam": {
+          "type": "string"
+        }
+      }
+    },
+    "ticketspbTransfer": {
+      "type": "object",
+      "properties": {
+        "fromUserId": {
+          "type": "string"
+        },
+        "toUserId": {
+          "type": "string"
+        },
+        "transferredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "ticketspbTransferTicketResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "transferredAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "ticketspbUpdateMatchResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        }
+      }
+    },
+    "ticketspbUpdateSectorPricingResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "oldPrice": {
+          "type": "string",
+          "format": "int64"
+        },
+        "newPrice": {
+          "type": "string",
+          "format": "int64"
+        }
+      }
+    },
+    "ticketspbValidateTicketRequest": {
+      "type": "object",
+      "properties": {
+        "qrCode": {
+          "type": "string"
+        },
+        "gateNumber": {
+          "type": "string"
+        },
+        "validatorId": {
+          "type": "string"
+        }
+      }
+    },
+    "ticketspbValidateTicketResponse": {
+      "type": "object",
+      "properties": {
+        "valid": {
+          "type": "boolean"
+        },
+        "ticketId": {
+          "type": "string"
+        },
+        "sector": {
+          "type": "string"
+        },
+        "row": {
+          "type": "string"
+        },
+        "seat": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "holderName": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

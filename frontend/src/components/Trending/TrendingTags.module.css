@@ -1,0 +1,161 @@
+.trendingTags {
+    background: var(--surface-primary);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    border: var(--space-px) solid var(--border-primary);
+}
+
+.title {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-4);
+}
+
+.tagsContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.tag {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--surface-secondary);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition-all);
+    border: var(--space-px) solid transparent;
+}
+
+.tag:hover {
+    background-color: var(--surface-primary);
+    transform: translateY(calc(var(--space-px) * -1));
+    border-color: var(--border-primary);
+}
+
+.tagName {
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.tagCount {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    background-color: var(--surface-primary);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+}
+
+/* Dark mode handled by CSS variables */
+
+/* Enhanced Interactive States */
+
+.tag:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Loading State */
+.tag.loading {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.tag.loading:hover {
+    background-color: inherit;
+    transform: none;
+}
+
+/* Enhanced Tag Variants */
+.tag.popular {
+    position: relative;
+    overflow: hidden;
+}
+
+.tag.popular::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(var(--space-px) * 2);
+    background: var(--premier-green);
+}
+
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    .tag {
+        border: calc(var(--space-px) * 2) solid currentColor;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .tag {
+        transition: none;
+    }
+
+    .tag:hover {
+        transform: none;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .trendingTags {
+        /* Use class: p-3 */ padding: var(--space-3);
+    }
+
+    .tagName {
+        font-size: var(--text-sm);
+    }
+
+    .tagCount {
+        font-size: var(--text-xs);
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .trendingTags {
+            border-width: var(--space-px);
+        }
+
+        .tag {
+            border-width: var(--space-px);
+        }
+    }
+}
+
+/* Small Screen Optimizations */
+@media (max-width: 480px) {
+    .trendingTags {
+        /* Use class: p-2 */ padding: var(--space-2);
+    }
+
+    .title {
+        font-size: var(--text-base);
+        margin-bottom: var(--space-3);
+    }
+
+    .tagsContainer {
+        gap: var(--space-2);
+    }
+
+    .tag {
+        padding: var(--space-1) var(--space-2);
+        border-radius: var(--radius-md);
+    }
+
+    .tagName {
+        font-size: var(--text-sm);
+    }
+
+    .tagCount {
+        font-size: var(--text-xs);
+        padding: var(--space-0) var(--space-1);
+    }
+} 

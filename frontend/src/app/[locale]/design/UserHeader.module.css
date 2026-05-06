@@ -1,0 +1,382 @@
+/* Author header */
+.authorHeader {
+    display: flex;
+    align-items: center;
+    /* Use class: p-4 */ padding: var(--space-4);
+}
+
+/* Avatar container */
+.avatarContainer {
+    position: relative;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    border: 2px solid #f5f7fa;
+    transition: transform 0.3s ease;
+}
+
+.avatar:hover {
+    transform: scale(1.05);
+}
+
+.verifiedBadge {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: var(--primary-color);
+    border-radius: var(--radius-full);
+    padding: 4px;
+    border: 2px solid white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.verifiedIcon {
+    color: white;
+}
+
+/* Author info */
+.authorInfo {
+    flex: 1;
+    min-width: 0;
+}
+
+.nameRow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 2px;
+}
+
+.authorName {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0 8px 0 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.username {
+    font-size: 14px;
+    color: var(--neutral-color);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.postMeta {
+    display: flex;
+    align-items: center;
+}
+
+.timeLocation {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    color: var(--neutral-color);
+    flex-wrap: wrap;
+}
+
+.metaIcon {
+    margin-right: 4px;
+    color: var(--neutral-color);
+    flex-shrink: 0;
+}
+
+.metaSeparator {
+    margin: 0 6px;
+    color: #d1d5db;
+}
+
+/* Post controls */
+.postControls {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.followButton {
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.followButton:hover {
+    background-color: var(--primary-color-hover);
+    transform: translateY(-1px);
+}
+
+.followButton:active {
+    transform: translateY(0);
+}
+
+.actionsDropdown {
+    position: relative;
+}
+
+.actionButton {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: var(--neutral-color);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.actionButton:hover {
+    background-color: #f3f4f6;
+    color: #111827;
+}
+
+.dropdownMenu {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    margin-top: 4px;
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    width: 240px;
+    z-index: 10;
+    overflow: hidden;
+    animation: fadeIn 0.2s ease;
+}
+
+/* @keyframes fadeIn removed - using global.css */
+
+.dropdownItem {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    font-size: 14px;
+    color: #374151;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.dropdownItem:hover {
+    background-color: #f9fafb;
+}
+
+.dropdownItemIcon {
+    margin-right: 12px;
+    color: var(--neutral-color);
+}
+
+.followingIcon {
+    margin-right: 12px;
+    color: var(--primary-color);
+}
+
+.dropdownItemDanger {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    font-size: 14px;
+    color: #ef4444;
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-top: 1px solid #f3f4f6;
+    transition: background-color 0.2s ease;
+}
+
+.dropdownItemDanger:hover {
+    background-color: #fee2e2;
+}
+
+.dropdownItemDangerIcon {
+    margin-right: 12px;
+    color: #ef4444;
+}
+
+/* Post content */
+.postContent {
+    /* Use class: p-4 */ padding: var(--space-4);
+}
+
+.postText {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #1f2937;
+    margin: 0;
+}
+
+.hashtag {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.hashtag:hover {
+    text-decoration: underline;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .authorHeader {
+        /* Use class: p-3 */ padding: var(--space-3);
+        height: 40px;
+    }
+
+    .authorName {
+        font-size: 14px;
+    }
+
+    .username {
+        font-size: 12px;
+    }
+
+    .followButton {
+        font-size: 12px;
+        padding: 4px 12px;
+    }
+
+    .actionButton {
+        width: 28px;
+        height: 28px;
+    }
+
+    .dropdownMenu {
+        width: 200px;
+    }
+}
+
+/* Dark Theme Support */
+@media (prefers-color-scheme: dark) {
+    .authorHeader {
+        border-bottom: 1px solid var(--gray-700);
+        background-color: var(--gray-800);
+    }
+
+    .avatar {
+        border: 2px solid var(--gray-700);
+    }
+
+    .verifiedBadge {
+        background: var(--primary-color);
+        border: 2px solid var(--gray-800);
+    }
+
+    .authorName {
+        color: var(--gray-50);
+    }
+
+    .username {
+        color: var(--gray-400);
+    }
+
+    .timeLocation {
+        color: var(--gray-400);
+    }
+
+    .metaIcon {
+        color: var(--gray-400);
+    }
+
+    .metaSeparator {
+        color: var(--gray-600);
+    }
+
+    .followButton {
+        background-color: var(--primary-color);
+        color: var(--gray-50);
+    }
+
+    .followButton:hover {
+        background-color: var(--primary-color-hover);
+    }
+
+    .actionButton {
+        color: var(--gray-400);
+    }
+
+    .actionButton:hover {
+        background-color: var(--gray-700);
+        color: var(--gray-200);
+    }
+
+    .dropdownMenu {
+        background-color: var(--gray-800);
+        border: 1px solid var(--gray-700);
+        box-shadow: var(--shadow-md);
+    }
+
+    .dropdownItem {
+        color: var(--gray-200);
+    }
+
+    .dropdownItem:hover {
+        background-color: var(--gray-700);
+        color: var(--gray-50);
+    }
+
+    .dropdownItemIcon {
+        color: var(--gray-400);
+    }
+
+    .followingIcon {
+        color: var(--primary-color);
+    }
+
+    .dropdownItemDanger {
+        color: var(--danger);
+        border-top: 1px solid var(--gray-700);
+    }
+
+    .dropdownItemDanger:hover {
+        background-color: var(--gray-700);
+        color: var(--danger);
+    }
+
+    .dropdownItemDangerIcon {
+        color: var(--danger);
+    }
+
+    .postContent {
+        background-color: var(--gray-800);
+    }
+
+    .postText {
+        color: var(--gray-50);
+    }
+
+    .hashtag {
+        color: var(--primary-color);
+    }
+
+    .hashtag:hover {
+        color: var(--primary-color-hover);
+    }
+
+}

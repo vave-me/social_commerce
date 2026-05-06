@@ -1,0 +1,175 @@
+/* Base styles for all variants */
+.floatingButton,
+.inlineButton,
+.minimalButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-all);
+  font-family: inherit;
+}
+
+/* Floating button variant */
+.floatingButton {
+  position: fixed;
+  z-index: 100;
+  background: var(--premier-green, #00ff87);
+  color: var(--premier-purple, #37003c);
+  border-radius: var(--radius-full);
+  padding: var(--space-2) var(--space-3);
+  box-shadow: var(--shadow-md);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.floatingButton:hover {
+  background: var(--premier-green-hover, #00cc6e);
+  transform: translateY(calc(var(--space-px) * -1));
+  box-shadow: var(--shadow-md);
+}
+
+.floatingButton:active {
+  transform: translateY(0);
+}
+
+.floatingButton:focus {
+  outline: none;
+  border: 2px solid var(--premier-green, #00ff87);
+  box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+.floatingText {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .floatingText {
+    display: inline;
+  }
+}
+
+/* Position variants for floating button */
+.bottom-right {
+  bottom: var(--space-6);
+  right: var(--space-6);
+}
+
+.bottom-left {
+  bottom: var(--space-6);
+  left: var(--space-6);
+}
+
+.top-right {
+  top: var(--space-6);
+  right: var(--space-6);
+}
+
+.top-left {
+  top: var(--space-6);
+  left: var(--space-6);
+}
+
+/* Mobile adjustments */
+@media (max-width: 640px) {
+  .floatingButton {
+    width: var(--space-14);
+    height: var(--space-8);
+    border-radius: var(--radius-full);
+    padding: 0;
+  }
+  
+  .bottom-right,
+  .bottom-left {
+    bottom: var(--space-4);
+  }
+  
+  .bottom-right {
+    right: var(--space-4);
+  }
+  
+  .bottom-left {
+    left: var(--space-4);
+  }
+}
+
+/* Inline button variant */
+.inlineButton {
+  background: var(--premier-green, #00ff87);
+  color: var(--premier-purple, #37003c);
+  border-radius: var(--radius-xl);
+  /* Use class: p-2 */ padding: var(--space-2);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.inlineButton:hover {
+  background: var(--premier-green-hover, #00cc6e);
+}
+
+.inlineButton:active {
+  transform: scale(0.98);
+}
+
+.inlineButton:focus {
+  outline: none;
+  border: 2px solid var(--premier-green, #00ff87);
+  box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+/* Minimal button variant */
+.minimalButton {
+  background: transparent;
+  color: var(--premier-green, #00ff87);
+  border-radius: var(--radius-full);
+  /* Use class: p-2 */ padding: var(--space-2);
+  height: var(--space-9);
+}
+
+.minimalButton:hover {
+  background: rgba(0, 255, 135, 0.1);
+}
+
+.minimalButton:active {
+  transform: scale(0.95);
+}
+
+.minimalButton:focus {
+  outline: none;
+  border: 2px solid var(--premier-green, #00ff87);
+  box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .floatingButton {
+    background: var(--premier-green, #00ff87);
+    color: var(--premier-purple, #37003c);
+  }
+  
+  .inlineButton {
+    background: var(--premier-green, #00ff87);
+    color: var(--premier-purple, #37003c);
+  }
+  
+  .minimalButton {
+    color: var(--premier-green, #00ff87);
+  }
+  
+  .minimalButton:hover {
+    background: rgba(0, 255, 135, 0.15);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .floatingButton,
+  .inlineButton,
+  .minimalButton {
+    transition: none;
+  }
+}

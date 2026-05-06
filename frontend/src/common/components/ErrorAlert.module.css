@@ -1,0 +1,27 @@
+/* common/components/ErrorAlert.module.css */
+
+.errorAlert {
+    composes: alert-error flex items-center gap-3 mb-6 from global;
+    font-size: var(--text-sm);
+    line-height: 1.4;
+}
+
+.errorAlert svg {
+    flex-shrink: 0;
+}
+
+.errorAlert span {
+    word-break: break-word;
+}
+
+/* ================================
+   DARK THEME SUPPORT
+================================ */
+
+@media (prefers-color-scheme: dark) {
+    .errorAlert {
+        background: var(--surface-secondary, var(--gray-900));
+        border-color: var(--border-primary, rgba(255, 255, 255, 0.08));
+        color: var(--text-primary, var(--gray-50));
+    }
+}

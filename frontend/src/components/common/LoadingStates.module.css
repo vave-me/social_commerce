@@ -1,0 +1,236 @@
+/* Loading States Styles */
+
+/* Spinner Container */
+.spinnerContainer {
+    /* Use class: flex-center flex-col instead of display: flex; flex-direction: column; align-items: center; justify-content: center; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+}
+
+.spinnerContainer.small {
+    gap: var(--space-2);
+}
+
+.spinnerContainer.large {
+    gap: var(--space-6);
+}
+
+/* Spinner */
+.spinner {
+    border: var(--space-1) solid rgba(55, 0, 60, 0.1);
+    border-radius: var(--radius-full);
+    border-top-color: var(--color-accent-green);
+    animation: spin var(--transition-slow) linear infinite;
+}
+
+.spinner.primary {
+    border-top-color: var(--color-accent-green);
+}
+
+.spinner.secondary {
+    border-top-color: var(--color-primary-500);
+}
+
+.spinner.white {
+    border-color: rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+}
+
+/* Spinner Sizes */
+.small .spinner {
+    width: var(--space-4);
+    height: var(--space-4);
+    border-width: var(--space-1);
+}
+
+.medium .spinner {
+    width: var(--space-8);
+    height: var(--space-8);
+}
+
+.large .spinner {
+    width: var(--space-12);
+    height: var(--space-12);
+    border-width: var(--space-1);
+}
+
+/* Loading Text */
+.loadingText {
+    margin: calc(0);
+    color: var(--color-primary-500);
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+}
+
+.small .loadingText {
+    font-size: var(--text-xs);
+}
+
+.large .loadingText {
+    font-size: var(--text-base);
+}
+
+/* Skeleton Loader */
+.skeletonContainer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.skeleton {
+    background: rgba(55, 0, 60, 0.1);
+    background-size: 200% 100%;
+    animation: shimmer calc(var(--transition-slow) * 1.5) infinite;
+    border-radius: var(--radius-sm);
+}
+
+/* Card Skeleton */
+.cardSkeletonContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-12) * 6.25), 1fr));
+    gap: var(--space-4);
+}
+
+.cardSkeleton {
+    background: white;
+    border: var(--space-px) solid #e5e7eb;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.imageSkeleton {
+    height: calc(var(--space-12) * 4.17);
+    background: #f3f4f6;
+    animation: shimmer calc(var(--transition-slow) * 1.5) infinite;
+}
+
+.contentSkeleton {
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+/* Page Loader */
+.pageLoader {
+    position: fixed;
+    top: calc(0);
+    left: calc(0);
+    right: calc(0);
+    bottom: calc(0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.9);
+    z-index: calc(9999);
+}
+
+/* Inline Loader */
+.inlineLoader {
+    display: inline-flex;
+    gap: var(--space-1);
+    align-items: center;
+}
+
+.dot {
+    width: var(--space-1);
+    height: var(--space-1);
+    background: currentColor;
+    border-radius: var(--radius-full);
+    animation: bounce calc(var(--transition-slow) * 1.4) infinite ease-in-out both;
+}
+
+.dot:nth-child(1) {
+    animation-delay: calc(var(--transition-base) * -0.91);
+}
+
+.dot:nth-child(2) {
+    animation-delay: calc(var(--transition-fast) * -1.07);
+}
+
+/* Progress Loader */
+.progressContainer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: calc(100 * 1%);
+}
+
+.progressBar {
+    flex: calc(1);
+    height: var(--space-2);
+    background: #e5e7eb;
+    border-radius: var(--radius-base);
+    overflow: hidden;
+}
+
+.progressFill {
+    height: calc(100 * 1%);
+    background: var(--color-accent-green);
+    transition: width var(--transition-base) ease;
+}
+
+.progressFill.primary {
+    background: var(--color-accent-green);
+}
+
+.progressFill.secondary {
+    background: var(--color-primary-500);
+}
+
+.progressFill.success {
+    background: var(--color-accent-green);
+}
+
+.progressText {
+    font-size: var(--text-sm);
+    color: #6b7280;
+    min-width: var(--space-12);
+    text-align: right;
+}
+
+/* Animations */
+/* Animation spin removed - using global.css */
+
+/* Animation shimmer removed - using global.css */
+
+/* Animation bounce removed - using global.css */
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .spinner {
+        border-color: #374151;
+    }
+    
+    .loadingText {
+        color: #9ca3af;
+    }
+    
+    .skeleton {
+        background: #374151;
+    }
+    
+    .cardSkeleton {
+        background: #1f2937;
+        border-color: #374151;
+    }
+    
+    .imageSkeleton {
+        background: #374151;
+    }
+    
+    .pageLoader {
+        background: rgba(17, 24, 39, 0.9);
+    }
+    
+    .progressBar {
+        background: #374151;
+    }
+    
+    .progressText {
+        color: #d1d5db;
+    }
+}

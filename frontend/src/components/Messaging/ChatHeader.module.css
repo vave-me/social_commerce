@@ -1,0 +1,553 @@
+/* ChatHeader.module.css */
+/* Using global slideInDown animation */
+
+/* Using global pulse animation */
+
+/* @keyframes fadeIn removed - using global.css */
+
+/* Header container - Modern layout */
+.header {
+    display: flex;
+    align-items: center;
+    /* Use class: p-4 */ padding: var(--space-4);
+    border-bottom: 1px solid var(--messaging-border, #e2e8f0);
+    position: relative;
+    /* backdrop-filter removed for performance */
+    background: var(--surface-primary);
+    animation: slideInDown var(--transition-base);
+    z-index: 20;
+    min-height: var(--space-9);
+}
+
+/* Simplified header for mobile */
+@media (max-width: 768px) {
+    .header {
+        /* Use class: p-3 */ padding: var(--space-3);
+    }
+}
+
+/* Enhanced icon buttons */
+.iconButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-10);
+    height: var(--space-10);
+    border-radius: var(--radius-full);
+    background: transparent;
+    border: none;
+    color: var(--messaging-text-light, #64748b);
+    cursor: pointer;
+    transition: var(--transition-all);
+    position: relative;
+    overflow: hidden;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.iconButton::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: var(--premier-green, #00ff87);
+    border-radius: var(--radius-full);
+    transform: translate(-50%, -50%);
+    transition: var(--transition-all);
+    opacity: 0.1;
+}
+
+.iconButton:hover {
+    background: rgba(0, 255, 135, 0.1);
+    color: var(--premier-green, #00ff87);
+    transform: scale(1.05);
+}
+
+.iconButton:hover::before {
+    width: 100%;
+    height: 100%;
+}
+
+.iconButton:active {
+    transform: scale(0.95);
+}
+
+.iconButton:focus {
+    outline: none;
+    border: 2px solid var(--premier-green, #00ff87);
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+.iconButton svg {
+    width: var(--space-5);
+    height: var(--space-5);
+    position: relative;
+    z-index: 1;
+    transition: transform var(--transition-fast);
+}
+
+.iconButton:hover svg {
+    transform: scale(1.1);
+}
+
+
+
+/* Avatar container with enhanced status */
+.avatarContainer {
+    position: relative;
+    margin-right: var(--space-4);
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .avatarContainer {
+        margin-right: var(--space-3);
+    }
+}
+
+/* Enhanced avatar image */
+.avatar {
+    width: var(--space-12);
+    height: var(--space-12);
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    border: 2px solid var(--messaging-border, #e2e8f0);
+    background: var(--messaging-surface, #f8fafc);
+    transition: var(--transition-all);
+    cursor: pointer;
+}
+
+.avatar:hover {
+    border-color: var(--premier-green, #00ff87);
+    transform: scale(1.05);
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+@media (max-width: 768px) {
+    .avatar {
+        width: var(--space-10);
+        height: var(--space-10);
+    }
+}
+
+/* Enhanced status indicator */
+.status {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: var(--space-3);
+    height: var(--space-3);
+    border-radius: var(--radius-full);
+    border: 2px solid var(--messaging-bg, var(--white));
+    transition: var(--transition-all);
+}
+
+.online {
+    background: var(--premier-green, #00ff87);
+    animation: pulseOnline 2s infinite;
+}
+
+.offline {
+    background: var(--messaging-text-muted, #94a3b8);
+}
+
+@media (max-width: 768px) {
+    .status {
+        width: var(--space-2);
+        height: var(--space-2);
+        bottom: 1px;
+        right: 1px;
+    }
+}
+
+/* Recipient information section */
+.recipientInfo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    cursor: pointer;
+    padding: var(--space-1) 0;
+    border-radius: var(--radius-lg);
+    transition: var(--transition-all);
+}
+
+.recipientInfo:hover {
+    background: rgba(0, 255, 135, 0.05);
+    transform: translateX(2px);
+}
+
+/* Enhanced recipient name */
+.recipientName {
+    margin: 0;
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--messaging-text, #1e293b);
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    letter-spacing: -0.025em;
+    transition: color var(--transition-fast);
+}
+
+.recipientInfo:hover .recipientName {
+    color: var(--premier-green, #00ff87);
+}
+
+@media (max-width: 768px) {
+    .recipientName {
+        font-size: var(--text-sm);
+    }
+}
+
+/* Enhanced recipient status */
+.recipientStatus {
+    font-size: var(--text-xs);
+    color: var(--messaging-text-light, #64748b);
+    margin-top: var(--space-0);
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    transition: var(--transition-all);
+    animation: fadeIn var(--transition-base);
+}
+
+.recipientStatus::before {
+    content: '';
+    width: var(--space-1);
+    height: var(--space-1);
+    border-radius: var(--radius-full);
+    background: currentColor;
+    opacity: 0.6;
+}
+
+.recipientInfo:hover .recipientStatus {
+    color: var(--premier-green, #00ff87);
+    transform: translateX(2px);
+}
+
+@media (max-width: 768px) {
+    .recipientStatus {
+        font-size: var(--text-xs);
+    }
+}
+
+/* Close button is positioned at the end via margin-left: auto in main .iconButton rule */
+
+/* Action buttons container (for future features) */
+.actionButtons {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-left: var(--space-4);
+}
+
+@media (max-width: 768px) {
+    .actionButtons {
+        display: none;
+    }
+}
+
+.actionButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-9);
+    height: var(--space-9);
+    border-radius: var(--radius-full);
+    background: transparent;
+    border: none;
+    color: var(--messaging-text-light, #64748b);
+    cursor: pointer;
+    transition: var(--transition-all);
+}
+
+.actionButton:hover {
+    background: rgba(0, 255, 135, 0.1);
+    color: var(--premier-green, #00ff87);
+    transform: scale(1.1);
+}
+
+.actionButton:focus {
+    outline: none;
+    border: 2px solid var(--premier-green, #00ff87);
+    box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+.actionButton svg {
+    width: var(--space-4);
+    height: var(--space-4);
+}
+
+/* Loading state */
+.loadingState {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.loadingAvatar {
+    width: var(--space-12);
+    height: var(--space-12);
+    border-radius: var(--radius-full);
+    background: var(--messaging-surface, #f8fafc);
+    animation: pulse var(--transition-slow) ease-in-out infinite;
+}
+
+.loadingInfo {
+    flex: 1;
+}
+
+.loadingName {
+    height: var(--space-4);
+    width: var(--space-32);
+    background: var(--messaging-surface, #f8fafc);
+    border-radius: var(--radius-base);
+    margin-bottom: var(--space-1);
+    animation: pulse var(--transition-slow) ease-in-out infinite;
+}
+
+.loadingStatus {
+    height: var(--space-3);
+    width: var(--space-20);
+    background: var(--messaging-surface, #f8fafc);
+    border-radius: var(--radius-base);
+    animation: pulse var(--transition-slow) ease-in-out infinite;
+    animation-delay: var(--transition-fast);
+}
+
+/* @keyframes pulse removed - using global.css */
+
+@media (max-width: 768px) {
+    .loadingAvatar {
+        width: var(--space-10);
+        height: var(--space-10);
+    }
+    
+    .loadingName {
+        width: var(--space-24);
+    }
+    
+    .loadingStatus {
+        width: var(--space-16);
+    }
+}
+
+/* Compact mobile view */
+@media (max-width: 480px) {
+    .header {
+        padding: var(--space-2) var(--space-3);
+        min-height: var(--space-9);
+    }
+    
+    .iconButton {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .iconButton svg {
+        width: var(--space-4);
+        height: var(--space-4);
+    }
+    
+    .avatar {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .status {
+        width: var(--space-2);
+        height: var(--space-2);
+    }
+    
+    .recipientName {
+        font-size: var(--text-sm);
+    }
+    
+    .recipientStatus {
+        font-size: var(--text-xs);
+    }
+    
+    .avatarContainer {
+        margin-right: var(--space-2);
+    }
+    
+
+}
+
+/* Accessibility enhancements */
+@media (prefers-reduced-motion: reduce) {
+    .header,
+    .iconButton,
+    .avatar,
+    .recipientInfo,
+    .recipientStatus {
+        animation: none;
+        transition: none;
+    }
+    
+    .online {
+        animation: none;
+    }
+    
+    .iconButton:hover,
+    .avatar:hover,
+    .recipientInfo:hover {
+        transform: none;
+    }
+    
+    .loadingAvatar,
+    .loadingName,
+    .loadingStatus {
+        animation: none;
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    .header {
+        border-bottom: 2px solid var(--messaging-text, #1e293b);
+    }
+    
+    .iconButton {
+        border: 1px solid var(--messaging-text-light, #64748b);
+    }
+    
+    .iconButton:hover {
+        border: 2px solid var(--premier-green, #00ff87);
+    }
+    
+    .avatar {
+        border: 2px solid var(--messaging-text, #1e293b);
+    }
+    
+    .recipientInfo {
+        border: 1px solid transparent;
+    }
+    
+    .recipientInfo:hover {
+        border: 1px solid var(--premier-green, #00ff87);
+    }
+}
+
+/* Print styles */
+@media print {
+    .header {
+        background: white;
+        border-bottom: 1px solid black;
+        box-shadow: none;
+    }
+    
+    .actionButtons {
+        display: none;
+    }
+    
+    .iconButton {
+        display: none;
+    }
+    
+    .status {
+        display: none;
+    }
+    
+    .recipientStatus::before {
+        display: none;
+    }
+}
+
+/* Dark theme support */
+@media (prefers-color-scheme: dark) {
+    .header {
+        background: var(--gray-800, #1f2937);
+        border-bottom-color: var(--gray-700, #374151);
+        background-color: rgba(31, 41, 59, 0.95);
+    }
+    
+    .iconButton {
+        color: var(--gray-400, #9ca3af);
+    }
+    
+    .iconButton::before {
+        background: var(--premier-green, #00ff87);
+    }
+    
+    .iconButton:hover {
+        background: rgba(0, 255, 135, 0.1);
+        color: var(--premier-green, #00ff87);
+    }
+    
+    .iconButton:focus {
+        box-shadow: var(--shadow-md);
+    }
+    
+    .avatar {
+        border-color: var(--gray-600, #4b5563);
+        background: var(--gray-700, #374151);
+    }
+    
+    .avatar:hover {
+        border-color: var(--premier-green, #00ff87);
+        box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+    }
+    
+    .status {
+        border-color: var(--gray-800, #1f2937);
+    }
+    
+    .online {
+        background: var(--premier-green, #00ff87);
+    }
+    
+    .offline {
+        background: var(--gray-500, #6b7280);
+    }
+    
+    .recipientInfo:hover {
+        background: rgba(0, 255, 135, 0.1);
+    }
+    
+    .recipientName {
+        color: var(--gray-100, #f3f4f6);
+    }
+    
+    .recipientInfo:hover .recipientName {
+        color: var(--premier-green, #00ff87);
+    }
+    
+    .recipientStatus {
+        color: var(--gray-400, #9ca3af);
+    }
+    
+    .recipientInfo:hover .recipientStatus {
+        color: var(--premier-green, #00ff87);
+    }
+    
+    .actionButton {
+        color: var(--gray-400, #9ca3af);
+    }
+    
+    .actionButton:hover {
+        background: rgba(0, 255, 135, 0.1);
+        color: var(--premier-green, #00ff87);
+    }
+    
+    .actionButton:focus {
+        box-shadow: var(--shadow-md);
+    }
+    
+    .loadingAvatar {
+        background: var(--gray-700, #374151);
+    }
+    
+    .loadingName {
+        background: var(--gray-700, #374151);
+    }
+    
+    .loadingStatus {
+        background: var(--gray-700, #374151);
+    }
+}
+

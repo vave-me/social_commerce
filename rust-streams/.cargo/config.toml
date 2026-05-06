@@ -1,0 +1,10 @@
+[build]
+# Use stable features only
+rustflags = ["-A", "warnings"]
+
+[net]
+# Retry failed downloads
+retry = 2
+
+[registries.crates-io]
+protocol = "sparse"

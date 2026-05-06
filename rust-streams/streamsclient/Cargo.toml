@@ -1,0 +1,15 @@
+[package]
+name = "streamsclient"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <redacted-email@example.com>"]
+description = "Client SDK for streams service"
+
+[dependencies]
+streamspb = { path = "../streamspb" }
+tonic = "0.11"
+prost = "0.12"
+tokio = { version = "1.38", features = ["macros", "rt-multi-thread"] }
+anyhow = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"

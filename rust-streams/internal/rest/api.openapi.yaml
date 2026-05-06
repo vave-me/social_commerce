@@ -1,0 +1,61 @@
+openapiOptions:
+  info:
+    title: Live Streaming API
+    description: API for managing live streams and video content
+    version: 1.0.0
+    contact:
+      name: Streams Team
+      email: redacted-email@example.com
+    license:
+      name: MIT
+      url: https://opensource.org/licenses/MIT
+  
+  servers:
+    - url: http://localhost:8080
+      description: Local development server
+    - url: https://api.example.com
+      description: Production server
+  
+  externalDocs:
+    description: API Documentation
+    url: https://docs.example.com/api/live
+  
+  schemes:
+    - https
+    - http
+  
+  consumes:
+    - application/json
+  
+  produces:
+    - application/json
+  
+  security:
+    - api_key: []
+    - bearer_token: []
+  
+  securityDefinitions:
+    api_key:
+      type: apiKey
+      name: X-API-Key
+      in: header
+    bearer_token:
+      type: apiKey
+      name: Authorization
+      in: header
+  
+  responses:
+    default:
+      description: Default error response
+      schema:
+        type: object
+        properties:
+          code:
+            type: integer
+            format: int32
+          message:
+            type: string
+          details:
+            type: array
+            items:
+              type: object
